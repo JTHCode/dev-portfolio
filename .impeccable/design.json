@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T19:16:09Z",
+  "generatedAt": "2026-12-04T19:03:14Z",
   "title": "Design System: Josh Hurlburt",
   "extensions": {
     "colorMeta": {
@@ -351,6 +351,14 @@
       "description": "Visible email address with an outline button that copies it and reports success or failure in a status line.",
       "html": "<span class=\"ds-copy\"><span class=\"ds-addr\">name@example.com</span><button type=\"button\">Copy address</button><span class=\"ds-status\" role=\"status\">Address copied.</span></span>",
       "css": ".ds-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; color: #ece7d8; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-addr { font-weight: 500; user-select: all; } .ds-copy button { font: inherit; font-size: 0.9rem; color: #ece7d8; background: none; border: 1px solid rgb(236 231 216 / 0.3); border-radius: 2px; min-height: 2.5rem; padding: 0 0.9rem; cursor: pointer; transition: border-color 0.2s; } .ds-copy button:hover { border-color: #ee5530; } .ds-copy button:focus-visible { outline: 2px solid #ece7d8; outline-offset: 3px; } .ds-status { flex-basis: 100%; font-size: 0.85rem; color: #afc0ae; }"
+    },
+    {
+      "name": "Fold Control",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Opens and folds a project plate: outlined button with a drawn plus that closes to a minus, and a muted line saying what opening adds.",
+      "html": "<div class=\"ds-fold\"><button type=\"button\" aria-expanded=\"false\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h12\"/><path class=\"v\" d=\"M8 2v12\"/></svg>Open the full plate</button><p>Inside: the keyed cover, 2 more prints, the AI pipeline, measurements and notes.</p></div>",
+      "css": ".ds-fold { display: grid; gap: 0.75rem; justify-items: start; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-fold button { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0 1.35rem 0 1.1rem; font: inherit; font-weight: 600; color: #ece7d8; background: rgb(236 231 216 / 0.06); border: 1px solid #ece7d8; border-radius: 2px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; } .ds-fold button:hover { border-color: #ee5530; background: rgb(236 231 216 / 0.1); } .ds-fold button:focus-visible { outline: 2px solid #ece7d8; outline-offset: 3px; } .ds-fold svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; } .ds-fold button:hover svg { stroke: #ee5530; } .ds-fold .v { transform-box: fill-box; transform-origin: center; transition: scale 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-fold [aria-expanded='true'] .v { scale: 1 0; } .ds-fold p { margin: 0; max-width: 34ch; font-size: 0.95rem; color: #afc0ae; }"
     }
   ],
   "narrative": {
@@ -409,6 +417,7 @@
       "Don't draw diagonal or curved leaders or hatching, or add glow or neon to any line.",
       "Don't put shadows on anything except mounted prints.",
       "Don't make callouts or key entries tab stops; their text is already readable.",
+      "Don't show a project plate open by default, or hide its title, label, cover or outcome behind the fold.",
       "Don't fall back to a split hero with a headshot, a stats strip or a grid of project cards."
     ]
   }

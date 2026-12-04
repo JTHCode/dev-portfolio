@@ -650,8 +650,9 @@ main {
 
 /* Plate order: head + key beside a bleeding cover, the outcome, tipped-in prints, then the record. */
 .project {
+  --plate-gap: clamp(3rem, 6vw, 5.5rem);
   display: grid;
-  gap: clamp(3rem, 6vw, 5.5rem);
+  gap: var(--plate-gap);
 }
 
 .plate-top {
@@ -1102,8 +1103,8 @@ main {
     align-items: start;
   }
 
-  /* The cover breaks the platemark and runs to the viewport edge, as Fig. 1 does. */
-  .project .plate-figure {
+  /* Open, the cover breaks the platemark and runs to the viewport edge, as Fig. 1 does. */
+  .project[data-open] .plate-top > .plate-figure {
     margin-right: calc(-1 * (var(--pad) + var(--m)));
   }
 
@@ -1119,11 +1120,14 @@ main {
   .project[data-flip] .plate-figure {
     grid-column: 1;
     grid-row: 1;
+  }
+
+  .project[data-flip][data-open] .plate-top > .plate-figure {
     margin-right: 0;
     margin-left: calc(-1 * (var(--pad) + var(--m)));
   }
 
-  .project[data-flip] .plate-figure figcaption {
+  .project[data-flip][data-open] .plate-top > .plate-figure figcaption {
     padding-left: calc(var(--pad) + var(--m));
   }
 
@@ -1720,5 +1724,267 @@ main {
 @media (max-width: 1279.98px) {
   .hero {
     --bloom-at: 78% 78%;
+  }
+}
+
+/* ---------- folding project plates ---------- */
+
+/* Folded, a plate is a spread: the side column (title, label, fold control) beside a smaller print and its outcome.
+   Open, it is the full plate. The side column keeps its place in both, so only the print and outcome travel. */
+
+.plate-more:not([hidden]) {
+  display: grid;
+  gap: var(--plate-gap);
+}
+
+/* hidden="until-found" keeps a zero-height box for find-in-page; take back the grid gap it would leave. */
+.plate-more[hidden] {
+  margin-top: calc(-1 * var(--plate-gap));
+}
+
+.project:not([data-open]) .plate-top > .plate-figure .marks,
+.project:not([data-open]) .key-cover {
+  display: none;
+}
+
+.project:not([data-open]) .plate-top > .plate-figure {
+  width: 100%;
+  max-width: 30rem;
+}
+
+.project:not([data-open]) .outcome {
+  font-size: clamp(1.35rem, 1rem + 1vw, 1.8rem);
+}
+
+/* Open, the leaders draw in again from their dots once the cover is shown. */
+@starting-style {
+  .project[data-open] [data-draw="drawn"] .leader {
+    transform: scaleX(0);
+  }
+}
+
+@media (min-width: 1100px) {
+  .project[data-open] .outcome {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: calc(var(--plate-gap) - 2.25rem);
+  }
+
+  .project:not([data-open]) .plate-top {
+    grid-template-columns: minmax(19rem, 23rem) minmax(0, 36rem);
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+    column-gap: 4rem;
+  }
+
+  .project[data-flip]:not([data-open]) .plate-top {
+    grid-template-columns: minmax(0, 36rem) minmax(19rem, 23rem);
+  }
+
+  .project:not([data-open]) .plate-side {
+    grid-row: 1 / span 2;
+  }
+
+  .project:not([data-open]) .plate-top > .plate-figure {
+    max-width: none;
+  }
+
+  .project:not([data-open]) .outcome {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .project[data-flip]:not([data-open]) .outcome {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 1099.98px) {
+  /* Folded on narrow screens, the cover is a smaller print set in the middle of the column, as book figures are. */
+  .project:not([data-open]) .plate-top > .plate-figure {
+    max-width: min(85%, 30rem);
+    justify-self: center;
+  }
+
+  /* Cover, outcome and fold control stay together; opening unrolls the key and the rest below the control. */
+  .plate-top .outcome {
+    order: 3;
+  }
+
+  .plate-top .plate-toggle {
+    order: 4;
+  }
+
+  .plate-top .key-cover {
+    order: 5;
+  }
+}
+
+/* The fold control: an outlined button with a drawn plus that closes to a minus, and what opening adds. */
+.plate-toggle {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.plate-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0 1.35rem 0 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--line);
+  background: rgb(236 231 216 / 0.06);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.plate-toggle button:hover {
+  border-color: var(--verm);
+  background: rgb(236 231 216 / 0.1);
+}
+
+.plate-toggle button:active svg {
+  translate: 0 1px;
+}
+
+.plate-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  transition: stroke 0.2s;
+}
+
+.plate-toggle button:hover svg {
+  stroke: var(--verm);
+}
+
+.plate-toggle .v {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 0.35s var(--ease);
+}
+
+.plate-toggle [aria-expanded="true"] .v {
+  scale: 1 0;
+}
+
+.inventory {
+  max-width: 34ch;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.plate-toggle.at-foot {
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line-dim);
+}
+
+/* ---------- the fold as a view transition ---------- */
+
+/* Named pieces (cover, outcome, fold control, the plates below) travel; the rest unrolls from the fold line. */
+html[data-plate-motion]::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease);
+}
+
+html[data-plate-motion="fold"]::view-transition-group(*) {
+  animation-duration: 0.45s;
+}
+
+html[data-plate-motion="open"]::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-plate-motion="open"]::view-transition-new(root) {
+  animation: plate-unroll 0.6s var(--ease) both;
+}
+
+html[data-plate-motion="fold"]::view-transition-new(root) {
+  animation: none;
+}
+
+html[data-plate-motion="fold"]::view-transition-old(root) {
+  z-index: 1;
+  animation: plate-roll-up 0.45s var(--ease) both;
+}
+
+@keyframes plate-unroll {
+  from {
+    clip-path: inset(0 0 calc(100% - var(--fold-y, 50%)) 0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes plate-roll-up {
+  65% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 calc(100% - var(--fold-y, 50%)) 0);
+    opacity: 0;
+  }
+}
+
+/* Reduced motion skips the view transition; the opened content simply fades in. */
+@media (prefers-reduced-motion: reduce) {
+  .plate-more {
+    transition: opacity 0.2s;
+  }
+
+  @starting-style {
+    .plate-more:not([hidden]) {
+      opacity: 0;
+    }
+  }
+
+  .plate-toggle .v {
+    transition: none;
+  }
+}
+
+/* Project plates sit apart like every other plate. */
+#plates {
+  display: grid;
+  gap: var(--m);
+}
+
+/* Folding from the foot of a long plate: the page turns back to the plate's head, so nothing morphs.
+   The open view lifts away and the folded plate settles in from just below. */
+html[data-plate-motion="fold-far"] .project * {
+  view-transition-name: none !important;
+}
+
+html[data-plate-motion="fold-far"]::view-transition-old(root) {
+  animation: plate-lift 0.3s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html[data-plate-motion="fold-far"]::view-transition-new(root) {
+  animation: plate-settle 0.45s var(--ease) 0.08s both;
+}
+
+@keyframes plate-lift {
+  to {
+    opacity: 0;
+    translate: 0 -2.5rem;
+  }
+}
+
+@keyframes plate-settle {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
   }
 }

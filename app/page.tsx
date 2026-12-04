@@ -2,7 +2,7 @@ import Image from "next/image";
 import type React from "react";
 import type { ReactNode } from "react";
 import { getMethod, getProjects, type Callout, type Project } from "../lib/content";
-import { CopyAddress, Key, KeyScope, RunningBar, Specimen } from "./specimen";
+import { CopyAddress, FoldingPlate, Key, KeyScope, PlateMore, PlateToggle, RunningBar, Specimen } from "./specimen";
 import portrait from "../public/fig1-portrait.png";
 import warmPortrait from "../public/contact-portrait.webp";
 
@@ -20,7 +20,15 @@ const FIG1: Callout[] = [
 
 // Schibsted's tnum also widens , and . so only the digits stay tabular.
 const tabular = (v: string) =>
-  v.split(/([.,])/).map((t, i) => (t === "." || t === "," ? <span key={i} className="punct">{t}</span> : t));
+  v.split(/([.,])/).map((t, i) =>
+    t === "." || t === "," ? (
+      <span key={i} className="punct">
+        {t}
+      </span>
+    ) : (
+      t
+    ),
+  );
 
 const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
@@ -126,9 +134,7 @@ export default function Home() {
         </header>
         <figure className="section-fig">
           <MethodSection />
-          <figcaption>
-            Fig. {fig.method}a. One project in section, cut at its four stages.
-          </figcaption>
+          <figcaption>Fig. {fig.method}a. One project in section, cut at its four stages.</figcaption>
         </figure>
         <ol className="stages">
           {method.map((s, i) => (
@@ -184,9 +190,7 @@ export default function Home() {
           JH
         </a>
         <p className="imprint">J. Hurlburt del. et fecit, {new Date().getFullYear()}.</p>
-        <p>
-          Drawn and built by the specimen. Set in IM Fell English and Schibsted Grotesk, and built with Next.js.
-        </p>
+        <p>Drawn and built by the specimen. Set in IM Fell English and Schibsted Grotesk, and built with Next.js.</p>
         <a className="to-top" href="#fig-1">
           Back to Fig. 1
         </a>
@@ -205,8 +209,19 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
   const links = p.links ?? {};
   const plain = p.prints.filter((im) => !im.ai);
   const ai = p.prints.find((im) => im.ai);
+  // What opening the plate adds, so the folded plate says what is inside it.
+  const inside = [
+    callouts.length > 0 && "the keyed cover",
+    plain.length > 0 && `${plain.length} more ${plain.length === 1 ? "print" : "prints"}`,
+    ai && "the AI pipeline",
+    p.metrics?.length && "measurements",
+    p.notes.length > 0 && "notes",
+  ].filter(Boolean) as string[];
+  const inventory = inside.length
+    ? `Inside: ${inside.length > 1 ? `${inside.slice(0, -1).join(", ")} and ${inside.at(-1)}` : inside[0]}.`
+    : undefined;
   return (
-    <section className="plate project" id={p.slug} data-flip={flip || undefined} aria-labelledby={`${p.slug}-title`}>
+    <FoldingPlate id={p.slug} flip={flip}>
       <RunningHead n={p.plate} title={p.title} />
       <KeyScope>
         <div className="plate-top">
@@ -244,7 +259,8 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
                 )}
               </dl>
             </header>
-            <Key callouts={callouts} />
+            <Key callouts={callouts} className="key-cover" />
+            <PlateToggle inventory={inventory} />
           </div>
 
           <Specimen
@@ -255,143 +271,153 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
             side={flip ? "right" : "left"}
             caption={`Fig. ${p.plate}a. ${p.title}: ${p.coverAlt.charAt(0).toLowerCase()}${p.coverAlt.slice(1)}.`}
             sizes="(min-width: 1100px) 60vw, 100vw"
+            vtName={`cover-${p.slug}`}
           />
+
+          {p.outcome && (
+            <p className="outcome" style={{ viewTransitionName: `outcome-${p.slug}` }}>
+              <i>Outcome.</i> {p.outcome}
+            </p>
+          )}
         </div>
 
-        {p.outcome && (
-          <p className="outcome">
-            <i>Outcome.</i> {p.outcome}
-          </p>
-        )}
-
-        {plain.length > 0 && (
-          <div className="prints">
-            {plain.map((im, i) => (
-              <figure
-                key={im.src}
-                className="print-item"
-                data-tall={im.height > im.width || undefined}
-                style={{ flexGrow: im.width / im.height, "--ar": `${im.width} / ${im.height}` } as React.CSSProperties}
-              >
-                <a className="mount" href={im.src} target="_blank" rel="noopener">
-                  <Image
-                    src={im.src}
-                    alt={im.alt}
-                    width={im.width}
-                    height={im.height}
-                    sizes="(min-width: 1100px) 40vw, 100vw"
-                    unoptimized={im.src.endsWith(".svg")}
-                  />
-                </a>
-                <figcaption>
-                  <span className="fig">
-                    Fig. {p.plate}
-                    {String.fromCharCode(98 + i)}.
-                  </span>{" "}
-                  {im.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-
-        {ai && (
-          <KeyScope>
-            <div className="dissect">
-              <Specimen
-                className="plate-figure diagram"
-                img={ai}
-                alt={ai.alt}
-                callouts={p.aiCallouts ?? []}
-                lettered
-                caption={`Fig. ${p.plate}${String.fromCharCode(98 + plain.length)}. AI pipeline. ${ai.caption}`}
-                sizes="(min-width: 1100px) 90vw, 100vw"
-              />
-              {p.aiCallouts?.length ? <Key callouts={p.aiCallouts} className="key-diagram" /> : null}
-              <a className="full-size" href={ai.src} target="_blank" rel="noopener">
-                Open the diagram full size
-              </a>
+        <PlateMore>
+          {plain.length > 0 && (
+            <div className="prints">
+              {plain.map((im, i) => (
+                <figure
+                  key={im.src}
+                  className="print-item"
+                  data-tall={im.height > im.width || undefined}
+                  style={
+                    { flexGrow: im.width / im.height, "--ar": `${im.width} / ${im.height}` } as React.CSSProperties
+                  }
+                >
+                  <a className="mount" href={im.src} target="_blank" rel="noopener">
+                    <Image
+                      src={im.src}
+                      alt={im.alt}
+                      width={im.width}
+                      height={im.height}
+                      sizes="(min-width: 1100px) 40vw, 100vw"
+                      unoptimized={im.src.endsWith(".svg")}
+                    />
+                  </a>
+                  <figcaption>
+                    <span className="fig">
+                      Fig. {p.plate}
+                      {String.fromCharCode(98 + i)}.
+                    </span>{" "}
+                    {im.caption}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
-          </KeyScope>
-        )}
+          )}
 
-        <div className="plate-foot">
-          {p.metrics?.length ? (
-            <div className="measure-block">
-            {p.measureLead && <p className="measure-lead">{p.measureLead}</p>}
-            <table className="measure">
-              <caption>Measurements</caption>
-              <tbody>
-                {p.metrics.map((m) => (
-                  <tr key={m.label}>
-                    <th scope="row">{m.label}</th>
-                    <td>{tabular(m.value)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          {ai && (
+            <KeyScope>
+              <div className="dissect">
+                <Specimen
+                  className="plate-figure diagram"
+                  img={ai}
+                  alt={ai.alt}
+                  callouts={p.aiCallouts ?? []}
+                  lettered
+                  caption={`Fig. ${p.plate}${String.fromCharCode(98 + plain.length)}. AI pipeline. ${ai.caption}`}
+                  sizes="(min-width: 1100px) 90vw, 100vw"
+                />
+                {p.aiCallouts?.length ? <Key callouts={p.aiCallouts} className="key-diagram" /> : null}
+                <a className="full-size" href={ai.src} target="_blank" rel="noopener">
+                  Open the diagram full size
+                </a>
+              </div>
+            </KeyScope>
+          )}
+
+          <div className="plate-foot">
+            {p.metrics?.length ? (
+              <div className="measure-block">
+                {p.measureLead && <p className="measure-lead">{p.measureLead}</p>}
+                <table className="measure">
+                  <caption>Measurements</caption>
+                  <tbody>
+                    {p.metrics.map((m) => (
+                      <tr key={m.label}>
+                        <th scope="row">{m.label}</th>
+                        <td>{tabular(m.value)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
+
+            <div className="foot-side">
+              {p.testimonial?.quote && (
+                <blockquote className="testimonial">
+                  <p>{p.testimonial.quote}</p>
+                  <footer>
+                    {p.testimonial.name}
+                    {p.testimonial.role && `, ${p.testimonial.role}`}
+                  </footer>
+                </blockquote>
+              )}
+
+              <p className="composition">
+                <i>Composition.</i> {p.stack.join(" · ")}
+              </p>
+
+              {p.notes.length > 0 && (
+                <details className="notes">
+                  <summary>Notes on the specimen</summary>
+                  {p.notes.map((n) => (
+                    <div key={n.heading}>
+                      <h3>{n.heading}</h3>
+                      <ul>
+                        {n.items.map((t, i) => (
+                          <li key={i}>{inline(t)}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </details>
+              )}
+
+              <p className="links">
+                {links.live ? (
+                  <a href={links.live} target="_blank" rel="noopener">
+                    Visit the live site
+                  </a>
+                ) : (
+                  <Ph>live link, or a line on why it is offline</Ph>
+                )}
+                {links.repo ? (
+                  <a href={links.repo} target="_blank" rel="noopener">
+                    Source code
+                  </a>
+                ) : (
+                  <Ph>repo link, or say the code is private</Ph>
+                )}
+                {links.caseStudy && <a href={links.caseStudy}>Case study</a>}
+              </p>
             </div>
-          ) : null}
-
-          <div className="foot-side">
-            {p.testimonial?.quote && (
-              <blockquote className="testimonial">
-                <p>{p.testimonial.quote}</p>
-                <footer>
-                  {p.testimonial.name}
-                  {p.testimonial.role && `, ${p.testimonial.role}`}
-                </footer>
-              </blockquote>
-            )}
-
-            <p className="composition">
-              <i>Composition.</i> {p.stack.join(" · ")}
-            </p>
-
-            {p.notes.length > 0 && (
-              <details className="notes">
-                <summary>Notes on the specimen</summary>
-                {p.notes.map((n) => (
-                  <div key={n.heading}>
-                    <h3>{n.heading}</h3>
-                    <ul>
-                      {n.items.map((t, i) => (
-                        <li key={i}>{inline(t)}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </details>
-            )}
-
-            <p className="links">
-              {links.live ? (
-                <a href={links.live} target="_blank" rel="noopener">
-                  Visit the live site
-                </a>
-              ) : (
-                <Ph>live link, or a line on why it is offline</Ph>
-              )}
-              {links.repo ? (
-                <a href={links.repo} target="_blank" rel="noopener">
-                  Source code
-                </a>
-              ) : (
-                <Ph>repo link, or say the code is private</Ph>
-              )}
-              {links.caseStudy && <a href={links.caseStudy}>Case study</a>}
-            </p>
           </div>
-        </div>
+          <PlateToggle foot />
+        </PlateMore>
       </KeyScope>
-    </section>
+    </FoldingPlate>
   );
 }
 
 // Method drawn as one specimen cut in section: four bands, each its own engraving texture, lettered like a key.
 function MethodSection() {
   return (
-    <div className="section-bar" role="img" aria-label="One project drawn as a bar cut into four bands: scope, build, ship, handover.">
+    <div
+      className="section-bar"
+      role="img"
+      aria-label="One project drawn as a bar cut into four bands: scope, build, ship, handover."
+    >
       {["stipple", "vrule", "hrule", "grid"].map((b, i) => (
         <span key={b} className={`band band-${i + 1} ${b}`}>
           <i className="band-dot">{String.fromCharCode(97 + i)}</i>

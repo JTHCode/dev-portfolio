@@ -212,7 +212,7 @@ The page is a single column of plates separated by the platemark inset (10px to 
 
 **Fig. 1.** From 1280px the portrait is a column of its own, exactly one screen tall, rising into the plate's top padding and bleeding past the right platemark; the promise column keeps 17rem clear for the leader labels. From 768px to 1279px it is a two-column grid: masthead, index, headline and actions run across (from 1000px the headline and actions keep to the left column), and the portrait sits right beside the intro, caption and lettered key. Below 768px everything stacks: promise, actions, portrait, caption, key, then the intro.
 
-**Project plates.** From 1100px the top of a plate is a 19 to 23rem side column (heading, specimen label, lettered key) beside the cover, with a 10rem gutter the leaders and labels occupy. The cover runs through the platemark to the edge of the screen; plates alternate sides. Below the top come the outcome statement, a row of prints scaled to one shared height (phone screenshots stay at phone width), the pipeline diagram at full plate width with its key in a row beneath, and a two-column record. Below 1100px the side column dissolves: heading, cover, key, then the rest, with phone prints capped at 16rem.
+**Project plates** start folded (see Folding Plate). Folded, from 1100px, a plate is a spread: the side column (title, intro, specimen label, fold control) at one edge and a 36rem column at the other holding the cover as a plain print and the outcome beneath it; below 1100px it stacks title, intro, label, the cover centred at 85% (max 30rem), outcome and fold control. Open, from 1100px the top of a plate is a 19 to 23rem side column (heading, specimen label, lettered key) beside the cover, with a 10rem gutter the leaders and labels occupy. The cover runs through the platemark to the edge of the screen; plates alternate sides. Below the top come the outcome statement, a row of prints scaled to one shared height (phone screenshots stay at phone width), the pipeline diagram at full plate width with its key in a row beneath, and a two-column record. Below 1100px the side column dissolves: heading, cover, key, then the rest, with phone prints capped at 16rem.
 
 **Method.** One drawing across the plate width, four equal bands, with the four stages set in columns directly under their bands; on phones the stages stack.
 
@@ -274,6 +274,10 @@ A plain-language serif sentence first ("About half of all results pages end in a
 ### Mounted Print
 Screenshots, diagrams and photos sit on off-white paper (6px to 12px border) with the tipped-in print shadow and an italic serif caption ("Fig. 2b."). Linked mounts open the full image and rise 3px on hover.
 
+### Folding Plate (signature)
+Project plates open folded, showing only what decides interest: title, intro, specimen label, the cover as a smaller print without callouts, and the outcome. The fold control is an outlined button (3rem, off-white hairline, 6% off-white fill, vermilion border on hover) with a drawn plus that closes to a minus: "Open the full plate" / "Fold the plate", `aria-expanded`, with a muted line under it saying what opening adds ("Inside: the keyed cover, 2 more prints, the AI pipeline, measurements and notes."). A second "Fold the plate" closes the open plate's foot and hands focus back to the top control. Folded content stays in the page as `hidden="until-found"`, so find-in-page reaches it and opens the plate.
+- **Motion:** a view transition. Opening (0.6s, ease-out-expo): the cover, outcome and fold control morph to their open places, the plates below slide down as whole pieces, the opened content unrolls downward from the folded plate's bottom edge, and the cover's leaders draw in again. Folding near the plate's head reverses it in 0.45s. Folding from the foot, where the page must jump back to the head, does not morph: the open view lifts 2.5rem and fades while the folded plate settles in from below. Below 1100px the letter key sits after the fold control, so opening always unrolls below it. Reduced motion skips the transition and fades the opened content in; browsers without view transitions switch instantly.
+
 ### Placeholder
 Missing content shows as a dashed hairline box with a muted "Placeholder:" lead and a short note of what belongs there, lighter than any real link.
 
@@ -297,4 +301,5 @@ The tail-piece after the last plate: a short ochre double rule, a large ochre JH
 - **Don't** draw diagonal or curved leaders or hatching, or add glow or neon to any line.
 - **Don't** put shadows on anything except mounted prints.
 - **Don't** make callouts or key entries tab stops; their text is already readable.
+- **Don't** show a project plate open by default, or hide its title, label, cover or outcome behind the fold.
 - **Don't** fall back to a split hero with a headshot, a stats strip or a grid of project cards.
