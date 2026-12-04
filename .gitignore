@@ -11,3 +11,5 @@ tsconfig.tsbuildinfo
 # Original photo sources; the site uses the processed copies in public/
 /serious-portrait.png
 /warm_portrait.webp
+
+.vercel
