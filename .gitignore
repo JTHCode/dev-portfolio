@@ -1,0 +1,13 @@
+node_modules
+.next
+next-env.d.ts
+.impeccable/review
+tsconfig.tsbuildinfo
+.playwright-mcp
+.impeccable/shots
+.impeccable/live
+.impeccable/hook.cache.json
+.env*
+# Original photo sources; the site uses the processed copies in public/
+/serious-portrait.png
+/warm_portrait.webp
