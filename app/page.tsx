@@ -1,24 +1,24 @@
 import Image from "next/image";
 import type React from "react";
 import type { ReactNode } from "react";
-import { getMethod, getProjects, type Callout, type Project } from "../lib/content";
+import { getMethod, getProjects, type Project } from "../lib/content";
 import { CopyAddress, FoldingPlate, Key, KeyScope, PlateMore, PlateToggle, RunningBar, Specimen } from "./specimen";
-import portrait from "../public/fig1-portrait.png";
+import { Route } from "./line";
+import plot from "./plot/portrait.json";
 import warmPortrait from "../public/contact-portrait.webp";
 
 const EMAIL = "mailto:JTHGraphics@gmail.com";
 const GITHUB = "https://github.com/JTHCode";
 const LINKEDIN = "https://www.linkedin.com/in/josh-hurlburt-109b47255/";
 
-// Dot positions are percentages of the portrait, placed on the feature each fact is pinned to.
-const FIG1: Callout[] = [
-  { label: "Practice", text: "6+ years building web apps and programs", at: [29.5, 12] },
-  { label: "Focus", text: "performance · UX · DSA", at: [30, 23.5] },
-  { label: "Workflow", text: "AI-assisted work", at: [41, 40] },
-  { label: "Stack", text: "React · TypeScript · Python · C++ · SQL", at: [21, 73] },
-];
+const FACTS = [
+  ["Practice", "6+ years building web apps and programs"],
+  ["Stack", "React · TypeScript · Python · C++ · SQL"],
+  ["Focus", "Performance · UX · DSA"],
+  ["Workflow", "AI-assisted work"],
+] as const;
 
-// Schibsted's tnum also widens , and . so only the digits stay tabular.
+// Digits stay tabular; , and . stay proportional so they don't gap the numbers.
 const tabular = (v: string) =>
   v.split(/([.,])/).map((t, i) =>
     t === "." || t === "," ? (
@@ -30,21 +30,6 @@ const tabular = (v: string) =>
     ),
   );
 
-const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
-
-// Book furniture: the running head across the top of every plate, with its plate numeral.
-function RunningHead({ n, title }: { n: number; title: string }) {
-  return (
-    <p className="running-head" aria-hidden="true">
-      <span>J. Hurlburt, specimens of work</span>
-      <span className="rh-title">{title}</span>
-      <span className="plate-no">
-        <small>Plate</small> {ROMAN[n] ?? n}
-      </span>
-    </p>
-  );
-}
-
 function Ph({ children }: { children: ReactNode }) {
   return (
     <span className="ph">
@@ -53,93 +38,106 @@ function Ph({ children }: { children: ReactNode }) {
   );
 }
 
+function Reg({ at }: { at: "tl" | "tr" | "bl" | "br" }) {
+  return <span className={`reg reg-${at}`} aria-hidden="true" />;
+}
+
 export default function Home() {
   const projects = getProjects();
   const method = getMethod();
-  const next = Math.max(1, ...projects.map((p) => p.plate)) + 1;
-  const fig = { method: next, contact: next + 1 };
-
-  const plates = [
-    ...projects.map((p) => ({ id: p.slug, n: ROMAN[p.plate] ?? String(p.plate), title: p.title })),
-    { id: "method", n: ROMAN[fig.method], title: "Method" },
-    { id: "contact", n: ROMAN[fig.contact], title: "Contact" },
+  const sections = [
+    ...projects.map((p) => ({ id: p.slug, title: p.title })),
+    { id: "how", title: "How I work" },
+    { id: "contact", title: "Contact" },
   ];
+  const strokes = plot.d.match(/M/g)?.length ?? 0; // readout counts from the drawing itself
+  const endX = (plot.end[0] / plot.w) * 100;
+  const endY = (plot.end[1] / plot.h) * 100;
 
   return (
     <main>
-      <RunningBar plates={plates} />
-      <section className="plate hero" id="fig-1" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <header className="masthead">
-            <a className="monogram" href="/" aria-label="Josh Hurlburt, home">
-              JH
-            </a>
-            <p className="who">
-              Josh Hurlburt
-              <span>Full-stack developer</span>
-            </p>
-          </header>
-          <nav className="index" aria-label="Plates">
-            <a href="#plates">Work</a>
-            <a href="#method">Method</a>
+      <Route />
+      <RunningBar plates={sections} />
+
+      <section className="plate hero" id="top" aria-labelledby="hero-title">
+        <Reg at="tl" />
+        <Reg at="tr" />
+        <header className="topbar">
+          <a className="monogram" href="#top" aria-label="Josh Hurlburt, top of the page">
+            JH
+          </a>
+          <p className="who">
+            Josh Hurlburt <span>Full-stack developer</span>
+          </p>
+          <nav aria-label="Sections">
+            <a href="#work">Work</a>
+            <a href="#how">How I work</a>
             <a href="#contact">Contact</a>
-            <span className="open">Open for work</span>
           </nav>
+          <span className="open">Open for work</span>
+        </header>
 
-          <div className="promise">
-            <h1 id="hero-title">Whole web apps and custom tools, from first sketch to shipped.</h1>
-            <p className="lede">
-              I design and build every layer myself: interface, server and database. One person owns the whole job.
-            </p>
-            <div className="actions">
-              <a className="btn" href="#plates">
-                See the work
-              </a>
-              <a className="quiet" href={EMAIL}>
-                Email me
-              </a>
-            </div>
+        <div className="hero-copy">
+          <h1 id="hero-title">Whole web apps and custom tools, from first sketch to shipped.</h1>
+          <p className="lede">
+            I design and build every layer myself: interface, server and database. One person owns the whole job.
+          </p>
+          <div className="actions">
+            <a className="btn" href="#work">
+              See the work
+            </a>
+            <a className="quiet" href={EMAIL}>
+              Email me
+            </a>
           </div>
-
-          <p className="caption">Fig. 1. The specimen, chin on hand.</p>
+          <dl className="facts">
+            {FACTS.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <KeyScope>
-          <Specimen
-            className="fig1"
-            img={portrait}
-            alt="Josh Hurlburt: glasses, beard, cream textured shirt, chin resting on one hand, tattooed forearm across his body."
-            callouts={FIG1}
-            fullTerms
-            priority
-            sizes="(min-width: 1100px) 78svh, 110vw"
-          />
-          <Key callouts={FIG1} className="key-fig1" />
-        </KeyScope>
+        <figure className="plot" style={{ "--plot-ar": `${plot.w} / ${plot.h}` } as React.CSSProperties}>
+          <div className="plot-art">
+          <svg
+            viewBox={`0 0 ${plot.w} ${plot.h}`}
+            role="img"
+            aria-label="Josh Hurlburt drawn as one continuous pen line: glasses, beard, chin resting on one hand, arms folded."
+          >
+            <path d={plot.d} pathLength={1} />
+          </svg>
+          <span className="line-start" data-line-start style={{ left: `${endX}%`, top: `${endY}%` }} />
+          </div>
+          <figcaption className="readout">
+            <span>Plot 01 · Portrait</span>
+            <span>
+              {strokes} {strokes === 1 ? "line" : "lines"} · {strokes - 1} pen lifts
+            </span>
+            <span>{plot.passes} passes</span>
+          </figcaption>
+        </figure>
       </section>
 
-      <div id="plates">
-        {projects.map((p, i) => (
-          <ProjectPlate key={p.slug} p={p} flip={i % 2 === 1} />
+      <div id="work" className="work">
+        {projects.map((p) => (
+          <ProjectPlate key={p.slug} p={p} />
         ))}
       </div>
 
-      <section className="plate method" id="method" aria-labelledby="method-title">
-        <RunningHead n={fig.method} title="Method" />
-        <header className="plate-head">
-          <h2 id="method-title">
-            <span className="fig">Fig. {fig.method}.</span> Method
-          </h2>
-          <p className="lede">One developer from the first conversation to handover, in four stages.</p>
+      <section className="plate how" id="how" aria-labelledby="how-title">
+        <header className="section-head">
+          <h2 id="how-title">How I work</h2>
+          <p className="lede">One developer from the first conversation to handover, in four passes.</p>
         </header>
-        <figure className="section-fig">
-          <MethodSection />
-          <figcaption>Fig. {fig.method}a. One project in section, cut at its four stages.</figcaption>
-        </figure>
-        <ol className="stages">
+        <ol className="passes">
           {method.map((s, i) => (
             <li key={s.name}>
-              <i className="key-letter">{String.fromCharCode(97 + i)}.</i>
+              <span className="pass-no" data-line="pass">
+                Pass {i + 1}
+              </span>
               <h3>{s.name}</h3>
               <p>{s.text || <Ph>one line on how you {s.name.toLowerCase()}</Ph>}</p>
             </li>
@@ -148,15 +146,6 @@ export default function Home() {
       </section>
 
       <section className="plate contact" id="contact" aria-labelledby="contact-title">
-        <RunningHead n={fig.contact} title="Correspondence" />
-        <figure className="print">
-          <Image
-            src={warmPortrait}
-            alt="Josh Hurlburt smiling outdoors, wearing glasses and a dark jacket, trees behind him."
-            sizes="(min-width: 1100px) 30vw, 80vw"
-          />
-          <figcaption>Fig. {fig.contact}. J. Hurlburt, at ease.</figcaption>
-        </figure>
         <div className="contact-text">
           <h2 id="contact-title">Have a web app or a tool that needs building?</h2>
           <p className="open">Open for work</p>
@@ -165,8 +154,10 @@ export default function Home() {
             <a className="btn" href={EMAIL}>
               Email me
             </a>
-            <CopyAddress />
           </div>
+          <p className="address" data-line="end">
+            <CopyAddress />
+          </p>
           <ul className="elsewhere">
             <li>
               <a href={GITHUB} rel="me noopener" target="_blank">
@@ -183,16 +174,27 @@ export default function Home() {
             </li>
           </ul>
         </div>
+        <figure className="mount contact-photo">
+          <Image
+            src={warmPortrait}
+            alt="Josh Hurlburt smiling outdoors, wearing glasses and a dark jacket, trees behind him."
+            sizes="(min-width: 1100px) 28vw, 80vw"
+          />
+        </figure>
       </section>
 
-      <footer className="colophon">
-        <a className="monogram" href="#fig-1" aria-label="Back to Fig. 1">
+      <footer className="plate colophon">
+        <Reg at="bl" />
+        <Reg at="br" />
+        <a className="monogram" href="#top" aria-label="Back to the top">
           JH
         </a>
-        <p className="imprint">J. Hurlburt del. et fecit, {new Date().getFullYear()}.</p>
-        <p>Drawn and built by the specimen. Set in IM Fell English and Schibsted Grotesk, and built with Next.js.</p>
-        <a className="to-top" href="#fig-1">
-          Back to Fig. 1
+        <p>
+          Plotted and built by Josh Hurlburt, {new Date().getFullYear()}. Set in Anybody and Hanken Grotesk, built
+          with Next.js.
+        </p>
+        <a className="to-top" href="#top">
+          Back to the top
         </a>
       </footer>
     </main>
@@ -204,32 +206,28 @@ const inline = (t: string) => t.split(/\*\*(.+?)\*\*/).map((s, i) => (i % 2 ? <b
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
-function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
+function ProjectPlate({ p }: { p: Project }) {
   const callouts = p.callouts ?? [];
   const links = p.links ?? {};
   const plain = p.prints.filter((im) => !im.ai);
   const ai = p.prints.find((im) => im.ai);
-  // What opening the plate adds, so the folded plate says what is inside it.
-  const inside = [
-    callouts.length > 0 && "the keyed cover",
-    plain.length > 0 && `${plain.length} more ${plain.length === 1 ? "print" : "prints"}`,
-    ai && "the AI pipeline",
-    p.metrics?.length && "measurements",
-    p.notes.length > 0 && "notes",
-  ].filter(Boolean) as string[];
-  const inventory = inside.length
-    ? `Inside: ${inside.length > 1 ? `${inside.slice(0, -1).join(", ")} and ${inside.at(-1)}` : inside[0]}.`
-    : undefined;
+  const archived = /archiv/i.test(p.status);
+  // The project's contents map: every part it holds, numbered, each a link into the project.
+  const parts = [
+    { id: "cover", name: "The product", show: true },
+    { id: "screens", name: plain.length === 1 ? "One more screen" : `${plain.length} more screens`, show: plain.length > 0 },
+    { id: "pipeline", name: "The AI pipeline", show: !!ai },
+    { id: "numbers", name: "Numbers", show: !!p.metrics?.length },
+    { id: "build", name: "Stack and notes", show: true },
+  ].filter((x) => x.show);
+
   return (
-    <FoldingPlate id={p.slug} flip={flip}>
-      <RunningHead n={p.plate} title={p.title} />
+    <FoldingPlate id={p.slug} flip={false}>
       <KeyScope>
         <div className="plate-top">
           <div className="plate-side">
-            <header className="plate-head">
-              <h2 id={`${p.slug}-title`}>
-                <span className="fig">Fig. {p.plate}.</span> {p.title}
-              </h2>
+            <header className="project-head">
+              <h2 id={`${p.slug}-title`}>{p.title}</h2>
               <p className="lede">{p.summary}</p>
               <dl className="label">
                 {(
@@ -242,7 +240,7 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
                 )
                   .filter(([, v]) => v)
                   .map(([k, v]) => (
-                    <div key={k}>
+                    <div key={k} data-status={k === "Status" ? (archived ? "archived" : "live") : undefined}>
                       <dt>{k}</dt>
                       <dd>{v}</dd>
                     </div>
@@ -259,39 +257,46 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
                 )}
               </dl>
             </header>
-            <Key callouts={callouts} className="key-cover" />
-            <PlateToggle inventory={inventory} />
+            <nav className="contents" aria-label={`${p.title} contents`}>
+              <ol>
+                {parts.map((x) => (
+                  <li key={x.id}>
+                    <a href={`#${p.slug}-${x.id}`}>{x.name}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            <PlateToggle />
           </div>
 
-          <Specimen
-            className="plate-figure"
-            img={{ src: p.cover, ...p.coverSize }}
-            alt={p.coverAlt}
-            callouts={callouts}
-            side={flip ? "right" : "left"}
-            caption={`Fig. ${p.plate}a. ${p.title}: ${p.coverAlt.charAt(0).toLowerCase()}${p.coverAlt.slice(1)}.`}
-            sizes="(min-width: 1100px) 60vw, 100vw"
-            vtName={`cover-${p.slug}`}
-          />
-
-          {p.outcome && (
-            <p className="outcome" style={{ viewTransitionName: `outcome-${p.slug}` }}>
-              <i>Outcome.</i> {p.outcome}
-            </p>
-          )}
+          <div className="cover" id={`${p.slug}-cover`}>
+            <div className="mount" data-line="wrap" data-line-lifted={archived || undefined}>
+              <Specimen
+                className="cover-figure"
+                img={{ src: p.cover, ...p.coverSize }}
+                alt={p.coverAlt}
+                callouts={callouts}
+                sizes="(min-width: 1100px) 58vw, 100vw"
+                vtName={`cover-${p.slug}`}
+              />
+            </div>
+            {p.outcome && (
+              <p className="outcome" style={{ viewTransitionName: `outcome-${p.slug}` }}>
+                <b>Outcome.</b> {p.outcome}
+              </p>
+            )}
+            <Key callouts={callouts} className="key-cover" />
+          </div>
         </div>
 
         <PlateMore>
           {plain.length > 0 && (
-            <div className="prints">
-              {plain.map((im, i) => (
+            <div className="screens" id={`${p.slug}-screens`}>
+              {plain.map((im) => (
                 <figure
                   key={im.src}
-                  className="print-item"
-                  data-tall={im.height > im.width || undefined}
-                  style={
-                    { flexGrow: im.width / im.height, "--ar": `${im.width} / ${im.height}` } as React.CSSProperties
-                  }
+                  className="screen"
+                  style={{ flexGrow: im.width / im.height, "--ar": `${im.width} / ${im.height}` } as React.CSSProperties}
                 >
                   <a className="mount" href={im.src} target="_blank" rel="noopener">
                     <Image
@@ -303,13 +308,7 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
                       unoptimized={im.src.endsWith(".svg")}
                     />
                   </a>
-                  <figcaption>
-                    <span className="fig">
-                      Fig. {p.plate}
-                      {String.fromCharCode(98 + i)}.
-                    </span>{" "}
-                    {im.caption}
-                  </figcaption>
+                  <figcaption>{im.caption}</figcaption>
                 </figure>
               ))}
             </div>
@@ -317,16 +316,19 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
 
           {ai && (
             <KeyScope>
-              <div className="dissect">
-                <Specimen
-                  className="plate-figure diagram"
-                  img={ai}
-                  alt={ai.alt}
-                  callouts={p.aiCallouts ?? []}
-                  lettered
-                  caption={`Fig. ${p.plate}${String.fromCharCode(98 + plain.length)}. AI pipeline. ${ai.caption}`}
-                  sizes="(min-width: 1100px) 90vw, 100vw"
-                />
+              <div className="pipeline" id={`${p.slug}-pipeline`}>
+                <h3>The AI pipeline</h3>
+                <div className="mount">
+                  <Specimen
+                    className="diagram"
+                    img={ai}
+                    alt={ai.alt}
+                    callouts={p.aiCallouts ?? []}
+                    lettered
+                    caption={ai.caption}
+                    sizes="(min-width: 1100px) 90vw, 100vw"
+                  />
+                </div>
                 {p.aiCallouts?.length ? <Key callouts={p.aiCallouts} className="key-diagram" /> : null}
                 <a className="full-size" href={ai.src} target="_blank" rel="noopener">
                   Open the diagram full size
@@ -335,12 +337,12 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
             </KeyScope>
           )}
 
-          <div className="plate-foot">
+          <div className="project-foot">
             {p.metrics?.length ? (
-              <div className="measure-block">
+              <div className="numbers" id={`${p.slug}-numbers`}>
+                <h3>Numbers</h3>
                 {p.measureLead && <p className="measure-lead">{p.measureLead}</p>}
                 <table className="measure">
-                  <caption>Measurements</caption>
                   <tbody>
                     {p.metrics.map((m) => (
                       <tr key={m.label}>
@@ -353,7 +355,8 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
               </div>
             ) : null}
 
-            <div className="foot-side">
+            <div className="build" id={`${p.slug}-build`}>
+              <h3>Stack and notes</h3>
               {p.testimonial?.quote && (
                 <blockquote className="testimonial">
                   <p>{p.testimonial.quote}</p>
@@ -363,17 +366,18 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
                   </footer>
                 </blockquote>
               )}
-
-              <p className="composition">
-                <i>Composition.</i> {p.stack.join(" · ")}
-              </p>
+              <ul className="stack">
+                {p.stack.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
 
               {p.notes.length > 0 && (
                 <details className="notes">
-                  <summary>Notes on the specimen</summary>
+                  <summary>Technical notes</summary>
                   {p.notes.map((n) => (
                     <div key={n.heading}>
-                      <h3>{n.heading}</h3>
+                      <h4>{n.heading}</h4>
                       <ul>
                         {n.items.map((t, i) => (
                           <li key={i}>{inline(t)}</li>
@@ -407,22 +411,5 @@ function ProjectPlate({ p, flip }: { p: Project; flip: boolean }) {
         </PlateMore>
       </KeyScope>
     </FoldingPlate>
-  );
-}
-
-// Method drawn as one specimen cut in section: four bands, each its own engraving texture, lettered like a key.
-function MethodSection() {
-  return (
-    <div
-      className="section-bar"
-      role="img"
-      aria-label="One project drawn as a bar cut into four bands: scope, build, ship, handover."
-    >
-      {["stipple", "vrule", "hrule", "grid"].map((b, i) => (
-        <span key={b} className={`band band-${i + 1} ${b}`}>
-          <i className="band-dot">{String.fromCharCode(97 + i)}</i>
-        </span>
-      ))}
-    </div>
   );
 }

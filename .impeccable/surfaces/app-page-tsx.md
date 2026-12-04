@@ -11,25 +11,25 @@ Portfolio home page (`app/page.tsx`), one page. Mode: Experience. The work leads
 
 ## Audience and job
 
-Recruiters (scan skill, stack, fit) and freelance clients (trust one developer with a whole app). Primary action: **See the work** (scrolls to the first project plate). Secondary: **Email me** (mailto). Proof: real project plates rendered from `content/projects/*.md` (files starting `_` ignored, `draft: true` hidden). Constraints: no rates or pricing; availability only "open for work"; no invented projects, clients, metrics or testimonials; missing content shows as marked placeholders.
+Recruiters (scan skill, stack, fit) and freelance clients (trust one developer with a whole app). Primary action: **See the work** (scrolls to the first project). Secondary: **Email me** (mailto). Proof: real projects rendered from `content/projects/*.md` (files starting `_` ignored, `draft: true` hidden). Constraints: no rates or pricing; availability only "open for work"; no invented projects, clients, metrics or testimonials; missing content shows as marked placeholders. The user asked for no single costume theme (it would box them into one kind of work), built from how they build plus the AI direction, impressive through motion and scroll and bold art direction; the portrait stays; everything else is open.
 
 ## Direction contract
 
-THESIS: The page is a natural-history plate book and Josh is the specimen. Each section is one plate, keyed with lettered callouts and hairline leaders to real facts. It refuses the developer-portfolio default: a split hero with a headshot, a stats strip, and a grid of project cards.
+THESIS: The whole page is one unbroken pen-plotter line: it draws Josh's portrait, steps off its last pass, wraps each project, passes the method and ends at the email address, because one person carries the work start to finish. It refuses the dark dev portfolio (mono accents, neon, project-card grid) and the cream editorial serif.
 
-OWN-WORLD: The whole surface is a deep botanical-green field (drenched). Line work, platemarks and set text are off-white. One vermilion is used only for callout dots and the primary action. The display face is IM Fell English (engraved serif) for titles, "Fig." numbering and lettered keys. The body is Schibsted Grotesk with tabular figures. Every plate sits inside a hairline platemark. Screenshots are tipped-in prints with an off-white mount. Leaders are horizontal hairlines only, with no diagonals, glow or neon.
+OWN-WORLD: Drenched saturated cobalt paper stock (#2433c4 family) is the whole surface. Line work and set text in white gel-pen off-white; deep navy for dense set text panels; one fluorescent orange pen reserved for the active leg of the line and the primary action only. Wide heavy grotesk display (Anybody, wide axis), plain grotesk body. Registration crosses at plate corners; plot readouts computed from the real drawing (path count, pen lifts, length). Screenshots mounted large on the stock. Live status in solid ink, Archived as a lifted dashed pen; each project opens with a numbered contents map that works as its index; method steps as numbered plot passes in a margin column.
 
-STORY: In seconds the visitor sees who Josh is and what he ships. Plate by plate they see two real shipped products, their AI pipelines and how he works. Then they either email him or keep reading.
+STORY: In seconds the visitor sees who Josh is and that he ships whole apps; following the line they see two real shipped products, their AI pipelines and how he works; the line ends at the email.
 
-FIRST VIEWPORT: The cutout portrait is Fig. 1 at poster scale, about 100svh tall, anchored right and bleeding off the right edge. Four horizontal leaders run from vermilion dots on the portrait to short labels: 6+ years, React · TypeScript · Python · C++ · SQL, performance · UX · DSA, AI-assisted work. The promise sits top-left in the large engraved serif: "Whole web apps and custom tools, from first sketch to shipped." Below it are the vermilion "See the work" button and the "Email me" text link. A JH monogram, the list of plates and "Open for work" form the top rule.
+FIRST VIEWPORT: Josh's cutout redrawn as a single continuous line at poster scale, right side, drawing itself in on load; the headline "Whole web apps and custom tools, from first sketch to shipped." huge and white on the left with the orange See the work button and the Email me link; JH, Work, How I work, Contact, Open for work along the top; the line exits off the fold toward the first project.
 
-FORM: Pinned whole by the user, so there is no list position. seed: none (pinned). The user's words: "World: a natural-history plate where the specimen is me ... First viewport: my cutout portrait as Fig. 1 at poster scale, bleeding off the right edge, with hairline leaders to short factual labels". Signature interaction: hovering or focusing a callout or its key entry lights the leader and dot in vermilion and sets the label in full off-white with a vermilion underline (vermilion text fails contrast on the field). On touch, a tap does the same, and nothing is hidden by default. Motion grammar: leaders draw in once when a plate enters view. Under reduced motion the leaders are static.
+FORM: assigned direction One Line, position 5 on the ordered grounded list; seed:c94acae15c4daad4. Signature interaction: scroll advances the pen; the line draws down the page and the current leg glows orange. Motion grammar: one draw-on line is the page's motion; the only other movement is the fold/open morph of a project, which the user asked for in an earlier session and stays; under reduced motion the full line shows drawn and folding is instant.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 ## Sequence
 
-Fig. 1 (Josh) → one plate per project (by `plate`/`order`) → AI work plate (projects with `ai: true`) → Method plate (scope, build, ship, handover) → contact plate (warm portrait as a framed print, mailto, GitHub, LinkedIn).
+Fig. 1 (Josh, line portrait) → one section per project (by `plate`/`order`) → AI work → How I work (plot passes) → contact (warm portrait, mailto, GitHub, LinkedIn), the line terminating at the address.
 
 ## Unresolved
 

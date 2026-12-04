@@ -1,305 +1,241 @@
 ---
 name: Josh Hurlburt
-description: A natural-history plate book where the developer is the specimen.
+description: One unbroken pen-plotter line on cobalt stock, drawing the developer and then carrying the work to the email address.
 colors:
-  field: "#173528"
-  field-deep: "#0f261c"
-  line: "#ece7d8"
-  line-dim: "rgb(236 231 216 / 0.3)"
-  platemark-outer: "rgb(236 231 216 / 0.5)"
-  platemark-inner: "rgb(236 231 216 / 0.2)"
-  muted: "#afc0ae"
-  ochre: "#d9a650"
-  ochre-dim: "rgb(217 166 80 / 0.42)"
-  wash-moss: "#1b3b2b"
-  wash-teal: "#163a38"
-  wash-olive: "#283a22"
-  wash-slate: "#192f34"
-  tint-sage: "#9cc09a"
-  tint-teal: "#79b3b0"
-  vermilion: "#ee5530"
-  vermilion-hi: "#f46d4b"
-  ink: "#0c1f16"
+  stock: "#2433c4"
+  pen: "#f3f0e8"
+  pen-soft: "#c9cdf3"
+  pen-faint: "rgb(243 240 232 / 0.28)"
+  orange: "#ff6b2c"
+  orange-hi: "#ff8550"
+  navy: "#0d1452"
 typography:
   display:
-    fontFamily: "IM Fell English, Iowan Old Style, Georgia, serif"
-    fontSize: "clamp(2.75rem, min(1rem + 3.2vw, 7svh), 5rem)"
-    fontWeight: 400
-    lineHeight: 1
-    letterSpacing: "-0.012em"
+    fontFamily: "Anybody, Arial Narrow, system-ui, sans-serif"
+    fontSize: "clamp(3rem, min(5.4vw, 9.4svh), 5.4rem)"
+    fontWeight: 800
+    lineHeight: 0.94
+    letterSpacing: "-0.025em"
+    fontVariation: "'wdth' 112"
   headline:
-    fontFamily: "IM Fell English, Iowan Old Style, Georgia, serif"
-    fontSize: "clamp(2.3rem, 1.5rem + 2.4vw, 3.7rem)"
-    fontWeight: 400
-    lineHeight: 1.02
-  headline-side:
-    fontFamily: "IM Fell English, Iowan Old Style, Georgia, serif"
-    fontSize: "clamp(2.3rem, 1.4rem + 1.9vw, 3rem)"
-    fontWeight: 400
-    lineHeight: 1.02
-  plate-numeral:
-    fontFamily: "IM Fell English, Iowan Old Style, Georgia, serif"
-    fontSize: "clamp(2.6rem, 1.6rem + 2.6vw, 4.2rem)"
-    fontWeight: 400
-    lineHeight: 0.75
-  statement:
-    fontFamily: "IM Fell English, Iowan Old Style, Georgia, serif"
-    fontSize: "clamp(1.7rem, 1rem + 2.3vw, 3rem)"
-    fontWeight: 400
-    lineHeight: 1.1
+    fontFamily: "Anybody, Arial Narrow, system-ui, sans-serif"
+    fontSize: "clamp(2.6rem, 5vw, 4.6rem)"
+    fontWeight: 800
+    lineHeight: 0.98
+    letterSpacing: "-0.03em"
+    fontVariation: "'wdth' 125"
   title:
-    fontFamily: "IM Fell English, Iowan Old Style, Georgia, serif"
-    fontSize: "2rem"
-    fontWeight: 400
-  caption:
-    fontFamily: "IM Fell English, Iowan Old Style, Georgia, serif"
-    fontSize: "1.05rem"
-    fontWeight: 400
-  lede:
-    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "1.15rem"
-    fontWeight: 400
-    lineHeight: 1.55
+    fontFamily: "Anybody, Arial Narrow, system-ui, sans-serif"
+    fontSize: "clamp(1.6rem, 2.6vw, 2.25rem)"
+    fontWeight: 800
+    lineHeight: 0.98
+    letterSpacing: "-0.015em"
+    fontVariation: "'wdth' 118"
   body:
-    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.55
-  label:
-    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "0.95rem"
+  lede:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(1.08rem, 1.3vw, 1.28rem)"
     fontWeight: 400
-    fontFeature: "tnum, lnum"
+    lineHeight: 1.5
+  label:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "0.85rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  figure:
+    fontFamily: "Anybody, Arial Narrow, system-ui, sans-serif"
+    fontSize: "1.35rem"
+    fontWeight: 800
+    fontFeature: "'tnum', 'lnum'"
 rounded:
-  none: "0px"
-  btn: "2px"
+  hairline: "2px"
   round: "50%"
 spacing:
-  platemark: "clamp(10px, 1.4vw, 20px)"
-  plate-pad: "clamp(22px, 4.4vw, 76px)"
-  inner-rule: "6px"
-  sm: "0.75rem"
-  md: "1.5rem"
-  lg: "2.5rem"
-  xl: "3.5rem"
+  page: "clamp(22px, 5vw, 84px)"
+  gap-sm: "0.75rem"
+  gap-md: "1.25rem"
+  gap-lg: "2rem"
+  section: "clamp(5rem, 10vw, 8rem)"
 components:
   button-primary:
-    backgroundColor: "{colors.vermilion}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.btn}"
-    padding: "0 1.5rem"
-    height: "3rem"
+    backgroundColor: "{colors.orange}"
+    textColor: "{colors.navy}"
+    rounded: "{rounded.hairline}"
+    padding: "0 1.75rem"
+    height: "3.25rem"
   button-primary-hover:
-    backgroundColor: "{colors.vermilion-hi}"
+    backgroundColor: "{colors.orange-hi}"
   button-outline:
-    textColor: "{colors.line}"
-    rounded: "{rounded.btn}"
-    padding: "0 0.9rem"
-    height: "2.5rem"
-  link-quiet:
-    textColor: "{colors.line}"
-    padding: "0.6rem 0"
-  plate:
-    backgroundColor: "{colors.field}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.plate-pad}"
-  running-bar:
-    backgroundColor: "{colors.field-deep}"
-    textColor: "{colors.line}"
+    backgroundColor: "transparent"
+    textColor: "{colors.pen}"
+    rounded: "{rounded.hairline}"
+    padding: "0 1.25rem 0 1rem"
     height: "3rem"
-  specimen-label:
-    textColor: "{colors.line}"
-    padding: "0.4rem 1.1rem"
-    width: "24rem"
   mount:
-    backgroundColor: "{colors.line}"
-    textColor: "{colors.ink}"
-    padding: "10px"
-  key-item:
-    textColor: "{colors.line}"
-    padding: "0.75rem 0 0.8rem"
-  key-item-active:
-    backgroundColor: "rgb(236 231 216 / 0.05)"
+    backgroundColor: "{colors.navy}"
+    rounded: "{rounded.hairline}"
+    padding: "clamp(6px, 0.8vw, 12px)"
+  notes-panel:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.pen-soft}"
+    rounded: "{rounded.hairline}"
+    padding: "1.25rem 1.5rem"
+  callout-pin:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.pen}"
+    rounded: "{rounded.round}"
+    size: "1.75rem"
+  callout-pin-active:
+    backgroundColor: "{colors.pen}"
+    textColor: "{colors.navy}"
+  running-bar:
+    backgroundColor: "{colors.stock}"
+    textColor: "{colors.pen-soft}"
+    height: "3.5rem"
 ---
 
 # Design System: Josh Hurlburt
 
 ## Overview
 
-**Creative North Star: "The Specimen Plate"**
+**Creative North Star: "One Line"**
 
-The site is a natural-history plate book and its author is the specimen. It is hand-coloured: each plate is laid in its own green wash over paper grain, a muted ochre picks out the book's furniture, off-white does the line work, the platemarks and the set text; a single vermilion marks what you can act on and what is currently lit. Every section after Fig. 1 is a numbered plate: a double-ruled platemark, a running head across its top ending in a large roman numeral ("Plate II"), and a "Fig. N." heading. Its facts are keyed to the figure with small dots, horizontal hairline leaders and lettered entries (a., b., c.).
+The page is a single sheet of saturated cobalt stock and one pen-plotter line drawn across it. The line first plots Josh's portrait as one continuous ridgeline stroke, steps off its last pass, wraps each project's mounted screenshot, ticks past each method pass in the margin, and comes to rest along the baseline of the email address. One line, one person, start to finish: the drawing is the argument.
 
-Density is a printed plate's: generous margins inside each platemark, a narrow column of set text beside a large figure that breaks the platemark and runs to the edge of the screen, then an outcome set as a large serif statement, a row of tipped-in prints, and a record (measurements, composition, notes). The engraved serif carries titles, numerals, figure numbers, captions, key letters and statements; the grotesk carries everything a reader has to scan. Screenshots, diagrams and photographs are tipped-in prints on an off-white mount, never floating cards.
+Everything else is set in the same two inks the plotter would hold. Line work and set text are a white gel-pen off-white; dense material (screenshot mats, technical notes) sits on deep navy; one fluorescent orange pen is reserved for the leg being drawn right now and for the primary action. Type is a wide, heavy grotesk for display and a plain grotesk for reading. The density is poster-like at the top and gets quieter and more tabular as the page goes down into the evidence.
 
-Rejected by the brief: the developer-portfolio default of a split hero with a headshot, a stats strip and a grid of project cards; diagonal leaders or hatching, glow and neon.
+The world refuses the dark developer portfolio (mono accents, neon, a grid of project cards) and the cream editorial serif. It has no light theme; the stock is the surface.
 
 **Key Characteristics:**
-- Hand-coloured: every plate sits in its own green wash (moss, teal, olive, slate) with a warm bloom and a cool pool, over a fine paper grain; the deep field shows between plates.
-- Double-ruled platemarks: a 1px outer line at 50% off-white and a fine inner line 6px inside at 20%.
-- Book furniture: a running head and roman plate numeral on every plate, a colophon to close.
-- Callouts: vermilion dot, horizontal hairline leader, lettered serif label, mirrored in a lettered key; dense diagrams carry lettered dots only.
-- Engraved serif for naming, numbering and statements; grotesk with tabular figures for reading.
-- Prints on an off-white mount with a soft drop shadow are the only lifted objects.
+- One full-bleed cobalt surface; no cards, no alternating section bands.
+- A page-long SVG line, scroll-drawn, running behind all type.
+- Two inks plus one orange pen; orange is never text.
+- Wide heavy display (Anybody, width axis 104 to 140) over a plain grotesk body (Hanken Grotesk).
+- Drafting marks from the plotter's own vocabulary: registration crosses, plot readouts, numbered circles, solid and dashed pen strokes.
+- Hairline 2px corners on rectangles; true circles for numbers, pins and the monogram.
 
 ## Colors
 
-Watercolour over an engraving: a family of dark greens laid plate by plate, off-white line work, a muted ochre for the book's furniture, and one hot vermilion held in reserve.
+A drenched single-hue system: cobalt paper, white pen, navy mats, and one fluorescent orange.
 
 ### Primary
-- **Specimen Vermilion** (`vermilion`): callout dots and Method band dots, the primary button, and the lit state (active leader, active key rule, active label underline, current plate in the running bar, link and control hover). Never used as text colour on the field.
-- **Lit Vermilion** (`vermilion-hi`): hover fill of the primary button only.
-
-### Secondary
-- **Plate Ochre** (`ochre`): the furniture of the book, never an action. Plate numerals, "Fig. N." marks, key and callout letters, specimen-label field names, the "Outcome." lead, the "Measurements" caption and measurement values, and the running-bar numerals. 5.5:1 or better on every wash, so it may be set as text.
-- **Ochre Hairline** (`ochre-dim`): the specimen-label frame and row rules, the outcome rule, the colophon double rule and the running-bar rule. A 7% ochre fill tints the specimen label as a card of older paper.
-
-### Plate Washes
-Each plate sets `--wash` (base), `--bloom` (a warm or cool radial wash, placed with `--bloom-at`) and `--pool` (a dark radial pool, `--pool-at`), over an SVG paper grain at 7%.
-- **Moss** (`wash-moss`): Fig. 1 and the contact plate, the bookends, with an ochre bloom behind the sitter (moved low on stacked layouts, where the portrait sits low).
-- **Teal** (`wash-teal`): project plates in odd positions, with a teal bloom.
-- **Olive** (`wash-olive`): flipped project plates, with an ochre bloom.
-- **Slate** (`wash-slate`): the Method plate, with a sage bloom.
-- **Method tints** (`ochre`, `tint-sage`, `tint-teal`, `line`): one pigment per stage band; the band's border, a 14% fill and its engraving texture are drawn in it.
+- **Fluorescent Plotter Orange** (orange): the active leg of the page line, the pen nib that rides its tip, the primary button fill, and the text caret. Hover lifts to **Orange Highlighter** (orange-hi). Nothing else.
 
 ### Neutral
-- **Botanical Field** (`field`): the default plate wash and browser theme colour.
-- **Deep Field** (`field-deep`): the page behind the plates (the gutters and the colophon), the running bar, the scrollbar track, and the dark halo stroke behind leaders so they read over screenshots.
-- **Plate Off-White** (`line`): body text, headings, dot rings, engraving textures, the mount and print paper, focus outline.
-- **Platemark Outer** (`platemark-outer`): the outer platemark line.
-- **Platemark Inner** (`platemark-inner`): the fine inner platemark line, 6px inside the outer.
-- **Platemark Hairline** (`line-dim`): running-head rule, key rules, measurement-table dotted rules, placeholder borders, resting link underlines.
-- **Lichen Grey-Green** (`muted`): metadata, captions, running-head text, callout labels at rest, table row labels, placeholder text.
-- **Ink** (`ink`): text on vermilion and on the off-white mount; the dark ring around dots.
+- **Cobalt Stock** (stock): the whole page surface, the running bar, and the theme color. Also the knockout ring around the orange nib so it reads as sitting on the paper.
+- **Gel Pen White** (pen): all set text, headlines, the portrait stroke, completed line legs, outline buttons, focus rings, and the solid "live" status stroke.
+- **Soft Pen** (pen-soft): secondary text (definition terms, captions, readouts, the running bar's current-section label, notes body), the archived dashed stroke, and lifted line legs. Holds 5.7:1 on the stock.
+- **Faint Pen** (pen-faint): hairline rules, registration crosses, placeholder dashes, and link underlines at rest. Never used for text.
+- **Mat Navy** (navy): screenshot mounts, the technical-notes panel, callout pin fills, button text on orange, and selection text.
 
 ### Named Rules
-**The Reserved Vermilion Rule.** Vermilion marks only the primary action, callout dots and the lit or current state. If it appears anywhere at rest beyond those, it is wrong.
+**The One Orange Pen Rule.** Orange marks only the leg being drawn, its nib, and the primary action (See the work, Email me). No orange text, borders, icons or hover states elsewhere.
 
-**The Furniture Is Ochre Rule.** Ochre names and numbers (numerals, Fig. marks, letters, figures, frames); it never marks an action, a hover or the lit state. Those stay vermilion.
-
-**The Wash Per Plate Rule.** Colour comes in as whole-plate washes, never as tinted cards or coloured boxes inside a plate. A new plate takes the next wash in the sequence; keep body text off-white on all of them.
-
-**The Underline, Not Red Text Rule.** Vermilion fails contrast as text on the field, so a lit label stays off-white and gains a 1.5px vermilion underline instead.
+**The Two Inks Rule.** Every non-orange mark is Gel Pen White at full, soft or faint strength, or Mat Navy. A new surface introduces no new hue.
 
 ## Typography
 
-**Display Font:** IM Fell English (with Iowan Old Style, Georgia, serif), regular and italic, weight 400 only.
-**Body Font:** Schibsted Grotesk (with system-ui, sans-serif).
+**Display Font:** Anybody, variable width axis (with Arial Narrow, system-ui)
+**Body Font:** Hanken Grotesk (with system-ui)
 
-**Character:** An engraved, slightly irregular book face names and numbers things; a crisp contemporary grotesk does the explaining. The contrast is the plate book itself: engraver's lettering over a typeset key.
+**Character:** A stretched, heavy poster grotesk pulled wide like plotter lettering, against a calm modern grotesk that stays out of the way. There is no monospace face; numbers get tabular figures from the display face instead.
 
 ### Hierarchy
-- **Display** (400, clamp 2.75rem to 5rem sized by the smaller of width and height, line-height 1, max 17ch): the Fig. 1 promise only, so the whole hero fits one laptop screen. Stacked layouts use clamp 2.5rem to 4.2rem.
-- **Headline** (400, clamp 2.3rem to 3.7rem, line-height 1.02): plate titles. In a project's side column it caps at 3rem so the longest name fits one line. The leading "Fig. N." is set at 0.5em, italic, in ochre, so the name reads first. The contact plate runs larger (up to 4.4rem, 14ch).
-- **Plate numeral** (400 roman, clamp 2.6rem to 4.2rem, line-height 0.75): the "II", "III" at the right end of each running head, after an italic "Plate".
-- **Statement** (400, clamp 1.7rem to 3rem, line-height 1.1, max 30ch): the "Outcome." pull line on project plates, the imprint in the colophon (italic, up to 3.2rem) and, smaller (1.5rem to 2rem, 22ch), the plain sentence that leads a measurements table.
-- **Title** (400, 2rem): Method stage names.
-- **Caption** (400 italic, 1.05rem to 1.2rem, muted): figure captions, running-head text, "Measurements", "Composition.", label-card field names.
-- **Lede** (400, 1.15rem, max 46ch): the first paragraph under a heading.
-- **Body** (400, 1rem at a 17px root, line-height 1.55, 58 to 68ch): key entries, notes and running text; lead terms in 600.
-- **Label** (400, 0.95rem): label-card values, table row labels and measurement values (values at 600, tabular).
-
-Body copy, list items, captions and label values set `text-wrap: pretty` so no paragraph ends on one word; headings balance.
+- **Display** (800, clamp(3rem, min(5.4vw, 9.4svh), 5.4rem), 0.94, width 112): the hero headline only. On phones it narrows to width 104 at clamp(2.5rem, 11.5vw, 3.4rem).
+- **Headline** (800, clamp(2.6rem, 5vw, 4.6rem), 0.98, width 125): section heads (How I work, Contact). Project names use width 108 and are sized to their column with container units so a long name sets on one line.
+- **Title** (800, clamp(1.6rem, 2.6vw, 2.25rem), width 118): sub-sections inside an open project; method pass names step up to clamp(1.8rem, 3vw, 2.5rem).
+- **Body** (400, 17px root at 106.25%, 1.55): reading text; ledes at clamp(1.08rem, 1.3vw, 1.28rem) capped at 34em; notes capped at 68ch.
+- **Label** (400 to 600, 0.8 to 0.95rem): definition terms, captions, readouts and pass numbers in Soft Pen. Sentence case, no letter-spacing, never uppercase.
+- **Figure** (Anybody 800, 1.35rem, tabular lining numerals): metric values, right-aligned; commas and periods stay proportional.
 
 ### Named Rules
-**The Fig. Numbering Rule.** Every plate is "Plate N" in its running head and "Fig. N." in its heading, with the same number. Its figures take letters in reading order: the cover is "Fig. Na.", the prints follow, and a pipeline diagram is always the last letter. Numbering is sequential down the page.
+**The Wide Display Rule.** Every display setting uses Anybody at weight 800 or 900 with the width axis above 100 (104 to 140). Body type never borrows the display face except for bold lead-ins, figures and the email address.
 
-**The Tabular Digits Rule.** Measurement values are tabular and lining, but the comma and full stop stay proportional so the grotesk's wide tabular punctuation does not gap the numbers. Prose and hostnames stay proportional.
+**The No Costume Mono Rule.** Code-flavored type is not a signal of being a developer here. Readouts, numbers and labels are set in the grotesks.
 
 ## Layout
 
-The page is a single column of plates separated by the platemark inset (10px to 20px), which is also the outer margin; each plate pads its content by 22px to 76px and opens with its running head. A slim running bar is fixed to the top once Fig. 1 has scrolled away, so in-page jumps leave 4rem of scroll padding.
+One column of full-width plates with a fluid side gutter (page: clamp(22px, 5vw, 84px)) and generous vertical rhythm (section padding clamp(5rem, 10vw, 8rem); projects clamp(4rem, 10vw, 8rem) on top). The hero fills the first viewport: copy left at up to min(50rem, 58vw), the plotted portrait anchored bottom right at poster scale, bleeding slightly past the gutter, with its readout set to its left.
 
-**Fig. 1.** From 1280px the portrait is a column of its own, exactly one screen tall, rising into the plate's top padding and bleeding past the right platemark; the promise column keeps 17rem clear for the leader labels. From 768px to 1279px it is a two-column grid: masthead, index, headline and actions run across (from 1000px the headline and actions keep to the left column), and the portrait sits right beside the intro, caption and lettered key. Below 768px everything stacks: promise, actions, portrait, caption, key, then the intro.
+A project is a two-column plate: a side column (18rem to 26rem) holding name, lede, the label list, a numbered contents map and the fold control, against a cover column (up to 48rem) with the mounted screenshot. Opened, the cover column takes the rest of the width and the plate unfolds downward into screens, an optional diagram, and a numbers-and-stack foot. The method section uses a margin column (clamp(0rem, 11vw, 11rem)) for pass numbers beside a 40rem text column.
 
-**Project plates** start folded (see Folding Plate). Folded, from 1100px, a plate is a spread: the side column (title, intro, specimen label, fold control) at one edge and a 36rem column at the other holding the cover as a plain print and the outcome beneath it; below 1100px it stacks title, intro, label, the cover centred at 85% (max 30rem), outcome and fold control. Open, from 1100px the top of a plate is a 19 to 23rem side column (heading, specimen label, lettered key) beside the cover, with a 10rem gutter the leaders and labels occupy. The cover runs through the platemark to the edge of the screen; plates alternate sides. Below the top come the outcome statement, a row of prints scaled to one shared height (phone screenshots stay at phone width), the pipeline diagram at full plate width with its key in a row beneath, and a two-column record. Below 1100px the side column dissolves: heading, cover, key, then the rest, with phone prints capped at 16rem.
+Breakpoints: at 1100px everything stacks to one column (project order: head, cover, contents, toggle) and the portrait becomes an in-flow figure pushed to the right edge. At 720px the hero reorders so the portrait follows the actions, the facts drop to two columns, the running bar drops its section list, and pass numbers move above their names. On narrow screens the page line travels the left and right margins (6px from the edge) so it never crosses text.
 
-**Method.** One drawing across the plate width, four equal bands, with the four stages set in columns directly under their bands; on phones the stages stack.
-
-Vertical rhythm inside a plate steps through 1rem, 1.5rem, 2.25rem, 2.5rem, 3rem and 3.5rem gaps, with 3rem to 5.5rem between the parts of a project plate. Breakpoints: 768px, 900px (running bar collapses), 1000px, 1100px, 1280px.
+### Named Rules
+**The Behind The Type Rule.** The page line lives on a layer beneath every plate (z-index 0 against 1). It may pass behind headings and mounts; it is never drawn over type, and on phones it keeps to the margins.
 
 ## Elevation & Depth
 
-The field is not flat but it is not lifted either: each plate's wash pools darker in one corner and blooms lighter in another, as watercolour does, over a faint paper grain. Plates are drawn, not lifted: two hairlines are their only edge. Depth exists for one class of object, the tipped-in print (project covers, screenshots, pipeline diagrams, the contact portrait), which sits on off-white paper with a soft, low drop shadow, as if pasted onto the page. The running bar is a deeper green band with a hairline under it, not a shadow.
+Flat stock, with one exception. Depth comes from the navy mat against the cobalt, not from light. The only shadow in the system belongs to the navy mount that carries a screenshot or photo, a long soft drop that lifts it off the sheet like a print laid on paper. The running bar separates by a faint hairline, not a shadow.
 
 ### Shadow Vocabulary
-- **Tipped-in print** (`box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65)`): under every mounted print.
-- **Mount ring** (`box-shadow: 0 0 0 6px var(--line)`): the 6px off-white mount around covers and diagrams, combined with the print shadow.
-- **Dot ring** (`box-shadow: 0 0 0 1.5px var(--ink)`): the ink outline that keeps a vermilion dot legible over a screenshot. It is a drawn ring, not depth.
+- **Mount lift** (`box-shadow: 0 30px 60px -32px rgb(4 6 40 / 0.75)`): navy mounts only (project covers, extra screens, the AI diagram, the contact photo).
 
 ### Named Rules
-**The Only Prints Lift Rule.** Nothing but a mounted print casts a shadow. Text, buttons, keys, labels, plates and the running bar stay flat.
+**The Mounted Print Rule.** Navy mounts are the only shadowed objects. Buttons, panels, pins and bars stay flat.
 
 ## Shapes
 
-Rectilinear plates with square corners and double hairline frames; the specimen label repeats the double frame at 3px. Circles are the one recurring curve: the monogram ring, callout dots and their rings, the Method band dots, and the "open for work" marker (a ring with a filled centre). Buttons have a barely softened 2px corner. Leaders are strictly horizontal straight lines, and engraving textures are stipple, vertical rules, horizontal rules and grid only.
+Hairline corners (2px) on every rectangle: buttons, mounts, the notes panel, focus rings. Everything numbered or pinned is a true circle with a 1.5 to 2px pen stroke: the JH monogram, contents numbers, callout pins and key letters, the open-for-work bullet. Rules are 1 to 1.5px Faint Pen hairlines. The page line is a round-capped, round-joined stroke (1.6 for drawn legs, 1.4 for lifted legs, 2.4 for the active orange leg); its wraps turn corners on 14px quadratic radii. Registration crosses (22px, 1.5px arms) sit at plate corners.
 
 ## Components
 
 ### Buttons
-Plain and printed: a solid block of ink on vermilion.
-- **Shape:** near-square (2px radius), 3rem tall, 1.5rem side padding.
-- **Primary:** vermilion fill, ink text, grotesk 600 with 0.01em tracking. One per screen region: "See the work" in Fig. 1, "Email me" in the contact plate.
-- **Hover / Focus / Active:** fill shifts to Lit Vermilion; active presses down 1px; focus is the global 2px off-white outline at 3px offset.
-- **Outline (Copy address):** transparent with a hairline border, 2.5rem tall; border turns vermilion on hover. Its label changes to "Copied", and a muted status line under the address says what happened, including when copying is blocked.
-- **Quiet link:** a secondary action sits beside the primary as underlined text (500 weight), never a second filled button.
-
-### Links
-Underlined in off-white at 30% with a 0.28em offset; on hover the underline turns vermilion. Index and running-bar links drop the underline and gain a bottom rule on hover.
+Few, direct, and pen-drawn.
+- **Shape:** hairline corners (2px).
+- **Primary:** orange fill, navy Anybody 800 at width 112 and 1.1rem, 3.25rem tall, 1.75rem side padding. Used for See the work and Email me only.
+- **Hover / Focus:** fill to orange-hi and a 2px lift; press drops back. Focus is a 3px Gel Pen White outline at 4px offset. Under reduced motion there is no transition.
+- **Outline (fold control, copy address):** transparent with a 1.5 to 2px Gel Pen White border, pen text in Hanken Grotesk 600 to 700, hover fills with 10% pen. The fold control carries a drawn plus that collapses to a minus when open.
+- **Quiet link:** the secondary action beside the primary is a bold underlined text link with a Faint Pen underline.
 
 ### Navigation
-- **Masthead:** the top rule of Fig. 1: a circular JH monogram in the serif, name and role, then an inline index (Work, Method, Contact) and a muted "Open for work" marker. It wraps on narrow screens; there is no hamburger.
-- **Running bar:** fixed, 3rem, deep field with a hairline under it. It slides in once Fig. 1 is off screen and is inert while hidden. It holds the JH ring (back to Fig. 1), the current plate ("Plate III ThinkAutomated", announced politely), and links to every plate with numeral and name; the current one carries a vermilion rule. Below 900px it keeps only the current plate and Contact. Under reduced motion it appears without sliding.
+- **Top bar:** circled JH monogram, name with role in Soft Pen, three plain text links (underline on hover), and the open-for-work status at the end.
+- **Running bar:** a 3.5rem cobalt strip with a faint bottom hairline that slides down once the hero is passed. It shows the monogram in Anybody at width 140, the current section in Soft Pen, and section links; the current one is Gel Pen White with a 2px underline. Hidden list on phones.
+- **Project contents map:** a numbered list (circled numbers, 1.6rem, 1.5px pen stroke) whose items link into the project's parts. It is the project's index.
 
-### Running Head and Plate Numeral (signature)
-Book furniture across the top of every plate: italic serif "J. Hurlburt, specimens of work" at left (hidden on narrow screens), the plate's name centred, and "Plate" with a large roman numeral at right, over a hairline rule. Decorative (hidden from assistive tech), since the heading carries the same name.
+### Mounts
+- **Background:** Mat Navy, padding clamp(6px, 0.8vw, 12px), 2px corners, the mount lift shadow.
+- **Content:** screenshots and photos at full mount width, captioned beneath in Soft Pen 0.9rem.
 
-### Specimen Label
-The herbarium card for a project: an ochre double-ruled box on a 7% ochre tint (max 24rem) of rows with italic serif ochre field names (Role, Year, Status, Type, Live at) in a 5.25rem column and grotesk values, dotted hairlines between rows. The live site link lives here.
+### Status and Labels
+- **Label list:** a two-column definition list (Soft Pen terms, 600-weight values).
+- **Status stroke:** a 1.6rem pen stroke before the status value, solid Gel Pen White for live, dashed Soft Pen for archived. An archived project's line leg is drawn dashed too.
+- **Placeholder:** a dashed Faint Pen box with a bold "Placeholder:" lead and Soft Pen text, so missing content is never mistaken for real content.
 
-### Callout Specimen (signature)
-A figure with absolutely placed marks. Each mark is a 9px vermilion dot with an ink ring inside a 19px off-white ring; a horizontal hairline leader (1px off-white over a 3.5px deep-field halo) runs from the dot to a label in the gutter: italic serif letter in ochre, serif term in muted, and on Fig. 1 a full off-white fact line. Dots sit on a feature of the image and their leaders run through clear rows of it, never across its art. Leaders draw outward once (1.1s, ease-out-expo `cubic-bezier(0.16, 1, 0.3, 1)`, staggered 140ms) when the figure enters view; under reduced motion or without JS they are simply present.
-- **Lit state** (hover or tap on a mark or its key entry): the lit mark's ring scales 1.3 and turns vermilion, its leader turns vermilion at 2px, its label goes full off-white with a 1.5px vermilion underline, and every other mark in the plate dims to 30%.
-- **Lettered variant:** below 1100px, and always on dense diagrams, leaders and labels are dropped; dots grow to 22px and carry their italic letter in ink. A pipeline diagram runs at full plate width with its dots beside the diagram's own stage headers and its key in a row of columns beneath, plus a link to open it full size.
+### Callout Pins and Key
+Navy circles (1.75rem) with a 2px pen ring and an Anybody 800 number or letter, pinned at percentage coordinates over a mounted image. The matching key lists each pin's term and text. Hovering either side activates the pair: the pin inverts to pen fill with navy text and scales 1.12, the key term underlines, the others dim. Pins appear only when the project is open.
 
-### Lettered Key
-An ordered list paired with the figure: a 1.75rem column for the italic serif letter, then a 600-weight term and its sentence, hairline rules between entries. Entries are not tab stops; their text is the content. When lit, an entry's top rule becomes 2px vermilion, the row takes a 5% off-white wash; the other entries dim to 45%. One entry per plate is lit at a time, shared with the figure.
+### Notes Panel
+A Mat Navy disclosure with 1.25rem by 1.5rem padding and a drawn plus/minus marker; body in Soft Pen 0.95rem with bold terms in Gel Pen White.
 
-### Method Section
-One project drawn in section: a bar of four equal outlined bands, each hand-coloured in its own pigment (ochre, sage, teal, off-white) with a 14% fill and its engraving texture (stipple, vertical rules, horizontal rules, grid) drawn in the same pigment at 60%, each with a 26px vermilion dot lettered a to d on its top-left corner. Hovering a stage lights its band to full strength and dims the others.
+### The Page Line (signature)
+A full-page SVG built from the live layout and rebuilt on every reflow. It starts where the portrait's single stroke ends and visits each marked element in order: wrapping a mount (top, right side, bottom), ticking toward a method pass number, and ending along the email address's baseline. Scrolling draws it to three quarters of the viewport height; the trailing 520px is orange with an orange nib (5px radius, cobalt ring). The nib stays at rest once the line finishes. Under reduced motion the whole line shows drawn, with no orange leg.
 
-### Measurements
-A plain-language serif sentence first ("About half of all results pages end in a click through to Amazon."), then the table: captioned "Measurements" in italic serif, an ochre caption, muted row labels left, 600-weight tabular values in ochre right, dotted hairline rules between rows, max 34rem.
-
-### Mounted Print
-Screenshots, diagrams and photos sit on off-white paper (6px to 12px border) with the tipped-in print shadow and an italic serif caption ("Fig. 2b."). Linked mounts open the full image and rise 3px on hover.
-
-### Folding Plate (signature)
-Project plates open folded, showing only what decides interest: title, intro, specimen label, the cover as a smaller print without callouts, and the outcome. The fold control is an outlined button (3rem, off-white hairline, 6% off-white fill, vermilion border on hover) with a drawn plus that closes to a minus: "Open the full plate" / "Fold the plate", `aria-expanded`, with a muted line under it saying what opening adds ("Inside: the keyed cover, 2 more prints, the AI pipeline, measurements and notes."). A second "Fold the plate" closes the open plate's foot and hands focus back to the top control. Folded content stays in the page as `hidden="until-found"`, so find-in-page reaches it and opens the plate.
-- **Motion:** a view transition. Opening (0.6s, ease-out-expo): the cover, outcome and fold control morph to their open places, the plates below slide down as whole pieces, the opened content unrolls downward from the folded plate's bottom edge, and the cover's leaders draw in again. Folding near the plate's head reverses it in 0.45s. Folding from the foot, where the page must jump back to the head, does not morph: the open view lifts 2.5rem and fades while the folded plate settles in from below. Below 1100px the letter key sits after the fold control, so opening always unrolls below it. Reduced motion skips the transition and fades the opened content in; browsers without view transitions switch instantly.
-
-### Placeholder
-Missing content shows as a dashed hairline box with a muted "Placeholder:" lead and a short note of what belongs there, lighter than any real link.
-
-### Colophon
-The tail-piece after the last plate: a short ochre double rule, a large ochre JH ring, the imprint "J. Hurlburt del. et fecit, {year}." in italic serif (up to 3.2rem), one muted line on the typefaces and build, and "Back to Fig. 1".
+### The Plotted Portrait (signature)
+A generated single-path ridgeline drawing, stroked 1.15 in Gel Pen White with a non-scaling stroke, drawing in over 3.6s on load. Its readout ("Plot 01 · Portrait", line and pass counts) sits beside it in Soft Pen tabular figures.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** give every new plate a double-ruled platemark, a running head with its roman numeral, and a "Fig. N." serif heading with the number set small in ochre, and the next plate wash.
-- **Do** key facts to a figure with dot, horizontal leader and lettered key, route leaders through clear rows of the image, and keep the key as the narrow-screen fallback.
-- **Do** show the lit state as off-white text with a vermilion underline, and dim the siblings.
-- **Do** set screenshots, diagrams and photos as mounted prints on the off-white paper, lettered in reading order.
-- **Do** use tabular lining figures for measurement values, with proportional punctuation.
-- **Do** mark missing content with a dashed placeholder rather than inventing it.
+- **Do** keep the whole page on Cobalt Stock and put dense material on Mat Navy mounts or panels.
+- **Do** reserve orange for the active line leg, its nib and the primary action.
+- **Do** show state in the line's own language: solid stroke for live, dashed lifted stroke for archived, circled numbers for indexes.
+- **Do** set display type in Anybody 800 or 900 with the width axis above 100.
+- **Do** keep the line behind type, and in the margins on phones.
+- **Do** mark missing content with the dashed Placeholder treatment.
+- **Do** show the fully drawn line, with no animation, under reduced motion; the project fold/open morph is the only other motion.
 
 ### Don't:
-- **Don't** set vermilion text on the field; it fails contrast.
-- **Don't** use ochre for actions, hovers or the lit state, add a third accent, or bring in a light theme.
-- **Don't** colour boxes or cards inside a plate; colour arrives as the whole plate's wash.
-- **Don't** draw diagonal or curved leaders or hatching, or add glow or neon to any line.
-- **Don't** put shadows on anything except mounted prints.
-- **Don't** make callouts or key entries tab stops; their text is already readable.
-- **Don't** show a project plate open by default, or hide its title, label, cover or outcome behind the fold.
-- **Don't** fall back to a split hero with a headshot, a stats strip or a grid of project cards.
+- **Don't** structure the page with cards or a project-card grid.
+- **Don't** set any text in orange, or add a second accent hue.
+- **Don't** tilt, tape, rotate or scrapbook mounts or images.
+- **Don't** add a light theme.
+- **Don't** use monospace type as developer costume, or neon glows.
+- **Don't** shadow anything except navy mounts.
+- **Don't** draw the page line over text.
+- **Don't** add uppercase tracked labels or eyebrow text above headings.
+- **Don't** state prices or rates, or add a contact form; contact is a mailto link only.

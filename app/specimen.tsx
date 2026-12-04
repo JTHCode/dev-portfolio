@@ -138,7 +138,7 @@ function KeyItem({ c, i }: { c: Callout; i: number }) {
   const light = useLight(i);
   return (
     <li {...light}>
-      <i className="key-letter">{letter(i)}.</i>
+      <i className="key-letter">{letter(i)}</i>
       <span>
         <b>{c.label}.</b> {c.text}
       </span>
@@ -146,16 +146,16 @@ function KeyItem({ c, i }: { c: Callout; i: number }) {
   );
 }
 
-// Slim bar that appears once Fig. 1 has scrolled away and names the plate in view.
-export function RunningBar({ plates }: { plates: { id: string; n: string; title: string }[] }) {
+// Slim bar that appears once the portrait has scrolled away and names the section in view.
+export function RunningBar({ plates }: { plates: { id: string; title: string }[] }) {
   const [shown, setShown] = useState(false);
   const [current, setCurrent] = useState(plates[0]?.id);
 
   useEffect(() => {
-    const hero = document.getElementById("fig-1");
+    const hero = document.getElementById("top");
     const heroIo = new IntersectionObserver(([e]) => setShown(!e.isIntersecting));
     if (hero) heroIo.observe(hero);
-    // A plate is current once it crosses the upper third of the screen.
+    // A section is current once it crosses the upper third of the screen.
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setCurrent(e.target.id)),
       { rootMargin: "-30% 0px -65% 0px" },
@@ -172,22 +172,18 @@ export function RunningBar({ plates }: { plates: { id: string; n: string; title:
 
   const now = plates.find((p) => p.id === current);
   return (
-    <nav className="running-bar" aria-label="Plates" data-shown={shown || undefined} inert={!shown}>
-      <a className="rb-mark" href="#fig-1" aria-label="Back to Fig. 1">
+    <nav className="running-bar" aria-label="Sections" data-shown={shown || undefined} inert={!shown}>
+      <a className="rb-mark" href="#top" aria-label="Back to the top">
         JH
       </a>
       <p className="rb-now" aria-live="polite">
-        {now && (
-          <>
-            <span className="rb-n">Plate {now.n}</span> {now.title}
-          </>
-        )}
+        {now?.title}
       </p>
       <ol className="rb-list">
         {plates.map((p) => (
           <li key={p.id}>
             <a href={`#${p.id}`} aria-current={p.id === current ? "location" : undefined}>
-              <span className="rb-n">{p.n}</span> {p.title}
+              {p.title}
             </a>
           </li>
         ))}
@@ -309,7 +305,7 @@ export function PlateToggle({ inventory, foot = false }: { inventory?: string; f
           <path d="M2 8h12" />
           <path className="v" d="M8 2v12" />
         </svg>
-        {open ? "Fold the plate" : "Open the full plate"}
+        {open ? "Fold the project" : "Open the full project"}
       </button>
       {inventory && !open && <p className="inventory">{inventory}</p>}
     </div>

@@ -1,262 +1,39 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T19:03:14Z",
+  "generatedAt": "2026-12-04T21:00:00Z",
   "title": "Design System: Josh Hurlburt",
   "extensions": {
     "colorMeta": {
-      "field": {
-        "role": "neutral",
-        "displayName": "Botanical Field",
-        "canonical": "#173528",
-        "tonalRamp": [
-          "#08140e",
-          "#0f261c",
-          "#173528",
-          "#244a39",
-          "#3a6553",
-          "#5c8574",
-          "#94b2a4",
-          "#d6e3dc"
-        ]
-      },
-      "field-deep": {
-        "role": "neutral",
-        "displayName": "Deep Field",
-        "canonical": "#0f261c",
-        "tonalRamp": [
-          "#050d09",
-          "#0a1a13",
-          "#0f261c",
-          "#1a3a2c",
-          "#2f5444",
-          "#517563",
-          "#8aa799",
-          "#d0ddd6"
-        ]
-      },
-      "line": {
-        "role": "neutral",
-        "displayName": "Plate Off-White",
-        "canonical": "#ece7d8",
-        "tonalRamp": [
-          "#2b2923",
-          "#4a463b",
-          "#6d6857",
-          "#928c78",
-          "#b6b09c",
-          "#d4cfbd",
-          "#ece7d8",
-          "#f8f6ef"
-        ]
-      },
-      "line-dim": {
-        "role": "neutral",
-        "displayName": "Platemark Hairline",
-        "canonical": "rgb(236 231 216 / 0.3)"
-      },
-      "muted": {
-        "role": "neutral",
-        "displayName": "Lichen Grey-Green",
-        "canonical": "#afc0ae",
-        "tonalRamp": [
-          "#222b22",
-          "#3b4a3b",
-          "#576957",
-          "#758a75",
-          "#94a693",
-          "#afc0ae",
-          "#cdd8cc",
-          "#ebf0ea"
-        ]
-      },
-      "vermilion": {
-        "role": "primary",
-        "displayName": "Specimen Vermilion",
-        "canonical": "#ee5530",
-        "tonalRamp": [
-          "#3a1006",
-          "#651c0b",
-          "#952912",
-          "#c83a1b",
-          "#ee5530",
-          "#f47c5d",
-          "#f8ab95",
-          "#fcdcd2"
-        ]
-      },
-      "vermilion-hi": {
-        "role": "primary",
-        "displayName": "Lit Vermilion",
-        "canonical": "#f46d4b"
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#0c1f16"
-      },
-      "platemark-outer": {
-        "role": "neutral",
-        "displayName": "Platemark Outer",
-        "canonical": "rgb(236 231 216 / 0.5)"
-      },
-      "platemark-inner": {
-        "role": "neutral",
-        "displayName": "Platemark Inner",
-        "canonical": "rgb(236 231 216 / 0.2)"
-      },
-      "ochre": {
-        "role": "secondary",
-        "displayName": "Plate Ochre",
-        "canonical": "#d9a650",
-        "tonalRamp": [
-          "#2e2008",
-          "#523a11",
-          "#7a581c",
-          "#a3772b",
-          "#c18f3d",
-          "#d9a650",
-          "#e8c487",
-          "#f6e6c8"
-        ]
-      },
-      "ochre-dim": {
-        "role": "secondary",
-        "displayName": "Ochre Hairline",
-        "canonical": "rgb(217 166 80 / 0.42)"
-      },
-      "wash-moss": {
-        "role": "neutral",
-        "displayName": "Moss Wash",
-        "canonical": "#1b3b2b"
-      },
-      "wash-teal": {
-        "role": "neutral",
-        "displayName": "Teal Wash",
-        "canonical": "#163a38"
-      },
-      "wash-olive": {
-        "role": "neutral",
-        "displayName": "Olive Wash",
-        "canonical": "#283a22"
-      },
-      "wash-slate": {
-        "role": "neutral",
-        "displayName": "Slate Wash",
-        "canonical": "#192f34"
-      },
-      "tint-sage": {
-        "role": "secondary",
-        "displayName": "Sage Tint",
-        "canonical": "#9cc09a"
-      },
-      "tint-teal": {
-        "role": "secondary",
-        "displayName": "Teal Tint",
-        "canonical": "#79b3b0"
-      }
+      "stock": { "role": "neutral", "displayName": "Cobalt Stock", "canonical": "#2433c4", "tonalRamp": ["#070b3a", "#0d1452", "#18248f", "#2433c4", "#4a58d6", "#7c86e3", "#b3b9ef", "#e3e6fa"] },
+      "pen": { "role": "neutral", "displayName": "Gel Pen White", "canonical": "#f3f0e8", "tonalRamp": ["#2b2925", "#4a4740", "#6e6a61", "#9a958a", "#c2bdb1", "#dcd8ce", "#f3f0e8", "#fbfaf6"] },
+      "pen-soft": { "role": "neutral", "displayName": "Soft Pen", "canonical": "#c9cdf3", "tonalRamp": ["#1d2150", "#343a7f", "#5058ad", "#7b82cf", "#a4aae5", "#c9cdf3", "#e0e2f9", "#f2f3fd"] },
+      "pen-faint": { "role": "neutral", "displayName": "Faint Pen", "canonical": "rgb(243 240 232 / 0.28)", "tonalRamp": ["rgb(243 240 232 / 0.08)", "rgb(243 240 232 / 0.14)", "rgb(243 240 232 / 0.2)", "rgb(243 240 232 / 0.28)", "rgb(243 240 232 / 0.4)", "rgb(243 240 232 / 0.55)", "rgb(243 240 232 / 0.72)", "rgb(243 240 232 / 0.88)"] },
+      "orange": { "role": "primary", "displayName": "Fluorescent Plotter Orange", "canonical": "#ff6b2c", "tonalRamp": ["#3d1203", "#6e2207", "#a8370c", "#e0501a", "#ff6b2c", "#ff8550", "#ffb592", "#ffe3d6"] },
+      "orange-hi": { "role": "primary", "displayName": "Orange Highlighter", "canonical": "#ff8550", "tonalRamp": ["#3d1203", "#6e2207", "#a8370c", "#e0501a", "#ff6b2c", "#ff8550", "#ffb592", "#ffe3d6"] },
+      "navy": { "role": "neutral", "displayName": "Mat Navy", "canonical": "#0d1452", "tonalRamp": ["#04072a", "#0d1452", "#141c63", "#1f2a80", "#36429f", "#6870c2", "#a8addf", "#e1e3f6"] }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "The Fig. 1 promise only; sized by the smaller of width and height so the hero fits one screen."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Plate titles; the leading Fig. N. is 0.5em, italic, muted."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Method stage names."
-      },
-      "caption": {
-        "displayName": "Caption",
-        "purpose": "Italic serif figure captions, running-head text, table captions, label-card field names."
-      },
-      "lede": {
-        "displayName": "Lede",
-        "purpose": "First paragraph under a heading, max 46ch."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Key entries and running text at a 17px root."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Label-card values, table labels and tabular measurement values."
-      },
-      "headline-side": {
-        "displayName": "Headline (side column)",
-        "purpose": "Project titles in the 19-23rem side column, capped so the longest name fits one line."
-      },
-      "plate-numeral": {
-        "displayName": "Plate numeral",
-        "purpose": "Roman numeral at the right end of each running head."
-      },
-      "statement": {
-        "displayName": "Statement",
-        "purpose": "Outcome pull line, colophon imprint, and the plain sentence leading a measurements table."
-      }
+      "display": { "displayName": "Display", "purpose": "Hero headline only; Anybody 800 at width 112 (104 on phones)." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads and project names; width 125 for sections, 108 for project names sized by container units." },
+      "title": { "displayName": "Title", "purpose": "Sub-sections inside an open project and method pass names." },
+      "body": { "displayName": "Body", "purpose": "Reading text in Hanken Grotesk on a 106.25% root." },
+      "lede": { "displayName": "Lede", "purpose": "Intro paragraphs, capped at 34em." },
+      "label": { "displayName": "Label", "purpose": "Definition terms, captions, readouts and pass numbers in Soft Pen; sentence case." },
+      "figure": { "displayName": "Figure", "purpose": "Metric values in Anybody with tabular lining numerals." }
     },
     "shadows": [
-      {
-        "name": "tipped-in-print",
-        "value": "0 30px 60px -30px rgb(0 0 0 / 0.65)",
-        "purpose": "Under every mounted print; nothing else casts a shadow."
-      },
-      {
-        "name": "mount-ring",
-        "value": "0 0 0 6px #ece7d8",
-        "purpose": "Off-white mount around project screenshots, combined with the print shadow."
-      },
-      {
-        "name": "dot-ring",
-        "value": "0 0 0 1.5px #0c1f16",
-        "purpose": "Ink outline that keeps a vermilion dot legible over a screenshot; a drawn ring, not depth."
-      }
+      { "name": "mount-lift", "value": "0 30px 60px -32px rgb(4 6 40 / 0.75)", "purpose": "Navy mounts only: a print laid on the sheet." }
     ],
     "motion": [
-      {
-        "name": "ease",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Leader draw-in, dot ring scale, button press, mount lift."
-      },
-      {
-        "name": "leader-draw",
-        "value": "transform 1.1s, stagger 140ms + 120ms",
-        "purpose": "Leaders draw once from the dot outward on entering view; static under reduced motion."
-      },
-      {
-        "name": "state",
-        "value": "0.2s",
-        "purpose": "Colour and underline changes for links, keys and lit states."
-      }
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Button lift, running bar slide, pin scale, fold control, project fold/open view transition." },
+      { "name": "plot-draw", "value": "3.6s cubic-bezier(0.45, 0.05, 0.25, 1) 0.2s", "purpose": "Portrait stroke drawing in on load; skipped under reduced motion." },
+      { "name": "fold-open", "value": "0.6s unroll clip from the fold line", "purpose": "Project opening view transition." },
+      { "name": "fold-close", "value": "0.45s roll-up clip to the fold line", "purpose": "Project folding view transition." },
+      { "name": "line-scroll", "value": "scroll-linked, 520px orange leg", "purpose": "Page line draws to 75% of viewport height; fully drawn and no orange leg under reduced motion." }
     ],
     "breakpoints": [
-      {
-        "name": "tablet",
-        "value": "768px",
-        "purpose": "Fig. 1 becomes a two-column grid with the portrait beside the intro and key; below it everything stacks, key right under the portrait."
-      },
-      {
-        "name": "bar",
-        "value": "900px",
-        "purpose": "Below it the running bar keeps only the current plate and Contact."
-      },
-      {
-        "name": "laptop-sm",
-        "value": "1000px",
-        "purpose": "Fig. 1 headline and actions keep to the left column beside the portrait."
-      },
-      {
-        "name": "wide",
-        "value": "1100px",
-        "purpose": "Project plates: side column beside a bleeding cover, leaders and gutter labels. Below it, lettered dots and the key under the figure."
-      },
-      {
-        "name": "hero",
-        "value": "1280px",
-        "purpose": "Fig. 1 side by side: one-screen portrait with leaders to full fact labels."
-      }
+      { "name": "stack", "value": "1100px" },
+      { "name": "phone", "value": "720px" }
     ]
   },
   "components": [
@@ -264,161 +41,105 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The single primary action per region: ink on vermilion, near-square.",
+      "description": "The one orange action: See the work, Email me.",
       "html": "<a class=\"ds-btn\" href=\"#\">See the work</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem; background: #ee5530; color: #0c1f16; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; border-radius: 2px; transition: background-color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: #f46d4b; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #ece7d8; outline-offset: 3px; }"
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.75rem; background: var(--orange, #ff6b2c); color: var(--navy, #0d1452); font-family: Anybody, 'Arial Narrow', system-ui, sans-serif; font-weight: 800; font-stretch: 112%; font-size: 1.1rem; text-decoration: none; border-radius: 2px; transition: background 0.2s, translate 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: var(--orange-hi, #ff8550); translate: 0 -2px; } .ds-btn:active { translate: 0 0; } .ds-btn:focus-visible { outline: 3px solid var(--pen, #f3f0e8); outline-offset: 4px; }"
     },
     {
-      "name": "Quiet Link",
+      "name": "Outline Button",
       "kind": "button",
-      "refersTo": "link-quiet",
-      "description": "Secondary action beside the button: hairline-underlined text that turns vermilion on hover.",
-      "html": "<div class=\"ds-field\"><a class=\"ds-quiet\" href=\"#\">Email me</a></div>",
-      "css": ".ds-field { background: #173528; padding: 24px; } .ds-quiet { color: #ece7d8; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 500; padding-block: 0.6rem; text-decoration: underline 1px rgb(236 231 216 / 0.3); text-underline-offset: 0.28em; transition: text-decoration-color 0.2s; } .ds-quiet:hover { text-decoration-color: #ee5530; } .ds-quiet:focus-visible { outline: 2px solid #ece7d8; outline-offset: 3px; }"
-    },
-    {
-      "name": "Masthead Index",
-      "kind": "nav",
-      "description": "Monogram, name and inline plate index with an open-for-work marker (ring with a filled centre).",
-      "html": "<nav class=\"ds-index\"><span class=\"ds-mono\">JH</span><a href=\"#\">Work</a><a href=\"#\">Method</a><span class=\"ds-open\">Open for work</span></nav>",
-      "css": ".ds-index { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.6rem; background: #173528; color: #ece7d8; padding: 24px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 0.95rem; } .ds-mono { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border: 1px solid #ece7d8; border-radius: 50%; font-family: 'IM Fell English', Georgia, serif; font-size: 1.3rem; } .ds-index a { color: inherit; text-decoration: none; padding-block: 0.4rem; border-bottom: 1px solid transparent; transition: border-color 0.2s; } .ds-index a:hover { border-bottom-color: #ee5530; } .ds-index a:focus-visible { outline: 2px solid #ece7d8; outline-offset: 3px; } .ds-open { color: #afc0ae; } .ds-open::before { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.5em; border: 1px solid #ece7d8; border-radius: 50%; background: radial-gradient(circle, #ece7d8 0 38%, transparent 44%); }"
-    },
-    {
-      "name": "Plate",
-      "kind": "card",
-      "refersTo": "plate",
-      "description": "Every plate: double-ruled platemark, running head ending in a roman numeral, and a Fig.-numbered serif heading with the number small and muted.",
-      "html": "<section class=\"ds-plate\"><p class=\"ds-rh\"><span>J. Hurlburt, specimens of work</span><span>PCFinder</span><span class=\"ds-pn\"><small>Plate</small> II</span></p><h2><i>Fig. 2.</i> PCFinder</h2></section>",
-      "css": ".ds-plate { position: relative; background: #173528; color: #ece7d8; border: 1px solid rgb(236 231 216 / 0.5); padding: 32px; } .ds-plate::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgb(236 231 216 / 0.2); pointer-events: none; } .ds-rh { display: flex; align-items: baseline; gap: 1.5rem; margin: 0 0 2rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgb(236 231 216 / 0.3); font-family: 'IM Fell English', Georgia, serif; font-style: italic; color: #afc0ae; } .ds-rh span:nth-child(2) { margin-inline: auto; } .ds-pn { font-style: normal; font-size: 3rem; line-height: 0.75; color: #ece7d8; } .ds-pn small { font-size: 1rem; font-style: italic; color: #afc0ae; margin-right: 0.3rem; } .ds-plate h2 { font-family: 'IM Fell English', Georgia, serif; font-weight: 400; font-size: 3rem; line-height: 1.02; margin: 0; } .ds-plate h2 i { font-size: 0.5em; color: #afc0ae; margin-right: 0.15em; }"
-    },
-    {
-      "name": "Callout Mark",
-      "kind": "custom",
-      "description": "Signature: vermilion dot, horizontal hairline leader, lettered serif label; the lit mark turns vermilion with an underlined off-white label and its siblings dim to 30%.",
-      "html": "<div class=\"ds-callout\"><span class=\"ds-label\"><i>b.</i> Built</span><span class=\"ds-leader\"></span><span class=\"ds-dot\"></span></div>",
-      "css": ".ds-callout { display: flex; align-items: center; gap: 10px; background: #173528; padding: 24px; font-family: 'IM Fell English', Georgia, serif; font-size: 1.15rem; color: #afc0ae; cursor: pointer; } .ds-callout i { color: #ece7d8; } .ds-label { text-decoration: underline 1.5px transparent; text-underline-offset: 0.3em; transition: text-decoration-color 0.2s, color 0.2s; } .ds-leader { width: 120px; height: 1px; background: #ece7d8; box-shadow: 0 0 0 1.25px rgb(15 38 28 / 0.75); transition: background 0.2s; } .ds-dot { position: relative; width: 19px; height: 19px; border: 1px solid #ece7d8; border-radius: 50%; display: grid; place-items: center; transition: scale 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s; } .ds-dot::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #ee5530; box-shadow: 0 0 0 1.5px #0c1f16; } .ds-callout:hover .ds-label, .ds-callout:focus-visible .ds-label { color: #ece7d8; text-decoration-color: #ee5530; } .ds-callout:hover .ds-leader { background: #ee5530; height: 1.5px; } .ds-callout:hover .ds-dot { scale: 1.3; border-color: #ee5530; }"
-    },
-    {
-      "name": "Lettered Key",
-      "kind": "custom",
-      "description": "Ordered key paired with a figure; not tab stops. The lit entry takes a 2px vermilion top rule and a faint wash; the others dim to 45%.",
-      "html": "<ol class=\"ds-key\"><li><i>a.</i><span><b>Problem.</b> Comparing hardware takes time.</span></li><li><i>b.</i><span><b>Built.</b> An adaptive quiz and pipeline.</span></li></ol>",
-      "css": ".ds-key { list-style: none; margin: 0; padding: 24px; background: #173528; color: #ece7d8; font-family: 'Schibsted Grotesk', system-ui, sans-serif; max-width: 62ch; } .ds-key li { display: grid; grid-template-columns: 1.75rem 1fr; padding: 0.75rem 0 0.8rem; border-top: 1px solid rgb(236 231 216 / 0.3); transition: border-color 0.2s, background-color 0.2s; } .ds-key li:last-child { border-bottom: 1px solid rgb(236 231 216 / 0.3); } .ds-key i { font-family: 'IM Fell English', Georgia, serif; font-size: 1.15rem; color: #afc0ae; } .ds-key b { font-weight: 600; } .ds-key li:hover, .ds-key li:focus-visible { border-top-color: #ee5530; background: rgb(236 231 216 / 0.05); outline: none; } .ds-key li:hover i, .ds-key li:focus-visible i { color: #ece7d8; }"
-    },
-    {
-      "name": "Measurements Table",
-      "kind": "custom",
-      "description": "A plain serif sentence leads; then a captioned table of muted labels and tabular values with dotted hairline rules.",
-      "html": "<table class=\"ds-measure\"><caption>Measurements</caption><tr><th>Quiz completion rate</th><td>84.2%</td></tr><tr><th>Affiliate link clicks</th><td>1,884</td></tr></table>",
-      "css": ".ds-measure { border-collapse: collapse; width: 100%; max-width: 34rem; background: #173528; color: #ece7d8; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 0.95rem; } .ds-measure caption { text-align: left; font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 1.2rem; padding-bottom: 0.35rem; } .ds-measure tr { border-bottom: 1px dotted rgb(236 231 216 / 0.3); } .ds-measure th { text-align: left; font-weight: 400; color: #afc0ae; padding: 0.45rem 1rem 0.45rem 0; } .ds-measure td { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }"
-    },
-    {
-      "name": "Mounted Print",
-      "kind": "custom",
-      "refersTo": "mount",
-      "description": "Tipped-in print: off-white paper, soft drop shadow, italic caption on the paper; linked mounts lift 3px.",
-      "html": "<a class=\"ds-mount\" href=\"#\"><span class=\"ds-photo\"></span><span class=\"ds-note\">Open full size</span></a>",
-      "css": ".ds-mount { display: block; max-width: 20rem; background: #ece7d8; padding: 10px; text-decoration: none; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-mount:hover { transform: translateY(-3px); } .ds-mount:focus-visible { outline: 2px solid #ece7d8; outline-offset: 3px; } .ds-photo { display: block; aspect-ratio: 4 / 3; background: #5c8574; } .ds-note { display: block; padding-top: 8px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 0.8rem; color: #0c1f16; text-align: right; }"
+      "refersTo": "button-outline",
+      "description": "Pen-drawn control for folding a project open and copying the address.",
+      "html": "<button class=\"ds-btn-outline\" aria-expanded=\"false\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M2 8h12\"/><path d=\"M8 2v12\"/></svg>Open the project</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0 1.25rem 0 1rem; background: transparent; color: var(--pen, #f3f0e8); border: 2px solid var(--pen, #f3f0e8); border-radius: 2px; font: 700 1rem 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer; transition: background 0.2s; } .ds-btn-outline:hover { background: rgb(243 240 232 / 0.1); } .ds-btn-outline:focus-visible { outline: 3px solid var(--pen, #f3f0e8); outline-offset: 4px; }"
     },
     {
       "name": "Running Bar",
       "kind": "nav",
       "refersTo": "running-bar",
-      "description": "Fixed 3rem bar after Fig. 1 scrolls away: JH ring, current plate, plate links with a vermilion rule on the current one.",
-      "html": "<nav class=\"ds-bar\"><a class=\"ds-bar-mark\" href=\"#\">JH</a><p class=\"ds-bar-now\"><i>Plate III</i> ThinkAutomated</p><ol><li><a href=\"#\"><i>II</i> PCFinder</a></li><li><a href=\"#\" aria-current=\"location\"><i>III</i> ThinkAutomated</a></li><li><a href=\"#\"><i>IV</i> Method</a></li></ol></nav>",
-      "css": ".ds-bar { display: flex; align-items: center; gap: 1.25rem; height: 3rem; padding: 0 1rem; background: #0f261c; border-bottom: 1px solid rgb(236 231 216 / 0.3); color: #ece7d8; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 0.9rem; } .ds-bar-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #ece7d8; border-radius: 50%; font-family: 'IM Fell English', Georgia, serif; font-size: 0.85rem; color: inherit; text-decoration: none; } .ds-bar-now { margin: 0; font-family: 'IM Fell English', Georgia, serif; font-size: 1.1rem; } .ds-bar i { color: #afc0ae; margin-right: 0.3em; } .ds-bar ol { list-style: none; display: flex; gap: 1.5rem; margin: 0 0 0 auto; padding: 0; } .ds-bar ol a { display: block; padding: 0.55rem 0; color: inherit; text-decoration: none; border-bottom: 1px solid transparent; } .ds-bar ol a:hover { border-bottom-color: rgb(236 231 216 / 0.3); } .ds-bar ol a[aria-current] { border-bottom-color: #ee5530; } .ds-bar a:focus-visible { outline: 2px solid #ece7d8; outline-offset: 3px; }"
+      "description": "Fixed cobalt strip that appears past the hero, naming the current section.",
+      "html": "<nav class=\"ds-rb\"><a class=\"ds-rb-mark\" href=\"#\">JH</a><p class=\"ds-rb-now\">How I work</p><ol class=\"ds-rb-list\"><li><a href=\"#\">Work</a></li><li><a href=\"#\" aria-current=\"true\">How I work</a></li><li><a href=\"#\">Contact</a></li></ol></nav>",
+      "css": ".ds-rb { display: flex; align-items: center; gap: 1.5rem; height: 3.5rem; padding: 0 24px; background: var(--stock, #2433c4); color: var(--pen, #f3f0e8); border-bottom: 1px solid rgb(243 240 232 / 0.28); font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-rb-mark { font-family: Anybody, system-ui, sans-serif; font-weight: 900; font-stretch: 140%; color: inherit; text-decoration: none; } .ds-rb-now { margin: 0; font-weight: 600; color: var(--pen-soft, #c9cdf3); } .ds-rb-list { display: flex; gap: 1.5rem; margin: 0 0 0 auto; padding: 0; list-style: none; font-size: 0.95rem; } .ds-rb-list a { color: var(--pen-soft, #c9cdf3); text-decoration: none; } .ds-rb-list a:hover { color: var(--pen, #f3f0e8); } .ds-rb-list a[aria-current] { color: var(--pen, #f3f0e8); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }"
     },
     {
-      "name": "Specimen Label",
+      "name": "Mount",
       "kind": "card",
-      "refersTo": "specimen-label",
-      "description": "Herbarium card for a project: double-ruled box, italic serif field names, grotesk values, dotted rules.",
-      "html": "<dl class=\"ds-label\"><div><dt>Role</dt><dd>Founder and developer</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Live at</dt><dd><a href=\"#\">pcfinderquiz.com</a></dd></div></dl>",
-      "css": ".ds-label { position: relative; margin: 0; max-width: 24rem; padding: 0.4rem 1.1rem; border: 1px solid rgb(236 231 216 / 0.5); background: #173528; color: #ece7d8; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 0.98rem; } .ds-label::after { content: ''; position: absolute; inset: 3px; border: 1px solid rgb(236 231 216 / 0.16); pointer-events: none; } .ds-label div { display: grid; grid-template-columns: 5.25rem 1fr; gap: 1rem; align-items: baseline; padding: 0.45rem 0; } .ds-label div + div { border-top: 1px dotted rgb(236 231 216 / 0.3); } .ds-label dt { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 1.08rem; color: #afc0ae; } .ds-label dd { margin: 0; } .ds-label a { color: inherit; text-decoration-color: rgb(236 231 216 / 0.3); text-underline-offset: 0.28em; } .ds-label a:hover { text-decoration-color: #ee5530; }"
+      "refersTo": "mount",
+      "description": "Navy mat carrying a screenshot or photo; the only shadowed object.",
+      "html": "<figure class=\"ds-mount\"><div class=\"ds-mount-img\"></div></figure>",
+      "css": ".ds-mount { margin: 0; display: block; background: var(--navy, #0d1452); padding: clamp(6px, 0.8vw, 12px); border-radius: 2px; box-shadow: 0 30px 60px -32px rgb(4 6 40 / 0.75); max-width: 360px; } .ds-mount-img { aspect-ratio: 16 / 10; background: linear-gradient(135deg, #e9e6de, #c9cdf3); }"
     },
     {
-      "name": "Method Section",
+      "name": "Status Label",
       "kind": "custom",
-      "refersTo": null,
-      "description": "One project drawn in section: four outlined bands in stipple, vertical rule, horizontal rule and grid textures, lettered a to d.",
-      "html": "<div class=\"ds-section\"><span class=\"ds-band ds-stipple\"><i>a</i></span><span class=\"ds-band ds-vrule\"><i>b</i></span><span class=\"ds-band ds-hrule\"><i>c</i></span><span class=\"ds-band ds-grid\"><i>d</i></span></div>",
-      "css": ".ds-section { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; height: 7rem; padding: 14px 0 0 14px; background: #173528; } .ds-band { position: relative; border: 1px solid #ece7d8; } .ds-band::before { content: ''; position: absolute; inset: 0; opacity: 0.6; transition: opacity 0.3s; } .ds-section:hover .ds-band::before { opacity: 0.22; } .ds-section .ds-band:hover::before { opacity: 1; } .ds-stipple::before { background: radial-gradient(circle, #ece7d8 1.1px, transparent 1.4px) 0 0 / 14px 14px; } .ds-vrule::before { background: repeating-linear-gradient(90deg, #ece7d8 0 1px, transparent 1px 7px); } .ds-hrule::before { background: repeating-linear-gradient(0deg, #ece7d8 0 1px, transparent 1px 6px); } .ds-grid::before { background: repeating-linear-gradient(90deg, #ece7d8 0 1px, transparent 1px 8px), repeating-linear-gradient(0deg, #ece7d8 0 1px, transparent 1px 8px); } .ds-band i { position: absolute; top: 0; left: 0; translate: -50% -50%; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #ee5530; box-shadow: 0 0 0 1.5px #0c1f16; font-family: 'IM Fell English', Georgia, serif; color: #0c1f16; }"
+      "refersTo": "status-label",
+      "description": "Project label list; status drawn as a solid (live) or dashed (archived) pen stroke.",
+      "html": "<dl class=\"ds-label\"><div><dt>Role</dt><dd>Solo, end to end</dd></div><div data-status=\"live\"><dt>Status</dt><dd>Live</dd></div><div data-status=\"archived\"><dt>Status</dt><dd>Archived</dd></div></dl>",
+      "css": ".ds-label { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.25rem; margin: 0; font: 0.95rem 'Hanken Grotesk', system-ui, sans-serif; color: var(--pen, #f3f0e8); } .ds-label > div { display: contents; } .ds-label dt { color: var(--pen-soft, #c9cdf3); } .ds-label dd { margin: 0; font-weight: 600; } .ds-label [data-status] dd::before { content: ''; display: inline-block; width: 1.6rem; height: 0; margin-right: 0.6rem; vertical-align: middle; border-top: 2px solid var(--pen, #f3f0e8); } .ds-label [data-status='archived'] dd::before { border-top-style: dashed; border-top-color: var(--pen-soft, #c9cdf3); }"
     },
     {
-      "name": "Copy Address",
-      "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Visible email address with an outline button that copies it and reports success or failure in a status line.",
-      "html": "<span class=\"ds-copy\"><span class=\"ds-addr\">name@example.com</span><button type=\"button\">Copy address</button><span class=\"ds-status\" role=\"status\">Address copied.</span></span>",
-      "css": ".ds-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; color: #ece7d8; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-addr { font-weight: 500; user-select: all; } .ds-copy button { font: inherit; font-size: 0.9rem; color: #ece7d8; background: none; border: 1px solid rgb(236 231 216 / 0.3); border-radius: 2px; min-height: 2.5rem; padding: 0 0.9rem; cursor: pointer; transition: border-color 0.2s; } .ds-copy button:hover { border-color: #ee5530; } .ds-copy button:focus-visible { outline: 2px solid #ece7d8; outline-offset: 3px; } .ds-status { flex-basis: 100%; font-size: 0.85rem; color: #afc0ae; }"
+      "name": "Contents Map",
+      "kind": "nav",
+      "refersTo": "contents-map",
+      "description": "A project's numbered index; circled numbers link into its parts.",
+      "html": "<ol class=\"ds-contents\"><li><a href=\"#\">The product</a></li><li><a href=\"#\">3 more screens</a></li><li><a href=\"#\">Numbers</a></li><li><a href=\"#\">Stack and notes</a></li></ol>",
+      "css": ".ds-contents { counter-reset: part; display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--pen, #f3f0e8); } .ds-contents li { counter-increment: part; display: flex; align-items: center; gap: 0.75rem; } .ds-contents li::before { content: counter(part); display: grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem; border: 1.5px solid var(--pen, #f3f0e8); border-radius: 50%; font: 800 0.78rem Anybody, system-ui, sans-serif; } .ds-contents a { color: inherit; font-weight: 600; text-decoration-color: rgb(243 240 232 / 0.28); text-underline-offset: 0.22em; } .ds-contents a:hover { text-decoration-color: var(--pen, #f3f0e8); }"
     },
     {
-      "name": "Fold Control",
-      "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Opens and folds a project plate: outlined button with a drawn plus that closes to a minus, and a muted line saying what opening adds.",
-      "html": "<div class=\"ds-fold\"><button type=\"button\" aria-expanded=\"false\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h12\"/><path class=\"v\" d=\"M8 2v12\"/></svg>Open the full plate</button><p>Inside: the keyed cover, 2 more prints, the AI pipeline, measurements and notes.</p></div>",
-      "css": ".ds-fold { display: grid; gap: 0.75rem; justify-items: start; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-fold button { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0 1.35rem 0 1.1rem; font: inherit; font-weight: 600; color: #ece7d8; background: rgb(236 231 216 / 0.06); border: 1px solid #ece7d8; border-radius: 2px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; } .ds-fold button:hover { border-color: #ee5530; background: rgb(236 231 216 / 0.1); } .ds-fold button:focus-visible { outline: 2px solid #ece7d8; outline-offset: 3px; } .ds-fold svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; } .ds-fold button:hover svg { stroke: #ee5530; } .ds-fold .v { transform-box: fill-box; transform-origin: center; transition: scale 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-fold [aria-expanded='true'] .v { scale: 1 0; } .ds-fold p { margin: 0; max-width: 34ch; font-size: 0.95rem; color: #afc0ae; }"
+      "name": "Callout Pin",
+      "kind": "chip",
+      "refersTo": "callout-pin",
+      "description": "Numbered navy pin over a mounted image; inverts when it or its key entry is hovered.",
+      "html": "<span class=\"ds-pin\">1</span> <span class=\"ds-pin ds-pin-active\">2</span>",
+      "css": ".ds-pin { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--navy, #0d1452); color: var(--pen, #f3f0e8); border: 2px solid var(--pen, #f3f0e8); font: 800 0.85rem/1 Anybody, system-ui, sans-serif; transition: background 0.2s, color 0.2s, scale 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-pin:hover, .ds-pin-active { background: var(--pen, #f3f0e8); color: var(--navy, #0d1452); scale: 1.12; }"
+    },
+    {
+      "name": "Placeholder",
+      "kind": "chip",
+      "refersTo": "placeholder",
+      "description": "Marks content not yet supplied so it is never mistaken for real content.",
+      "html": "<span class=\"ds-ph\"><b>Placeholder:</b> repo link, or say the code is private</span>",
+      "css": ".ds-ph { display: inline-block; border: 1.5px dashed rgb(243 240 232 / 0.28); color: var(--pen-soft, #c9cdf3); padding: 0.1rem 0.6rem; font: 0.9rem 'Hanken Grotesk', system-ui, sans-serif; } .ds-ph b { font-weight: 700; color: var(--pen, #f3f0e8); }"
     }
   ],
   "narrative": {
-    "northStar": "The Specimen Plate",
-    "overview": "The site is a natural-history plate book and its author is the specimen. It is hand-coloured: each plate is laid in its own green wash over paper grain, a muted ochre picks out the book's furniture, off-white does the line work, the platemarks and the set text; a single vermilion marks what you can act on and what is currently lit. Every section after Fig. 1 is a numbered plate: a double-ruled platemark, a running head across its top ending in a large roman numeral (\"Plate II\"), and a \"Fig. N.\" heading. Its facts are keyed to the figure with small dots, horizontal hairline leaders and lettered entries (a., b., c.).\n\nDensity is a printed plate's: generous margins inside each platemark, a narrow column of set text beside a large figure that breaks the platemark and runs to the edge of the screen, then an outcome set as a large serif statement, a row of tipped-in prints, and a record (measurements, composition, notes). The engraved serif carries titles, numerals, figure numbers, captions, key letters and statements; the grotesk carries everything a reader has to scan. Screenshots, diagrams and photographs are tipped-in prints on an off-white mount, never floating cards.\n\nRejected by the brief: the developer-portfolio default of a split hero with a headshot, a stats strip and a grid of project cards; diagonal leaders or hatching, glow and neon.",
+    "northStar": "One Line",
+    "overview": "The page is a single sheet of saturated cobalt stock and one pen-plotter line drawn across it. The line first plots Josh's portrait as one continuous ridgeline stroke, steps off its last pass, wraps each project's mounted screenshot, ticks past each method pass in the margin, and comes to rest along the baseline of the email address. One line, one person, start to finish: the drawing is the argument.\n\nEverything else is set in the same two inks the plotter would hold. Line work and set text are a white gel-pen off-white; dense material (screenshot mats, technical notes) sits on deep navy; one fluorescent orange pen is reserved for the leg being drawn right now and for the primary action. Type is a wide, heavy grotesk for display and a plain grotesk for reading. The density is poster-like at the top and gets quieter and more tabular as the page goes down into the evidence.\n\nThe world refuses the dark developer portfolio (mono accents, neon, a grid of project cards) and the cream editorial serif. It has no light theme; the stock is the surface.",
     "keyCharacteristics": [
-      "Hand-coloured: every plate sits in its own green wash (moss, teal, olive, slate) with a warm bloom and a cool pool, over a fine paper grain; the deep field shows between plates.",
-      "Double-ruled platemarks: a 1px outer line at 50% off-white and a fine inner line 6px inside at 20%.",
-      "Book furniture: a running head and roman plate numeral on every plate, a colophon to close.",
-      "Callouts: vermilion dot, horizontal hairline leader, lettered serif label, mirrored in a lettered key; dense diagrams carry lettered dots only.",
-      "Engraved serif for naming, numbering and statements; grotesk with tabular figures for reading.",
-      "Prints on an off-white mount with a soft drop shadow are the only lifted objects."
+      "One full-bleed cobalt surface; no cards, no alternating section bands.",
+      "A page-long SVG line, scroll-drawn, running behind all type.",
+      "Two inks plus one orange pen; orange is never text.",
+      "Wide heavy display (Anybody, width axis 104 to 140) over a plain grotesk body (Hanken Grotesk).",
+      "Drafting marks from the plotter's own vocabulary: registration crosses, plot readouts, numbered circles, solid and dashed pen strokes.",
+      "Hairline 2px corners on rectangles; true circles for numbers, pins and the monogram."
     ],
     "rules": [
-      {
-        "name": "The Reserved Vermilion Rule",
-        "body": "Vermilion marks only the primary action, callout dots and the lit or current state. If it appears anywhere at rest beyond those, it is wrong."
-      },
-      {
-        "name": "The Furniture Is Ochre Rule",
-        "body": "Ochre names and numbers (numerals, Fig. marks, letters, figures, frames); it never marks an action, a hover or the lit state. Those stay vermilion."
-      },
-      {
-        "name": "The Wash Per Plate Rule",
-        "body": "Colour comes in as whole-plate washes, never as tinted cards or coloured boxes inside a plate. A new plate takes the next wash in the sequence; keep body text off-white on all of them."
-      },
-      {
-        "name": "The Underline, Not Red Text Rule",
-        "body": "Vermilion fails contrast as text on the field, so a lit label stays off-white and gains a 1.5px vermilion underline instead."
-      },
-      {
-        "name": "The Fig. Numbering Rule",
-        "body": "Every plate is \"Plate N\" in its running head and \"Fig. N.\" in its heading, with the same number. Its figures take letters in reading order: the cover is \"Fig. Na.\", the prints follow, and a pipeline diagram is always the last letter. Numbering is sequential down the page."
-      },
-      {
-        "name": "The Tabular Digits Rule",
-        "body": "Measurement values are tabular and lining, but the comma and full stop stay proportional so the grotesk's wide tabular punctuation does not gap the numbers. Prose and hostnames stay proportional."
-      },
-      {
-        "name": "The Only Prints Lift Rule",
-        "body": "Nothing but a mounted print casts a shadow. Text, buttons, keys, labels, plates and the running bar stay flat."
-      }
+      { "name": "The One Orange Pen Rule", "body": "Orange marks only the leg being drawn, its nib, and the primary action (See the work, Email me). No orange text, borders, icons or hover states elsewhere.", "section": "colors" },
+      { "name": "The Two Inks Rule", "body": "Every non-orange mark is Gel Pen White at full, soft or faint strength, or Mat Navy. A new surface introduces no new hue.", "section": "colors" },
+      { "name": "The Wide Display Rule", "body": "Every display setting uses Anybody at weight 800 or 900 with the width axis above 100 (104 to 140). Body type never borrows the display face except for bold lead-ins, figures and the email address.", "section": "typography" },
+      { "name": "The No Costume Mono Rule", "body": "Code-flavored type is not a signal of being a developer here. Readouts, numbers and labels are set in the grotesks.", "section": "typography" },
+      { "name": "The Behind The Type Rule", "body": "The page line lives on a layer beneath every plate (z-index 0 against 1). It may pass behind headings and mounts; it is never drawn over type, and on phones it keeps to the margins.", "section": "layout" },
+      { "name": "The Mounted Print Rule", "body": "Navy mounts are the only shadowed objects. Buttons, panels, pins and bars stay flat.", "section": "elevation" }
     ],
     "dos": [
-      "Do give every new plate a double-ruled platemark, a running head with its roman numeral, and a \"Fig. N.\" serif heading with the number set small in ochre, and the next plate wash.",
-      "Do key facts to a figure with dot, horizontal leader and lettered key, route leaders through clear rows of the image, and keep the key as the narrow-screen fallback.",
-      "Do show the lit state as off-white text with a vermilion underline, and dim the siblings.",
-      "Do set screenshots, diagrams and photos as mounted prints on the off-white paper, lettered in reading order.",
-      "Do use tabular lining figures for measurement values, with proportional punctuation.",
-      "Do mark missing content with a dashed placeholder rather than inventing it."
+      "Do keep the whole page on Cobalt Stock and put dense material on Mat Navy mounts or panels.",
+      "Do reserve orange for the active line leg, its nib and the primary action.",
+      "Do show state in the line's own language: solid stroke for live, dashed lifted stroke for archived, circled numbers for indexes.",
+      "Do set display type in Anybody 800 or 900 with the width axis above 100.",
+      "Do keep the line behind type, and in the margins on phones.",
+      "Do mark missing content with the dashed Placeholder treatment.",
+      "Do show the fully drawn line, with no animation, under reduced motion; the project fold/open morph is the only other motion."
     ],
     "donts": [
-      "Don't set vermilion text on the field; it fails contrast.",
-      "Don't use ochre for actions, hovers or the lit state, add a third accent, or bring in a light theme.",
-      "Don't colour boxes or cards inside a plate; colour arrives as the whole plate's wash.",
-      "Don't draw diagonal or curved leaders or hatching, or add glow or neon to any line.",
-      "Don't put shadows on anything except mounted prints.",
-      "Don't make callouts or key entries tab stops; their text is already readable.",
-      "Don't show a project plate open by default, or hide its title, label, cover or outcome behind the fold.",
-      "Don't fall back to a split hero with a headshot, a stats strip or a grid of project cards."
+      "Don't structure the page with cards or a project-card grid.",
+      "Don't set any text in orange, or add a second accent hue.",
+      "Don't tilt, tape, rotate or scrapbook mounts or images.",
+      "Don't add a light theme.",
+      "Don't use monospace type as developer costume, or neon glows.",
+      "Don't shadow anything except navy mounts.",
+      "Don't draw the page line over text.",
+      "Don't add uppercase tracked labels or eyebrow text above headings.",
+      "Don't state prices or rates, or add a contact form; contact is a mailto link only."
     ]
   }
 }

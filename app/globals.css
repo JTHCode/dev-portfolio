@@ -1,25 +1,17 @@
-/* The Specimen Plate, hand-coloured: each plate washed in its own green, off-white line work,
-   ochre for the book's furniture (numerals, Fig. marks, key letters, figures), vermilion only for callout dots and the primary action. */
+/* One Line: a pen-plotter drawing on saturated cobalt stock. White gel pen for line work and set text,
+   deep navy for mats and dense panels, one fluorescent orange pen for the leg being drawn and the primary action. */
 :root {
-  --field: #173528;
-  --field-deep: #0f261c;
-  --ochre: #d9a650;
-  --ochre-dim: rgb(217 166 80 / 0.42);
-  /* Plate washes: a base tint, a warm bloom and a cool pool, like watercolour laid over an engraving. */
-  --wash: var(--field);
-  --bloom: rgb(217 166 80 / 0.12);
-  --pool: rgb(6 20 14 / 0.55);
-  --line: #ece7d8;
-  --line-dim: rgb(236 231 216 / 0.3);
-  --muted: #afc0ae;
-  --verm: #ee5530;
-  --verm-hi: #f46d4b;
-  --ink: #0c1f16;
+  --stock: #2433c4;
+  --pen: #f3f0e8;
+  --pen-soft: #c9cdf3; /* secondary text: 5.7:1 on the stock */
+  --pen-faint: rgb(243 240 232 / 0.28);
+  --orange: #ff6b2c;
+  --orange-hi: #ff8550;
+  --navy: #0d1452;
 
-  --m: clamp(10px, 1.4vw, 20px); /* platemark inset */
-  --pad: clamp(22px, 4.4vw, 76px);
-  --serif: var(--font-fell), "Iowan Old Style", Georgia, serif;
-  --sans: var(--font-grotesk), system-ui, sans-serif;
+  --pad: clamp(22px, 5vw, 84px);
+  --display: var(--font-display), "Arial Narrow", system-ui, sans-serif;
+  --sans: var(--font-body), system-ui, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -30,16 +22,17 @@
 }
 
 html {
-  background: var(--field-deep);
-  color: var(--line);
+  background: var(--stock);
+  color: var(--pen);
   font-family: var(--sans);
   font-size: 106.25%;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  scroll-padding-top: 4rem; /* clears the running bar */
-  scrollbar-color: var(--muted) var(--field-deep);
+  scroll-padding-top: 4.5rem;
+  scrollbar-color: var(--pen-soft) var(--navy);
   overflow-x: clip;
   text-size-adjust: 100%;
+  caret-color: var(--orange);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -54,8 +47,8 @@ body {
 }
 
 ::selection {
-  background: var(--verm);
-  color: var(--ink);
+  background: var(--pen);
+  color: var(--navy);
 }
 
 img {
@@ -66,956 +59,960 @@ img {
 
 h1,
 h2,
-h3 {
-  font-family: var(--serif);
-  font-weight: 400;
+h3,
+h4 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 118%;
   margin: 0;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 p {
   margin: 0;
-}
-
-/* Body copy pulls a word down beside a lone last word; headings balance. */
-p,
-li,
-dd,
-figcaption,
-blockquote {
   text-wrap: pretty;
 }
 
 a {
   color: inherit;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.28em;
-  text-decoration-color: var(--line-dim);
-  transition: text-decoration-color 0.2s, color 0.2s;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
 }
 
 a:hover {
-  text-decoration-color: var(--verm);
+  text-decoration-color: var(--pen);
 }
 
 :focus-visible {
-  outline: 2px solid var(--line);
-  outline-offset: 3px;
+  outline: 3px solid var(--pen);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
-
-.fig {
-  font-style: italic;
-}
-
-.lede {
-  font-size: 1.15rem;
-  max-width: 46ch;
-  color: var(--line);
-}
-
-/* ---------- plates ---------- */
 
 main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--m);
-  padding: var(--m);
+  position: relative;
 }
 
-/* Double-rule platemark: a firmer outer line and a fine inner one. Figures that bleed paint over both. */
+/* Every section sits above the pen line; the line runs behind type, never over it. */
 .plate {
   position: relative;
-  border: 1px solid rgb(236 231 216 / 0.5);
+  z-index: 1;
   padding: var(--pad);
-  background:
-    var(--grain),
-    radial-gradient(ellipse 70% 55% at var(--bloom-at, 12% 0%), var(--bloom), transparent 70%),
-    radial-gradient(ellipse 60% 50% at var(--pool-at, 95% 100%), var(--pool), transparent 75%),
-    var(--wash);
 }
 
-.plate::before {
-  content: "";
+/* Registration crosses, as on a plotted sheet. */
+.reg {
   position: absolute;
-  inset: 6px;
-  border: 1px solid rgb(236 231 216 / 0.2);
+  width: 22px;
+  height: 22px;
   pointer-events: none;
 }
 
-/* Running head: book furniture across the top of each plate, ending in the plate numeral. */
-.running-head {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: baseline;
-  gap: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--line-dim);
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--muted);
-}
-
-.rh-title {
-  margin-inline: auto;
-}
-
-.plate-no {
-  font-style: normal;
-  font-size: clamp(2.6rem, 1.6rem + 2.6vw, 4.2rem);
-  line-height: 0.75;
-  color: var(--ochre);
-  white-space: nowrap;
-}
-
-.plate-no small {
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--muted);
-  margin-right: 0.3rem;
-}
-
-.plate-head {
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-}
-
-.plate-head h2 {
-  font-size: clamp(2.3rem, 1.5rem + 2.4vw, 3.7rem);
-  line-height: 1.02;
-}
-
-/* The figure number is a reference mark, not the title: smaller, in ochre, sitting on the title's baseline. */
-.plate-head h2 .fig {
-  font-size: 0.5em;
-  color: var(--ochre);
-  margin-right: 0.15em;
-}
-
-.measure td {
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-/* Specimen label: the herbarium card that records role, year, status and where it lives. */
-.label {
-  position: relative;
-  margin: 0;
-  max-width: 24rem;
-  padding: 0.4rem 1.1rem;
-  border: 1px solid var(--ochre-dim);
-  background: rgb(217 166 80 / 0.07);
-  font-size: 0.98rem;
-}
-
-.label::after {
+.reg::before,
+.reg::after {
   content: "";
   position: absolute;
-  inset: 3px;
-  border: 1px solid rgb(217 166 80 / 0.2);
-  pointer-events: none;
+  background: var(--pen-faint);
 }
 
-.label div {
-  display: grid;
-  grid-template-columns: 5.25rem 1fr;
-  gap: 1rem;
-  align-items: baseline;
-  padding: 0.45rem 0;
+.reg::before {
+  left: 10px;
+  top: 0;
+  width: 1.5px;
+  height: 22px;
 }
 
-.label div + div {
-  border-top: 1px dotted var(--ochre-dim);
+.reg::after {
+  top: 10px;
+  left: 0;
+  height: 1.5px;
+  width: 22px;
 }
 
-.label dt {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.08rem;
-  color: var(--ochre);
+.reg-tl {
+  top: 18px;
+  left: 18px;
+}
+.reg-tr {
+  top: 18px;
+  right: 18px;
+}
+.reg-bl {
+  bottom: 18px;
+  left: 18px;
+}
+.reg-br {
+  bottom: 18px;
+  right: 18px;
 }
 
-.label dd {
-  margin: 0;
+/* ---------- buttons and links ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  background: var(--orange);
+  color: var(--navy);
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 1.1rem;
+  text-decoration: none;
+  border-radius: 2px;
+  transition:
+    background 0.2s,
+    translate 0.2s var(--ease);
 }
 
-/* ---------- buttons and quiet links ---------- */
+.btn:hover {
+  background: var(--orange-hi);
+  translate: 0 -2px;
+}
+
+.btn:active {
+  translate: 0 0;
+}
+
+.quiet {
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration-color: var(--pen-faint);
+}
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.75rem;
+  gap: 1rem 2rem;
 }
 
-.btn {
+.lede {
+  font-size: clamp(1.08rem, 1.3vw, 1.28rem);
+  line-height: 1.5;
+  max-width: 34em;
+}
+
+.open {
   display: inline-flex;
   align-items: center;
-  min-height: 3rem;
-  padding: 0 1.5rem;
-  background: var(--verm);
-  color: var(--ink);
+  gap: 0.55rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  border-radius: 2px;
-  transition: background-color 0.2s, transform 0.2s var(--ease);
-}
-
-.btn:hover {
-  background: var(--verm-hi);
-}
-
-.btn:active {
-  transform: translateY(1px);
-}
-
-.quiet {
-  font-weight: 500;
-  padding-block: 0.6rem;
-}
-
-/* Placeholders stay findable but sit below real links in weight. */
-.ph {
-  display: inline-block;
-  border: 1px dashed var(--line-dim);
-  padding: 0.15em 0.6em;
-  font-size: 0.85rem;
-  font-style: normal;
-  color: var(--muted);
-  line-height: 1.45;
-}
-
-.ph b {
-  color: var(--muted);
-  font-weight: 500;
 }
 
 .open::before {
   content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--pen);
+  background: radial-gradient(circle, var(--pen) 0 32%, transparent 36%);
+}
+
+.ph {
   display: inline-block;
-  width: 0.55em;
-  height: 0.55em;
-  margin-right: 0.5em;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  vertical-align: 0.05em;
-  /* A filled centre so the marker reads as "on", not as an empty checkbox. */
-  background: radial-gradient(circle, var(--line) 0 38%, transparent 44%);
+  border: 1.5px dashed var(--pen-faint);
+  color: var(--pen-soft);
+  padding: 0.1rem 0.6rem;
+  font-size: 0.9rem;
 }
 
-/* ---------- specimen: figure, dots, leaders, terms ---------- */
-
-.specimen {
-  position: relative;
-  margin: 0;
-  --gutter: 1.5rem;
-  --term-w: 7.5rem;
+.ph b {
+  font-weight: 700;
+  color: var(--pen);
 }
 
-.specimen img {
+/* ---------- the pen line ---------- */
+
+.route {
+  position: absolute;
+  inset: 0 auto auto 0;
   width: 100%;
-  height: auto;
-}
-
-.specimen figcaption {
-  margin-top: 1rem;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--muted);
-}
-
-.plate-figure img {
-  box-shadow:
-    0 0 0 6px var(--line),
-    0 30px 60px -30px rgb(0 0 0 / 0.65);
-}
-
-.marks {
-  position: absolute;
-  inset: 0 0 auto 0;
-}
-
-.dot {
-  position: absolute;
-  left: calc(var(--x) * 1%);
-  top: calc(var(--y) * 1%);
-  width: 26px;
-  height: 26px;
-  translate: -50% -50%;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  z-index: 2;
-}
-
-.dot::before {
-  content: "";
-  grid-area: 1 / 1;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--verm);
-  box-shadow: 0 0 0 1.5px var(--ink);
-}
-
-.dot::after {
-  content: "";
-  grid-area: 1 / 1;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  box-shadow: 0 0 0 1px rgb(12 31 22 / 0.7), inset 0 0 0 1px rgb(12 31 22 / 0.7);
-  transition: scale 0.35s var(--ease), border-color 0.2s;
-}
-
-.dot > span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.mark[data-active] .dot::after {
-  scale: 1.3;
-  border-color: var(--verm);
-}
-
-.leader {
-  position: absolute;
-  top: calc(var(--y) * 1%);
-  height: 4px;
-  translate: 0 -50%;
+  z-index: 0;
   overflow: visible;
   pointer-events: none;
-}
-
-.leader line {
   fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.leader .halo {
-  stroke: var(--field-deep);
-  stroke-width: 3.5;
-  stroke-opacity: 0.75;
+.route-full {
+  stroke: none;
 }
 
-.leader .ink {
-  stroke: var(--line);
-  stroke-width: 1;
-  transition: stroke 0.2s;
+.route-leg {
+  stroke: var(--pen);
+  stroke-width: 1.6;
 }
 
-.mark[data-active] .leader .ink {
-  stroke: var(--verm);
-  stroke-width: 2;
+.route-leg[data-lifted] {
+  stroke: var(--pen-soft);
+  stroke-width: 1.4;
 }
 
-[data-side="left"] .leader {
-  left: calc(-1 * var(--gutter));
-  width: calc(var(--x) * 1% + var(--gutter));
-  transform-origin: right;
+.route-active {
+  stroke: var(--orange);
+  stroke-width: 2.4;
 }
 
-[data-side="right"] .leader {
-  left: calc(var(--x) * 1%);
-  width: calc((100 - var(--x)) * 1% + var(--gutter));
-  transform-origin: left;
+.route-nib {
+  fill: var(--orange);
+  stroke: var(--stock);
+  stroke-width: 3;
+  transition: opacity 0.3s;
 }
 
-/* Leaders draw once from the dot outward; without JS or with reduced motion they are simply there. */
-[data-draw="armed"] .leader {
-  transform: scaleX(0);
-}
+/* ---------- running bar ---------- */
 
-[data-draw="drawn"] .leader {
-  transition: transform 1.1s var(--ease) calc(var(--i) * 140ms + 120ms);
-}
-
-.term {
-  position: absolute;
-  top: calc(var(--y) * 1%);
-  translate: 0 -50%;
-  width: var(--term-w);
-  font-size: 0.95rem;
-  line-height: 1.3;
-  cursor: default;
-}
-
-[data-side="left"] .term {
-  right: calc(100% + var(--gutter) + 10px);
-  text-align: right;
-}
-
-[data-side="right"] .term {
-  left: calc(100% + var(--gutter) + 10px);
-}
-
-.term-label {
-  display: block;
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  color: var(--muted);
-}
-
-.term-label i {
-  color: var(--ochre);
-}
-
-.term-text {
-  display: block;
-  margin-top: 0.1rem;
-  font-size: 1.05rem;
-  color: var(--line);
-  text-decoration: underline 1.5px transparent;
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color 0.2s;
-}
-
-.mark[data-active] .term-label {
-  color: var(--line);
-}
-
-.mark[data-active] .term-text,
-.plate-figure .mark[data-active] .term-label {
-  text-decoration-color: var(--verm);
-}
-
-.plate-figure .term-label {
-  text-decoration: underline 1.5px transparent;
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color 0.2s;
-}
-
-/* ---------- lettered key ---------- */
-
-.key {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: 62ch;
-}
-
-.key li {
-  display: grid;
-  grid-template-columns: 1.75rem 1fr;
-  padding: 0.75rem 0 0.8rem;
-  border-top: 1px solid var(--line-dim);
-  cursor: default;
-  transition: border-color 0.2s, background-color 0.2s;
-}
-
-.key li:last-child {
-  border-bottom: 1px solid var(--line-dim);
-}
-
-.key li[data-active] {
-  border-top-color: var(--verm);
-  background: rgb(236 231 216 / 0.05);
-}
-
-.key li:focus-visible {
-  outline-offset: 2px;
-}
-
-.key-letter {
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  line-height: 1.35;
-  color: var(--ochre);
-}
-
-.key b {
-  font-weight: 600;
-}
-
-/* ---------- Fig. 1 ---------- */
-
-.hero {
-  min-height: calc(100svh - 2 * var(--m));
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  padding-right: 0;
-  padding-bottom: 0;
-}
-
-.hero-copy {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  padding-bottom: var(--pad);
-}
-
-.masthead {
+.running-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1.5rem;
+  height: 3.5rem;
+  padding: 0 var(--pad);
+  background: var(--stock);
+  border-bottom: 1px solid var(--pen-faint);
+  translate: 0 -100%;
+  transition: translate 0.35s var(--ease);
+}
+
+.running-bar[data-shown] {
+  translate: 0 0;
+}
+
+.rb-mark {
+  font-family: var(--display);
+  font-weight: 900;
+  font-stretch: 140%;
+  text-decoration: none;
+}
+
+.rb-now {
+  font-weight: 600;
+  color: var(--pen-soft);
+}
+
+.rb-list {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.rb-list a {
+  text-decoration: none;
+  color: var(--pen-soft);
+}
+
+.rb-list a[aria-current] {
+  color: var(--pen);
+  text-decoration: underline;
+  text-decoration-color: var(--pen);
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- hero: the plotted portrait ---------- */
+
+.hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding-bottom: clamp(2rem, 5vh, 4rem);
+  overflow: hidden;
+  z-index: 0; /* the portrait's line hands off to the page line beneath the next sections */
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem 2.25rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
 }
 
 .monogram {
   display: grid;
   place-items: center;
-  width: 3.1rem;
-  height: 3.1rem;
-  border: 1px solid var(--line);
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--pen);
   border-radius: 50%;
-  font-family: var(--serif);
-  font-size: 1.3rem;
-  letter-spacing: 0.02em;
+  font-family: var(--display);
+  font-weight: 900;
+  font-stretch: 130%;
+  font-size: 1rem;
   text-decoration: none;
 }
 
 .who {
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .who span {
   display: block;
-  font-weight: 400;
-  color: var(--muted);
-  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--pen-soft);
 }
 
-.index {
+.topbar nav {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 1.6rem;
-  margin-top: 1.75rem;
-  font-size: 0.95rem;
+  gap: 1.75rem;
+  margin-left: auto;
+  font-weight: 600;
 }
 
-.index a {
+.topbar nav a {
   text-decoration: none;
-  padding-block: 0.4rem;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
 }
 
-.index a:hover {
-  border-bottom-color: var(--verm);
+.topbar nav a:hover {
+  text-decoration: underline;
 }
 
-.index .open {
-  color: var(--muted);
-}
-
-.promise {
+.hero-copy {
+  position: relative;
+  z-index: 2;
   align-self: center;
   display: grid;
-  gap: 1.5rem;
-  padding-block: 2rem;
+  gap: 1.75rem;
+  max-width: min(50rem, 58vw);
+  padding-block: 2rem 1rem;
 }
 
-/* Sized by the shorter of width and height, so the whole of Fig. 1 fits a laptop screen. */
 .hero h1 {
-  font-size: clamp(2.75rem, min(1rem + 3.2vw, 7svh), 5rem);
-  line-height: 1;
-  letter-spacing: -0.012em;
-  max-width: 17ch;
+  font-size: clamp(3rem, min(5.4vw, 9.4svh), 5.4rem);
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+  line-height: 0.94;
 }
 
-.caption {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--muted);
-}
-
-.fig1 {
-  --gutter: 2.5rem;
-  --term-w: 13rem;
-  aspect-ratio: 1086 / 1448;
-}
-
-.fig1 img {
-  height: 100%;
-  width: 100%;
-}
-
-.fig1 .term-label {
-  font-size: 1.05rem;
-}
-
-.fig1 .term-text {
-  font-size: 1.1rem;
-}
-
-/* ---------- project plates ---------- */
-
-/* Plate order: head + key beside a bleeding cover, the outcome, tipped-in prints, then the record. */
-.project {
-  --plate-gap: clamp(3rem, 6vw, 5.5rem);
+.facts {
   display: grid;
-  gap: var(--plate-gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin: 0.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1.5px solid var(--pen-faint);
+}
+
+.facts dt {
+  font-size: 0.85rem;
+  color: var(--pen-soft);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.plot {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  right: max(-4vw, -3rem);
+  bottom: 10svh; /* leaves room under the last pass for the pen to step off before the fold */
+  height: min(calc(90svh - 8.5rem), 58vw, 1000px);
+  aspect-ratio: var(--plot-ar);
+}
+
+.plot-art {
+  position: relative;
+  height: 100%;
+}
+
+.plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.plot path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plot path {
+    stroke-dasharray: 1;
+    animation: plot-draw 3.6s cubic-bezier(0.45, 0.05, 0.25, 1) 0.2s both;
+  }
+}
+
+@keyframes plot-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.line-start {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+/* under the drawing's right side, clear of the pen stepping off at the left */
+.readout {
+  position: absolute;
+  right: 4.5rem;
+  top: calc(100% + 0.75rem);
+  display: grid;
+  justify-items: end;
+  gap: 0.1rem;
+  font-size: 0.8rem;
+  color: var(--pen-soft);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- projects ---------- */
+
+.work {
+  display: grid;
+}
+
+.project {
+  padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 6vw, 5rem);
+  --vt: 0;
 }
 
 .plate-top {
   display: grid;
-  gap: 2.25rem;
+  grid-template-columns: minmax(18rem, 26rem) minmax(0, 48rem);
+  justify-content: space-between;
+  gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.project[data-open] .plate-top {
+  grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr);
 }
 
 .plate-side {
   display: grid;
-  gap: 2.25rem;
-  align-content: start;
+  gap: 2rem;
+}
+
+.project-head {
+  display: grid;
+  gap: 1.25rem;
+  container-type: inline-size;
+}
+
+/* Sized to the column, so a long name (ThinkAutomated) still sets on one line. */
+.project-head h2 {
+  font-size: min(clamp(2.4rem, 5.4vw, 5rem), 9.6cqi);
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+}
+
+.project-head .lede {
+  font-size: 1.08rem;
+}
+
+.label {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.label > div {
+  display: contents;
+}
+
+.label dt {
+  color: var(--pen-soft);
+}
+
+.label dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Status in the line's own language: solid ink for live, a lifted dashed pen for archived. */
+[data-status] dd::before {
+  content: "";
+  display: inline-block;
+  width: 1.6rem;
+  height: 0;
+  margin-right: 0.6rem;
+  vertical-align: middle;
+  border-top: 2px solid var(--pen);
+}
+
+[data-status="archived"] dd::before {
+  border-top-style: dashed;
+  border-top-color: var(--pen-soft);
+}
+
+.contents ol {
+  counter-reset: part;
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents li {
+  counter-increment: part;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contents li::before {
+  content: counter(part);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1.5px solid var(--pen);
+  border-radius: 50%;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.contents a {
+  font-weight: 600;
+  text-decoration-color: var(--pen-faint);
+}
+
+/* Fold control */
+.plate-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0 1.25rem 0 1rem;
+  background: transparent;
+  color: var(--pen);
+  border: 2px solid var(--pen);
+  border-radius: 2px;
+  font: 700 1rem var(--sans);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.plate-toggle button:hover {
+  background: rgb(243 240 232 / 0.1);
+}
+
+.plate-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+.plate-toggle .v {
+  transform-origin: center;
+  transition: scale 0.35s var(--ease);
+}
+
+.plate-toggle button[aria-expanded="true"] .v {
+  scale: 1 0;
+}
+
+.plate-toggle.at-foot {
+  padding-top: 2rem;
+  border-top: 1.5px solid var(--pen-faint);
+}
+
+/* Cover */
+.cover {
+  display: grid;
+  gap: 1.5rem;
   min-width: 0;
 }
 
-/* In the side column the longest project name ("ThinkAutomated") must fit on one line. */
-.plate-side h2 {
-  font-size: clamp(2.3rem, 1.4rem + 1.9vw, 3rem);
+.mount {
+  display: block;
+  background: var(--navy);
+  padding: clamp(6px, 0.8vw, 12px);
+  border-radius: 2px;
+  box-shadow: 0 30px 60px -32px rgb(4 6 40 / 0.75);
+}
+
+.specimen {
+  position: relative;
+  margin: 0;
+}
+
+.specimen img {
+  width: 100%;
+}
+
+.marks {
+  position: absolute;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+}
+
+.mark {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  translate: -50% -50%;
+  pointer-events: auto;
+}
+
+.leader,
+.term {
+  display: none;
+}
+
+.dot,
+.key-letter {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--pen);
+  border: 2px solid var(--pen);
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.85rem;
+  line-height: 1;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    scale 0.25s var(--ease);
+}
+
+.mark[data-active] .dot,
+.key li[data-active] .key-letter {
+  background: var(--pen);
+  color: var(--navy);
+  scale: 1.12;
+}
+
+.mark[data-dim] .dot {
+  opacity: 0.55;
+}
+
+.specimen figcaption {
+  padding: 0.75rem 0.25rem 0.15rem;
+  font-size: 0.9rem;
+  color: var(--pen-soft);
+}
+
+/* Folded: the cover is clean; pins and their key arrive with the open project. */
+.project:not([data-open]) .cover .marks,
+.project:not([data-open]) .key-cover {
+  display: none;
 }
 
 .outcome {
-  font-family: var(--serif);
-  font-size: clamp(1.7rem, 1rem + 2.3vw, 3rem);
-  line-height: 1.1;
-  max-width: 30ch;
-  text-wrap: balance;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--ochre-dim);
+  font-size: 1.12rem;
+  max-width: 40em;
 }
 
-.outcome i {
-  color: var(--ochre);
+.outcome b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 115%;
 }
 
-.prints {
-  display: flex;
-  flex-direction: column;
-  gap: 2.75rem;
-}
-
-.print-item {
-  margin: 0;
+.key {
   display: grid;
   gap: 0.9rem;
-  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.print-item img {
-  width: 100%;
-  height: auto;
+.key li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  cursor: default;
 }
 
-.print-item figcaption {
+.key li[data-dim] {
+  opacity: 0.6;
+}
+
+.key li[data-active] b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.key-cover {
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.25rem 2rem;
+}
+
+/* Opened content */
+.plate-more:not([hidden]) {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.screens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.screen {
+  flex: 1 1 0;
+  min-width: min(16rem, 100%);
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.screen figcaption {
+  font-size: 0.9rem;
+  color: var(--pen-soft);
+}
+
+.pipeline {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.pipeline h3,
+.numbers h3,
+.build h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+}
+
+.key-diagram {
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1.25rem 1.75rem;
   font-size: 0.95rem;
-  color: var(--muted);
-  max-width: 60ch;
 }
 
-.print-item figcaption .fig {
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  color: var(--ochre);
-}
-
-.print-item figcaption b {
+.full-size {
+  justify-self: start;
   font-weight: 600;
-  color: var(--line);
 }
 
-.plate-foot {
+.project-foot {
   display: grid;
-  gap: 2.75rem;
-  padding-top: 2.25rem;
-  border-top: 1px solid var(--line-dim);
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  gap: 3rem clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
 }
 
-.foot-side {
+.numbers,
+.build {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.25rem;
   align-content: start;
+}
+
+.measure-lead {
+  color: var(--pen-soft);
+}
+
+.measure {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.measure th,
+.measure td {
+  padding: 0.7rem 0;
+  border-top: 1.5px solid var(--pen-faint);
+  vertical-align: baseline;
+}
+
+.measure th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--pen-soft);
+  padding-right: 1.5rem;
+}
+
+.measure td {
+  text-align: right;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.measure .punct {
+  font-variant-numeric: proportional-nums;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.stack li:not(:last-child)::after {
+  content: "·";
+  margin: 0 0.6rem;
+  color: var(--pen-soft);
+}
+
+.notes {
+  background: var(--navy);
+  padding: 1.25rem 1.5rem;
+  border-radius: 2px;
 }
 
 .notes summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
   cursor: pointer;
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  padding-block: 0.4rem;
-  text-decoration: underline 1px var(--line-dim);
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color 0.2s;
+  font-weight: 700;
+  list-style: none;
 }
 
-.notes summary:hover {
-  text-decoration-color: var(--verm);
+.notes summary::-webkit-details-marker {
+  display: none;
 }
 
-.notes summary::marker {
-  color: var(--muted);
+/* the same drawn plus/minus as the fold control */
+.notes summary::before {
+  content: "";
+  width: 0.85rem;
+  height: 0.85rem;
+  flex: none;
+  background:
+    linear-gradient(var(--pen), var(--pen)) center / 100% 2px no-repeat,
+    linear-gradient(var(--pen), var(--pen)) center / 2px 100% no-repeat;
 }
 
-.notes h3 {
-  font-size: 1.2rem;
-  margin: 1.4rem 0 0.6rem;
+.notes[open] summary::before {
+  background: linear-gradient(var(--pen), var(--pen)) center / 100% 2px no-repeat;
+}
+
+.notes[open] summary {
+  margin-bottom: 1rem;
+}
+
+.notes h4 {
+  font-size: 1.1rem;
+  margin: 1.25rem 0 0.5rem;
 }
 
 .notes ul {
   margin: 0;
   padding-left: 1.1rem;
   display: grid;
-  gap: 0.7rem;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--pen-soft);
   max-width: 68ch;
 }
 
-.notes li::marker {
-  color: var(--muted);
-}
-
 .notes b {
-  font-weight: 600;
-}
-
-.measure {
-  border-collapse: collapse;
-  width: 100%;
-  max-width: 34rem;
-  font-size: 0.95rem;
-}
-
-.measure caption {
-  text-align: left;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.2rem;
-  padding-bottom: 0.35rem;
-  color: var(--ochre);
-}
-
-.measure th {
-  text-align: left;
-  font-weight: 400;
-  color: var(--muted);
-  padding: 0.45rem 1rem 0.45rem 0;
-}
-
-.measure .punct {
-  font-variant-numeric: normal;
-}
-
-.measure td {
-  text-align: right;
-  font-weight: 600;
-  color: var(--ochre);
-  white-space: nowrap;
-}
-
-.measure tr {
-  border-bottom: 1px dotted var(--line-dim);
-}
-
-.testimonial {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 1.3rem;
-}
-
-.testimonial footer {
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin-top: 0.5rem;
-}
-
-.composition {
-  color: var(--muted);
-  font-size: 0.95rem;
-  max-width: 60ch;
-}
-
-.composition i {
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  color: var(--line);
+  color: var(--pen);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1.75rem;
-  align-items: center;
-  font-weight: 500;
+  font-weight: 700;
 }
 
-.links a {
-  padding-block: 0.4rem;
-}
+/* ---------- how I work: numbered plot passes ---------- */
 
-.mount {
-  display: block;
-  background: var(--line);
-  padding: 10px;
-  text-decoration: none;
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65);
-  transition: transform 0.4s var(--ease);
-}
-
-.mount:hover {
-  transform: translateY(-3px);
-}
-
-/* ---------- Method plate ---------- */
-
-.method {
+.how {
+  padding-block: clamp(5rem, 11vw, 9rem);
   display: grid;
   gap: 3.5rem;
 }
 
-.stages {
-  list-style: none;
+.section-head {
+  display: grid;
+  gap: 1.25rem;
+  margin-left: clamp(0rem, 11vw, 11rem);
+}
+
+.section-head h2,
+.contact h2 {
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+}
+
+.passes {
+  display: grid;
+  gap: 2.75rem;
   margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.passes li {
   display: grid;
-  gap: 2.5rem;
-  position: relative;
+  grid-template-columns: clamp(0rem, 11vw, 11rem) minmax(0, 40rem);
+  grid-template-areas: "no name" "no text";
+  gap: 0.6rem 0;
 }
 
-.stages li {
-  display: grid;
-  gap: 0.6rem;
-  align-content: start;
-  position: relative;
+.pass-no {
+  grid-area: no;
+  align-self: start;
+  padding-top: 0.45rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--pen-soft);
+  font-variant-numeric: tabular-nums;
 }
 
-.stages li {
-  grid-template-columns: 1.75rem 1fr;
-  column-gap: 0;
+.passes h3 {
+  grid-area: name;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
 }
 
-.stages li > :not(.key-letter) {
-  grid-column: 2;
+.passes p {
+  grid-area: text;
 }
 
-.stages .key-letter {
-  grid-row: 1;
-  align-self: baseline;
-  font-size: 1.5rem;
-}
-
-.section-fig {
-  margin: 0;
-  display: grid;
-  gap: 1rem;
-}
-
-.section-fig figcaption {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--muted);
-}
-
-/* Four bands, each a different engraving texture; ruled and stippled, never diagonal. */
-.section-bar {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.6%;
-  padding-left: 1.6%;
-  height: clamp(5.5rem, 9vw, 8.5rem);
-}
-
-.band {
-  position: relative;
-  border: 1px solid var(--tint);
-  background: color-mix(in srgb, var(--tint) 14%, transparent);
-}
-
-/* One watercolour per stage; the texture is drawn in the same pigment. */
-.band-1 { --tint: var(--ochre); }
-.band-2 { --tint: #9cc09a; }
-.band-3 { --tint: #79b3b0; }
-.band-4 { --tint: var(--line); }
-
-.band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.6;
-  transition: opacity 0.3s var(--ease);
-}
-
-.stipple::before {
-  background: radial-gradient(circle, var(--tint) 1.1px, transparent 1.4px) 0 0 / 14px 14px,
-    radial-gradient(circle, var(--tint) 1.1px, transparent 1.4px) 7px 7px / 14px 14px;
-}
-
-.vrule::before {
-  background: repeating-linear-gradient(90deg, var(--tint) 0 1px, transparent 1px 7px);
-}
-
-.hrule::before {
-  background: repeating-linear-gradient(0deg, var(--tint) 0 1px, transparent 1px 6px);
-}
-
-.grid::before {
-  background:
-    repeating-linear-gradient(90deg, var(--tint) 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(0deg, var(--tint) 0 1px, transparent 1px 8px);
-}
-
-.band-dot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  translate: -50% -50%;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--verm);
-  box-shadow: 0 0 0 1.5px var(--ink);
-  font-family: var(--serif);
-  font-size: 1rem;
-  line-height: 1;
-  color: var(--ink);
-}
-
-/* Hovering a stage lights its band and dims the rest. */
-.method:has(.stages li:hover) .band::before {
-  opacity: 0.22;
-}
-
-.method:has(.stages li:nth-child(1):hover) .band-1::before,
-.method:has(.stages li:nth-child(2):hover) .band-2::before,
-.method:has(.stages li:nth-child(3):hover) .band-3::before,
-.method:has(.stages li:nth-child(4):hover) .band-4::before {
-  opacity: 1;
-}
-
-.stages h3 {
-  font-size: 2rem;
-}
-
-/* ---------- contact plate ---------- */
+/* ---------- contact ---------- */
 
 .contact {
   display: grid;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem);
+  gap: 3rem clamp(3rem, 8vw, 8rem);
   align-items: center;
-}
-
-.print {
-  margin: 0;
-  background: var(--line);
-  padding: 12px 12px 0;
-  max-width: 26rem;
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65);
-}
-
-.print figcaption {
-  font-family: var(--serif);
-  font-style: italic;
-  color: var(--ink);
-  padding: 0.6rem 0 0.75rem;
+  padding-block: clamp(5rem, 10vw, 8rem);
 }
 
 .contact-text {
@@ -1024,871 +1021,255 @@ main {
   justify-items: start;
 }
 
-.contact h2 {
-  font-size: clamp(2.4rem, 1.4rem + 3vw, 4.4rem);
-  line-height: 1.02;
-  max-width: 14ch;
-}
-
-.contact .open {
-  font-weight: 600;
-}
-
-.elsewhere {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.75rem;
-  align-items: center;
-}
-
-.elsewhere a {
-  display: inline-block;
-  padding-block: 0.4rem;
-}
-
-/* Colophon: the tail-piece, closed by a double rule, the monogram and the imprint. */
-.colophon {
-  display: grid;
-  justify-items: center;
-  gap: 1.1rem;
-  padding: 4rem var(--pad) 4.5rem;
-  text-align: center;
-  color: var(--muted);
-}
-
-.colophon::before {
-  content: "";
-  width: min(20rem, 60%);
-  height: 5px;
-  border-block: 1px solid var(--ochre-dim);
-  margin-bottom: 1.75rem;
-}
-
-.colophon .monogram {
-  border-color: var(--ochre);
-  width: 4.75rem;
-  height: 4.75rem;
-  font-size: 1.9rem;
-}
-
-.imprint {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.2rem);
-  line-height: 1.1;
-  color: var(--line);
-  text-wrap: balance;
-}
-
-.colophon p:not(.imprint) {
-  max-width: 46ch;
-  font-size: 0.95rem;
-}
-
-.to-top {
-  padding-block: 0.4rem;
-  font-weight: 500;
-  color: var(--line);
-}
-
-/* ---------- wide: plates with leaders ---------- */
-
-@media (min-width: 1100px) {
-  .plate-top {
-    grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr);
-    column-gap: 10rem;
-    align-items: start;
-  }
-
-  /* Open, the cover breaks the platemark and runs to the viewport edge, as Fig. 1 does. */
-  .project[data-open] .plate-top > .plate-figure {
-    margin-right: calc(-1 * (var(--pad) + var(--m)));
-  }
-
-  .project[data-flip] .plate-top {
-    grid-template-columns: minmax(0, 1fr) minmax(19rem, 23rem);
-  }
-
-  .project[data-flip] .plate-side {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .project[data-flip] .plate-figure {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .project[data-flip][data-open] .plate-top > .plate-figure {
-    margin-right: 0;
-    margin-left: calc(-1 * (var(--pad) + var(--m)));
-  }
-
-  .project[data-flip][data-open] .plate-top > .plate-figure figcaption {
-    padding-left: calc(var(--pad) + var(--m));
-  }
-
-  .prints {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 2.5rem;
-  }
-
-  /* flex-grow is the image's aspect ratio; the 20px basis is the mount's padding, so every print lands at one height. */
-  .print-item {
-    flex-basis: 20px;
-    min-width: 0;
-  }
-
-  .plate-foot {
-    grid-template-columns: minmax(20rem, 30rem) minmax(0, 1fr);
-    column-gap: clamp(3rem, 7vw, 8rem);
-  }
-
-  .stages {
-    grid-template-columns: repeat(4, 1fr);
-    row-gap: 3rem;
-  }
-
-  /* Each stage sits under its band in the section drawing (bands start at 1.6% and are 24% wide). */
-  .stages {
-    padding-left: 1.6%;
-    column-gap: 0.6%;
-  }
-
-  .stages li {
-    padding-right: 1.5rem;
-  }
-
-  .contact {
-    grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
-    column-gap: clamp(3rem, 8vw, 9rem);
-  }
-}
-
-/* ---------- narrow: numbered dots and a key below the figure ---------- */
-
-@media (max-width: 1099.98px) {
-  .leader,
-  .term {
-    display: none;
-  }
-
-  .dot {
-    width: 30px;
-    height: 30px;
-  }
-
-  .dot::before {
-    width: 22px;
-    height: 22px;
-  }
-
-  .dot::after {
-    width: 28px;
-    height: 28px;
-  }
-
-  .dot > span {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    grid-area: 1 / 1;
-    z-index: 1;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1rem;
-    line-height: 1;
-    color: var(--ink);
-    translate: 0 -1px;
-  }
-
-}
-
-@media (max-width: 1099.98px) {
-  /* Phone screenshots stay at phone scale instead of stretching to the column. */
-  .print-item[data-tall] {
-    max-width: 16rem;
-  }
-
-  /* Phones: head, then the cover, then the lettered key that reads it. */
-  .plate-side {
-    display: contents;
-  }
-
-  .plate-top .key {
-    order: 3;
-  }
-
-  .plate-top .plate-figure {
-    order: 2;
-  }
-}
-
-/* ---------- pipeline diagram: a full-width lettered specimen with its key below ---------- */
-
-.dissect {
-  display: grid;
-  gap: 1.75rem;
-}
-
-.project .dissect .plate-figure.diagram {
-  margin: 0;
-}
-
-.project .dissect .diagram figcaption {
-  padding-left: 0;
-}
-
-.lettered .leader,
-.lettered .term {
-  display: none;
-}
-
-.lettered .dot {
-  width: 30px;
-  height: 30px;
-}
-
-.lettered .dot::before {
-  width: 22px;
-  height: 22px;
-}
-
-.lettered .dot::after {
-  width: 28px;
-  height: 28px;
-}
-
-.lettered .dot > span {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
-  grid-area: 1 / 1;
-  z-index: 1;
-  font-family: var(--serif);
-  font-style: italic;
+.address {
   font-size: 1rem;
-  line-height: 1;
-  color: var(--ink);
-  translate: 0 -1px;
 }
-
-.full-size {
-  justify-self: start;
-  padding-block: 0.4rem;
-  font-weight: 500;
-}
-
-@media (min-width: 1100px) {
-  .key-diagram {
-    max-width: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    column-gap: 2rem;
-  }
-
-  .key-diagram li:last-child {
-    border-bottom: 0;
-  }
-}
-
-@media (max-width: 1099.98px) {
-  .running-head > span:first-child {
-    display: none;
-  }
-
-  .rh-title {
-    margin-inline: 0 auto;
-  }
-}
-
-/* ---------- Fig. 1 hero: side by side from 1280px, stacked below (the copy column is too narrow before that) ---------- */
-
-@media (min-width: 1280px) {
-  /* Clears the Fig. 1 terms: their width plus the leader gutter. */
-  .hero-copy {
-    padding-right: 17rem;
-  }
-
-  .fig1 {
-    grid-column: 2;
-    align-self: end;
-    /* Rises into the plate's top padding so the portrait and the plate together are one screen tall. */
-    height: calc(100svh - 2 * var(--m) - 2px);
-    margin-top: calc(-1 * var(--pad));
-    margin-right: calc(-1 * var(--m) - 8svh);
-  }
-
-  .key-fig1 {
-    display: none;
-  }
-}
-
-@media (max-width: 1279.98px) {
-  /* Narrow: the portrait comes straight after the promise and action, so Fig. 1 still leads the first screen. */
-  .hero {
-    display: flex;
-    flex-direction: column;
-    padding-bottom: var(--pad);
-  }
-
-  .hero-copy,
-  .promise {
-    display: contents;
-  }
-
-  .index {
-    margin-top: 1rem;
-  }
-
-  .hero h1 {
-    order: 3;
-    margin-top: 1.75rem;
-    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.2rem);
-  }
-
-  .hero .actions {
-    order: 4;
-    margin-top: 1.25rem;
-  }
-
-  .fig1 {
-    order: 5;
-  }
-
-  .hero .lede {
-    order: 6;
-    margin-top: 1.5rem;
-  }
-
-  .caption {
-    order: 7;
-    margin-top: 0.75rem;
-  }
-
-  .key-fig1 {
-    order: 8;
-  }
-
-  .fig1 {
-    width: min(112vw, 720px);
-    margin-left: auto;
-    margin-right: calc(-1 * (var(--pad) + var(--m)) - 6vw);
-  }
-
-  .key-fig1 {
-    margin-top: 1.5rem;
-  }
-}
-
-@media (min-width: 1100px) and (max-width: 1279.98px) {
-  .fig1 .leader,
-  .fig1 .term {
-    display: none;
-  }
-
-  .fig1 .dot {
-    width: 30px;
-    height: 30px;
-  }
-
-  .fig1 .dot::before {
-    width: 22px;
-    height: 22px;
-  }
-
-  .fig1 .dot::after {
-    width: 28px;
-    height: 28px;
-  }
-
-  .fig1 .dot > span {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    grid-area: 1 / 1;
-    z-index: 1;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1rem;
-    line-height: 1;
-    color: var(--ink);
-    translate: 0 -1px;
-  }
-}
-
-/* ---------- measurements: one plain sentence before the table ---------- */
-
-.measure-block {
-  display: grid;
-  gap: 1.25rem;
-  align-content: start;
-}
-
-.measure-lead {
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
-  line-height: 1.15;
-  max-width: 22ch;
-  text-wrap: balance;
-}
-
-/* ---------- stacked hero, tablet to small laptop: the intro and key sit beside the portrait ---------- */
-
-@media (min-width: 768px) and (max-width: 1279.98px) {
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    grid-template-rows: repeat(7, auto) 1fr;
-    column-gap: 2.5rem;
-    align-items: start;
-  }
-
-  .masthead,
-  .index,
-  .hero h1,
-  .hero .actions {
-    grid-column: 1 / -1;
-  }
-
-  .hero .lede,
-  .caption,
-  .key-fig1 {
-    grid-column: 1;
-  }
-
-  .fig1 {
-    grid-column: 2;
-    grid-row: 5 / -1;
-    width: auto;
-    margin-left: 0;
-    margin-top: 1.5rem;
-    margin-right: calc(-1 * (var(--pad) + var(--m)));
-    margin-bottom: calc(-1 * var(--pad));
-  }
-
-  .hero .lede {
-    margin-top: 2.5rem;
-  }
-}
-
-/* Small laptops: the headline column is wide enough to sit beside the portrait from the top. */
-@media (min-width: 1000px) and (max-width: 1279.98px) {
-  .hero h1,
-  .hero .actions {
-    grid-column: 1;
-  }
-
-  .fig1 {
-    grid-row: 3 / -1;
-    margin-top: 0;
-  }
-}
-
-/* ---------- lit state: the lit callout comes forward, the rest step back ---------- */
-
-.mark,
-.key li {
-  transition: opacity 0.25s var(--ease);
-}
-
-.mark[data-dim] {
-  opacity: 0.3;
-}
-
-.key li[data-dim] {
-  opacity: 0.45;
-}
-
-.key li[data-active] {
-  border-top: 2px solid var(--verm);
-  padding-top: calc(0.75rem - 1px);
-}
-
-/* ---------- running bar: appears once Fig. 1 has scrolled away ---------- */
-
-.running-bar {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  height: 3rem;
-  padding: 0 calc(var(--m) + 1rem);
-  background: var(--field-deep);
-  border-bottom: 1px solid var(--line-dim);
-  font-size: 0.9rem;
-  translate: 0 -100%;
-  visibility: hidden;
-  transition: translate 0.4s var(--ease), visibility 0s 0.4s;
-}
-
-.running-bar[data-shown] {
-  translate: 0 0;
-  visibility: visible;
-  transition: translate 0.4s var(--ease);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .running-bar,
-  .running-bar[data-shown] {
-    transition: none;
-  }
-}
-
-.rb-mark {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  font-family: var(--serif);
-  font-size: 0.85rem;
-  text-decoration: none;
-  flex: none;
-}
-
-.rb-now {
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
-
-.rb-n {
-  font-style: italic;
-  color: var(--ochre);
-  margin-right: 0.3em;
-}
-
-.rb-list {
-  list-style: none;
-  display: flex;
-  gap: 1.5rem;
-  margin: 0 0 0 auto;
-  padding: 0;
-}
-
-.rb-list a {
-  display: block;
-  padding-block: 0.55rem;
-  text-decoration: none;
-  white-space: nowrap;
-  border-bottom: 1px solid transparent;
-}
-
-.rb-list a:hover {
-  border-bottom-color: var(--line-dim);
-}
-
-.rb-list a[aria-current] {
-  border-bottom-color: var(--verm);
-}
-
-@media (max-width: 899.98px) {
-  .rb-list li:not(:last-child) {
-    display: none;
-  }
-
-  .rb-list .rb-n {
-    display: none;
-  }
-}
-
-/* ---------- copy address ---------- */
 
 .copy-address {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.9rem;
+  gap: 0.5rem 1rem;
 }
 
 .addr {
-  font-weight: 500;
-  user-select: all;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  overflow-wrap: anywhere;
 }
 
 .copy-address button {
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--line);
-  background: none;
-  border: 1px solid var(--line-dim);
-  border-radius: 2px;
   min-height: 2.5rem;
-  padding: 0 0.9rem;
+  padding: 0 1rem;
+  background: transparent;
+  color: var(--pen);
+  border: 1.5px solid var(--pen);
+  border-radius: 2px;
+  font: 600 0.9rem var(--sans);
   cursor: pointer;
-  transition: border-color 0.2s;
 }
 
 .copy-address button:hover {
-  border-color: var(--verm);
+  background: rgb(243 240 232 / 0.1);
 }
 
 .copy-status {
   flex-basis: 100%;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--pen-soft);
+  min-height: 1.3em;
 }
 
-.copy-status:empty {
-  display: none;
+.elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
 }
 
-/* ---------- phones: the Fig. 1 key sits right under the portrait and its caption ---------- */
-
-@media (max-width: 767.98px) {
-  .caption {
-    order: 6;
-  }
-
-  .key-fig1 {
-    order: 7;
-  }
-
-  .hero .lede {
-    order: 8;
-  }
+.contact-photo {
+  margin: 0;
 }
 
-/* Top-aligned so the copy note can open under the address without shifting the Email button. */
-.contact .actions {
-  align-items: flex-start;
+/* ---------- colophon ---------- */
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: 3rem 4rem;
+  border-top: 1.5px solid var(--pen-faint);
+  margin-inline: var(--pad);
+  padding-inline: 0;
+  font-size: 0.9rem;
+  color: var(--pen-soft);
 }
 
-.contact .copy-address {
-  min-height: 3rem;
+.colophon .monogram {
+  color: var(--pen);
 }
 
-/* ---------- hand-colouring: each plate laid in its own wash ---------- */
-
-/* Paper grain under the wash, so the field reads as printed stock rather than a flat fill. */
-:root {
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .84 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.colophon .to-top {
+  margin-left: auto;
+  color: var(--pen);
+  font-weight: 600;
 }
 
-/* Fig. 1 and the contact plate are bookends: moss green with a warm ochre bloom behind the sitter. */
-.hero {
-  --wash: #1b3b2b;
-  --bloom: rgb(217 166 80 / 0.3);
-  --bloom-at: 80% 42%;
-  --pool-at: 0% 100%;
+.colophon .reg-bl {
+  left: -4px;
+}
+.colophon .reg-br {
+  right: -4px;
 }
 
-.contact {
-  --wash: #1b3b2b;
-  --bloom: rgb(217 166 80 / 0.16);
-  --bloom-at: 14% 40%;
-  --pool-at: 100% 0%;
-}
+/* ---------- narrow screens ---------- */
 
-/* Project plates alternate cool teal and olive, so each specimen sits in its own colour. */
-.project {
-  --wash: #163a38;
-  --bloom: rgb(121 179 176 / 0.16);
-}
-
-.project[data-flip] {
-  --wash: #283a22;
-  --bloom: rgb(217 166 80 / 0.13);
-  --bloom-at: 88% 0%;
-  --pool-at: 0% 100%;
-}
-
-.method {
-  --wash: #192f34;
-  --bloom: rgb(156 192 154 / 0.12);
-}
-
-/* The running bar is ruled in ochre, like the colophon. */
-.running-bar {
-  border-bottom-color: var(--ochre-dim);
-}
-
-/* Stacked hero: the portrait sits low, so the bloom follows it down. */
-@media (max-width: 1279.98px) {
+@media (max-width: 1100px) {
   .hero {
-    --bloom-at: 78% 78%;
-  }
-}
-
-/* ---------- folding project plates ---------- */
-
-/* Folded, a plate is a spread: the side column (title, label, fold control) beside a smaller print and its outcome.
-   Open, it is the full plate. The side column keeps its place in both, so only the print and outcome travel. */
-
-.plate-more:not([hidden]) {
-  display: grid;
-  gap: var(--plate-gap);
-}
-
-/* hidden="until-found" keeps a zero-height box for find-in-page; take back the grid gap it would leave. */
-.plate-more[hidden] {
-  margin-top: calc(-1 * var(--plate-gap));
-}
-
-.project:not([data-open]) .plate-top > .plate-figure .marks,
-.project:not([data-open]) .key-cover {
-  display: none;
-}
-
-.project:not([data-open]) .plate-top > .plate-figure {
-  width: 100%;
-  max-width: 30rem;
-}
-
-.project:not([data-open]) .outcome {
-  font-size: clamp(1.35rem, 1rem + 1vw, 1.8rem);
-}
-
-/* Open, the leaders draw in again from their dots once the cover is shown. */
-@starting-style {
-  .project[data-open] [data-draw="drawn"] .leader {
-    transform: scaleX(0);
-  }
-}
-
-@media (min-width: 1100px) {
-  .project[data-open] .outcome {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    margin-top: calc(var(--plate-gap) - 2.25rem);
+    min-height: 0;
+    grid-template-rows: auto auto auto;
+    padding-bottom: 0;
   }
 
-  .project:not([data-open]) .plate-top {
-    grid-template-columns: minmax(19rem, 23rem) minmax(0, 36rem);
-    grid-template-rows: auto 1fr;
-    justify-content: space-between;
-    column-gap: 4rem;
+  .hero-copy {
+    max-width: 40rem;
   }
 
-  .project[data-flip]:not([data-open]) .plate-top {
-    grid-template-columns: minmax(0, 36rem) minmax(19rem, 23rem);
+  .plot {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    height: auto;
+    aspect-ratio: auto;
+    width: min(100%, 34rem);
+    margin: 1rem calc(-1 * var(--pad)) 0 auto;
+    translate: 6% 0;
   }
 
-  .project:not([data-open]) .plate-side {
-    grid-row: 1 / span 2;
+  .plot-art,
+  .plot svg {
+    height: auto;
   }
 
-  .project:not([data-open]) .plate-top > .plate-figure {
-    max-width: none;
+  /* stacked: under the drawing, right-aligned inside the page gutter (the plot bleeds by its 6% shift) */
+  .readout {
+    position: static;
+    margin-top: 0.5rem;
+    padding-right: calc(var(--pad) + 6%);
   }
 
-  .project:not([data-open]) .outcome {
-    grid-column: 2;
-    grid-row: 2;
+  .plate-top,
+  .project[data-open] .plate-top {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .project[data-flip]:not([data-open]) .outcome {
-    grid-column: 1;
-  }
-}
-
-@media (max-width: 1099.98px) {
-  /* Folded on narrow screens, the cover is a smaller print set in the middle of the column, as book figures are. */
-  .project:not([data-open]) .plate-top > .plate-figure {
-    max-width: min(85%, 30rem);
-    justify-self: center;
+  .plate-side {
+    display: contents;
   }
 
-  /* Cover, outcome and fold control stay together; opening unrolls the key and the rest below the control. */
-  .plate-top .outcome {
+  .project-head {
+    order: 1;
+  }
+  .cover {
+    order: 2;
+  }
+  .contents {
     order: 3;
   }
-
-  .plate-top .plate-toggle {
+  .plate-top > .plate-side > .plate-toggle {
     order: 4;
   }
 
-  .plate-top .key-cover {
-    order: 5;
+  .project:not([data-open]) .cover {
+    max-width: 36rem;
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-photo {
+    max-width: 22rem;
   }
 }
 
-/* The fold control: an outlined button with a drawn plus that closes to a minus, and what opening adds. */
-.plate-toggle {
-  display: grid;
-  gap: 0.75rem;
-  justify-items: start;
-}
+@media (max-width: 720px) {
+  .hero {
+    gap: 1.5rem;
+  }
 
-.plate-toggle button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 3rem;
-  padding: 0 1.35rem 0 1.1rem;
-  font: inherit;
-  font-weight: 600;
-  color: var(--line);
-  background: rgb(236 231 216 / 0.06);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
-}
+  .topbar {
+    gap: 0.75rem 1rem;
+  }
 
-.plate-toggle button:hover {
-  border-color: var(--verm);
-  background: rgb(236 231 216 / 0.1);
-}
+  /* The portrait comes up under the actions, so the first screen shows it. */
+  .hero-copy {
+    display: contents;
+  }
 
-.plate-toggle button:active svg {
-  translate: 0 1px;
-}
+  .hero h1 {
+    order: 1;
+    margin-top: 1.5rem;
+  }
+  .hero .lede {
+    order: 2;
+  }
+  .hero .actions {
+    order: 3;
+  }
+  .plot {
+    order: 4;
+  }
+  .facts {
+    order: 5;
+    margin-bottom: 2.5rem;
+  }
 
-.plate-toggle svg {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  transition: stroke 0.2s;
-}
+  .topbar nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+    gap: 1.25rem;
+  }
 
-.plate-toggle button:hover svg {
-  stroke: var(--verm);
-}
+  .topbar .open {
+    margin-left: auto;
+  }
 
-.plate-toggle .v {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: scale 0.35s var(--ease);
-}
+  .who span {
+    display: none;
+  }
 
-.plate-toggle [aria-expanded="true"] .v {
-  scale: 1 0;
-}
+  .hero h1 {
+    font-size: clamp(2.5rem, 11.5vw, 3.4rem);
+    font-stretch: 104%;
+  }
 
-.inventory {
-  max-width: 34ch;
-  font-size: 0.95rem;
-  color: var(--muted);
-}
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-.plate-toggle.at-foot {
-  padding-top: 2.25rem;
-  border-top: 1px solid var(--line-dim);
+  .plot {
+    width: 84vw;
+    margin-top: 0;
+    translate: 10% 0;
+  }
+
+  .readout {
+    padding-right: calc(var(--pad) + 10%);
+  }
+
+  .hero .reg {
+    display: none;
+  }
+
+  .rb-list {
+    display: none;
+  }
+
+  .passes li {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "no" "name" "text";
+  }
+
+  .section-head {
+    margin-left: 0;
+  }
+
+  .pass-no {
+    padding: 0 0 0 0.25rem;
+  }
 }
 
 /* ---------- the fold as a view transition ---------- */
 
-/* Named pieces (cover, outcome, fold control, the plates below) travel; the rest unrolls from the fold line. */
 html[data-plate-motion]::view-transition-group(*) {
   animation-duration: 0.6s;
   animation-timing-function: var(--ease);
@@ -1938,31 +1319,6 @@ html[data-plate-motion="fold"]::view-transition-old(root) {
   }
 }
 
-/* Reduced motion skips the view transition; the opened content simply fades in. */
-@media (prefers-reduced-motion: reduce) {
-  .plate-more {
-    transition: opacity 0.2s;
-  }
-
-  @starting-style {
-    .plate-more:not([hidden]) {
-      opacity: 0;
-    }
-  }
-
-  .plate-toggle .v {
-    transition: none;
-  }
-}
-
-/* Project plates sit apart like every other plate. */
-#plates {
-  display: grid;
-  gap: var(--m);
-}
-
-/* Folding from the foot of a long plate: the page turns back to the plate's head, so nothing morphs.
-   The open view lifts away and the folded plate settles in from just below. */
 html[data-plate-motion="fold-far"] .project * {
   view-transition-name: none !important;
 }
@@ -1986,5 +1342,22 @@ html[data-plate-motion="fold-far"]::view-transition-new(root) {
   from {
     opacity: 0;
     translate: 0 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-more {
+    transition: opacity 0.2s;
+  }
+
+  @starting-style {
+    .plate-more:not([hidden]) {
+      opacity: 0;
+    }
+  }
+
+  .plate-toggle .v,
+  .btn {
+    transition: none;
   }
 }

@@ -1,0 +1,195 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+/**
+ * The page's one pen line. It starts where the plotted portrait ends ([data-line-start]) and visits every
+ * [data-line] element in document order:
+ *   data-line="wrap"  runs across the top, down the right side and back along the bottom of the element
+ *   data-line="pass"  goes through the element's left-centre point and ticks toward it
+ *   data-line="end"   finishes along the baseline of the element's .addr (or the element)
+ * data-line-lifted on an element draws its leg dashed (an archived project: the pen lifted).
+ * Scrolling advances the pen; the leg it is drawing now is orange.
+ */
+
+type Leg = { d: string; lifted: boolean };
+
+const PAD = 18;
+
+function build(main: HTMLElement): { legs: Leg[]; full: string } | null {
+  const start = main.querySelector<HTMLElement>("[data-line-start]");
+  if (!start) return null;
+  const mr = main.getBoundingClientRect();
+  const at = (r: DOMRect) => ({ l: r.left - mr.left, t: r.top - mr.top, r: r.right - mr.left, b: r.bottom - mr.top });
+  const s = at(start.getBoundingClientRect());
+  let x = s.l,
+    y = s.t;
+  const W = main.clientWidth;
+  // Vertical S-curve from the pen to (x2, y2).
+  const to = (x2: number, y2: number) => {
+    const k = Math.max(40, (y2 - y) * 0.5);
+    const c = `C${x} ${y + k} ${x2} ${y2 - k} ${x2} ${y2}`;
+    x = x2;
+    y = y2;
+    return c;
+  };
+  // Narrow screens have no gutters, so the pen steps out to the left margin and travels down it.
+  const narrow = W < 720,
+    G = 6;
+  const down = (y2: number) => {
+    let c = "";
+    if (Math.abs(x - G) > 1) c += to(G, y + 48);
+    if (y2 > y) {
+      c += `V${y2}`;
+      y = y2;
+    }
+    return c;
+  };
+  const legs: Leg[] = [];
+  let d = `M${x} ${y}`;
+  for (const el of main.querySelectorAll<HTMLElement>("[data-line]")) {
+    if (!el.offsetParent || el.closest("[hidden]")) continue; // hidden (a folded project's inside)
+    const kind = el.dataset.line;
+    const b = at(el.getBoundingClientRect());
+    const pad = Math.min(PAD, b.l - 4, W - b.r - 4);
+    const L = b.l - pad,
+      R = b.r + pad,
+      T = b.t - pad,
+      B = b.b + pad,
+      rr = 14;
+    if (kind === "wrap") {
+      d += narrow ? `${down(T - rr)}Q${G} ${T} ${G + rr} ${T}` : to(L + 40, T);
+      d += `H${R - rr}Q${R} ${T} ${R} ${T + rr}V${B - rr}Q${R} ${B} ${R - rr} ${B}H${narrow ? G : L}`;
+      x = narrow ? G : L;
+      y = B;
+    } else if (kind === "pass") {
+      // just left of the label, with a short out-and-back tick pointing at it
+      const cy = (b.t + b.b) / 2;
+      d += narrow ? down(cy) : to(b.l - 22, cy);
+      d += `h14h-14`;
+    } else {
+      // "end": the pen arrives under the address and runs along its baseline
+      const t = at((el.querySelector(".addr") ?? el).getBoundingClientRect());
+      const base = t.b + 6;
+      d += narrow ? `${down(base - rr)}Q${G} ${base} ${G + rr} ${base}` : to(t.l - 30, base);
+      d += `H${t.r}`;
+      x = t.r;
+      y = base;
+    }
+    legs.push({ d, lifted: el.hasAttribute("data-line-lifted") });
+    d = `M${x} ${y}`;
+  }
+  return { legs, full: legs.map((l, i) => (i ? l.d.replace(/^M-?[\d.]+ -?[\d.]+/, "") : l.d)).join("") };
+}
+
+export function Route() {
+  const svg = useRef<SVGSVGElement>(null);
+  const [geo, setGeo] = useState<{ legs: Leg[]; full: string; h: number } | null>(null);
+
+  // Lay the route out from the live page, and again whenever the page reflows (fonts, resizes, a project opening).
+  useEffect(() => {
+    const main = svg.current!.parentElement!;
+    let raf = 0;
+    const lay = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const g = build(main);
+        if (g) setGeo({ ...g, h: main.scrollHeight });
+      });
+    };
+    const ro = new ResizeObserver(lay);
+    ro.observe(main);
+    lay();
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  // Scroll draws the line down to three quarters of the way down the screen.
+  useEffect(() => {
+    if (!geo) return;
+    const el = svg.current!;
+    const full = el.querySelector<SVGPathElement>(".route-full")!;
+    const active = el.querySelector<SVGPathElement>(".route-active")!;
+    const nib = el.querySelector<SVGCircleElement>(".route-nib")!;
+    const legs = [...el.querySelectorAll<SVGPathElement>(".route-leg")];
+    const total = full.getTotalLength();
+    const lens = legs.map((p) => p.getTotalLength());
+    const starts = lens.map((_, i) => lens.slice(0, i).reduce((a, b) => a + b, 0));
+    // y → length lookup; the route only ever runs downhill between wraps, so the first sample past y is right.
+    const N = Math.max(200, Math.round(total / 12));
+    const ys = Array.from({ length: N + 1 }, (_, i) => full.getPointAtLength((total * i) / N).y);
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const LEG = 520;
+
+    const draw = (len: number) => {
+      legs.forEach((p, i) => {
+        const v = Math.max(0, Math.min(lens[i], len - starts[i]));
+        if (p.dataset.lifted) {
+          // dashed pen, revealed dash by dash
+          const n = Math.floor(v / 14);
+          p.style.strokeDasharray = n ? `${"7 7 ".repeat(n)}${v - n * 14} ${lens[i]}` : `0 ${lens[i]}`;
+        } else p.style.strokeDasharray = `${v} ${lens[i]}`;
+      });
+      active.style.strokeDasharray = `${Math.min(LEG, len)} ${total}`;
+      active.style.strokeDashoffset = `${-Math.max(0, len - LEG)}`;
+      const pt = full.getPointAtLength(len);
+      nib.setAttribute("cx", String(pt.x));
+      nib.setAttribute("cy", String(pt.y));
+      nib.style.opacity = len > 0 ? "1" : "0"; // at the end it stays: the pen resting on the paper
+    };
+
+    if (still) {
+      draw(total);
+      active.style.display = "none";
+      return;
+    }
+    active.style.display = "";
+    // Once the portrait has finished plotting, the pen steps off it and waits just above the fold.
+    let stub = 0;
+    const arm = setTimeout(() => {
+      const fold = innerHeight - 28 - el.getBoundingClientRect().top;
+      const i = ys.findIndex((v) => v >= fold);
+      stub = i > 0 ? (total * i) / N : 0;
+      onScroll();
+    }, 3700);
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const top = el.getBoundingClientRect().top;
+        const target = innerHeight * 0.75 - top;
+        let i = ys.findIndex((v) => v >= target);
+        if (i < 0) i = N;
+        // at the very bottom of the page the pen finishes, even if the end sits high on a tall screen
+        const done = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+        draw(done ? total : Math.max(stub, (total * i) / N));
+      });
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      clearTimeout(arm);
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [geo]);
+
+  return (
+    <svg ref={svg} className="route" aria-hidden="true" height={geo?.h ?? 0}>
+      {geo && (
+        <>
+          <path className="route-full" d={geo.full} />
+          {geo.legs.map((l, i) => (
+            <path key={i} className="route-leg" d={l.d} data-lifted={l.lifted || undefined} />
+          ))}
+          <path className="route-active" d={geo.full} />
+          <circle className="route-nib" r="5" />
+        </>
+      )}
+    </svg>
+  );
+}
