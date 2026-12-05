@@ -49,11 +49,11 @@ links:
   repo: ""
   caseStudy: ""
 
-cover: "/projects/pcfinder/desktop_results.png"
-coverAlt: "Desktop results page screenshot"
+cover: "/projects/pcfinder/desktop-landing-page.png"
+coverAlt: "Desktop landing page screenshot"
 images:
-  - src: "/projects/pcfinder/desktop-landing-page.png"
-    alt: "Desktop landing page screenshot"
+  - src: "/projects/pcfinder/desktop_results.png"
+    alt: "Desktop results page screenshot"
   - src: "/projects/pcfinder/mobile-personalized-question.png"
     alt: "Personalized question mobile screenshot"
   - src: "/projects/pcfinder/pcfinder-pipeline.png"
@@ -62,13 +62,13 @@ images:
 callouts:
   - label: "Problem"
     text: "Shoppers know what they need to do and what they can spend, but comparing hardware configurations takes time."
-    at: [44.8, 42]
+    at: [47.5, 39.5]
   - label: "Built"
     text: "An 11-question adaptive quiz and a recommendation pipeline grounded in Amazon listings."
-    at: [47.5, 71]
+    at: [45.5, 73]
   - label: "Result"
     text: "A live shortlist shows a lead recommendation, alternatives, and specifications."
-    at: [44.5, 84]
+    at: [74, 91.3]
 
 measureLead: "About half of all results pages end in a click through to Amazon."
 metrics:

@@ -50,7 +50,6 @@ export default function Home() {
     { id: "how", title: "How I work" },
     { id: "contact", title: "Contact" },
   ];
-  const strokes = plot.d.match(/M/g)?.length ?? 0; // readout counts from the drawing itself
   const endX = (plot.end[0] / plot.w) * 100;
   const endY = (plot.end[1] / plot.h) * 100;
 
@@ -78,7 +77,7 @@ export default function Home() {
         </header>
 
         <div className="hero-copy">
-          <h1 id="hero-title">Whole web apps and custom tools, from first sketch to shipped.</h1>
+          <h1 id="hero-title">Web apps and tools, from sketch to ship.</h1>
           <p className="lede">
             I design and build every layer myself: interface, server and database. One person owns the whole job.
           </p>
@@ -113,9 +112,6 @@ export default function Home() {
           </div>
           <figcaption className="readout">
             <span>Plot 01 · Portrait</span>
-            <span>
-              {strokes} {strokes === 1 ? "line" : "lines"} · {strokes - 1} pen lifts
-            </span>
           </figcaption>
         </figure>
       </section>
@@ -189,8 +185,7 @@ export default function Home() {
           JH
         </a>
         <p>
-          Plotted and built by Josh Hurlburt, {new Date().getFullYear()}. Set in Anybody and Hanken Grotesk, built
-          with Next.js.
+          Plotted and built by Josh Hurlburt, {new Date().getFullYear()}.
         </p>
         <a className="to-top" href="#top">
           Back to the top

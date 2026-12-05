@@ -94,7 +94,7 @@ export function Route() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const g = build(main);
-        if (g) setGeo({ ...g, h: main.scrollHeight });
+        if (g) setGeo({ ...g, h: main.offsetHeight /* not scrollHeight: that counts this svg, so the page could never shrink after a project folds */ });
       });
     };
     const ro = new ResizeObserver(lay);
@@ -106,7 +106,7 @@ export function Route() {
     };
   }, []);
 
-  // Scroll draws the line down to three quarters of the way down the screen.
+  // Scroll draws the line down to just above the middle of the screen (45% down).
   useEffect(() => {
     if (!geo) return;
     const el = svg.current!;
@@ -166,7 +166,7 @@ export function Route() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const top = el.getBoundingClientRect().top;
-        const target = innerHeight * 0.75 - top;
+        const target = innerHeight * 0.45 - top;
         let i = ys.findIndex((v) => v >= target);
         if (i < 0) i = N;
         // at the very bottom of the page the pen finishes, even if the end sits high on a tall screen

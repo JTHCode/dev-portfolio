@@ -560,8 +560,7 @@ main {
 }
 
 [data-status="archived"] dd::before {
-  border-top-style: dashed;
-  border-top-color: var(--pen-soft);
+  display: none;
 }
 
 .contents ol {
@@ -1190,7 +1189,7 @@ main {
     gap: 0.75rem 1rem;
   }
 
-  /* The portrait comes up under the actions, so the first screen shows it. */
+  /* The portrait comes up straight under the headline, sized to what the first screen has left, so it is seen whole. */
   .hero-copy {
     display: contents;
   }
@@ -1199,13 +1198,13 @@ main {
     order: 1;
     margin-top: 1.5rem;
   }
-  .hero .lede {
+  .plot {
     order: 2;
   }
-  .hero .actions {
+  .hero .lede {
     order: 3;
   }
-  .plot {
+  .hero .actions {
     order: 4;
   }
   .facts {
@@ -1229,7 +1228,7 @@ main {
   }
 
   .hero h1 {
-    font-size: clamp(2.5rem, 11.5vw, 3.4rem);
+    font-size: clamp(2.25rem, 11.5vw, 3.4rem);
     font-stretch: 104%;
   }
 
@@ -1237,16 +1236,24 @@ main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* 24.5rem: the topbar, headline and gaps above the portrait on a phone */
   .plot {
-    width: 84vw;
-    margin-top: 0;
-    translate: 10% 0;
+    height: max(15rem, min(calc(100svh - 24.5rem), 117vw));
+    width: auto;
+    aspect-ratio: var(--plot-ar);
+    margin: 0 auto;
+    translate: none;
+  }
+
+  .plot-art,
+  .plot svg {
+    height: 100%;
   }
 
   /* below the pen's step-off, which crosses to the left margin within 48px of the drawing's end */
   .readout {
     margin-top: 3.5rem;
-    padding-right: calc(var(--pad) + 10%);
+    padding-right: 0;
   }
 
   .hero .reg {
