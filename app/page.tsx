@@ -116,7 +116,6 @@ export default function Home() {
             <span>
               {strokes} {strokes === 1 ? "line" : "lines"} · {strokes - 1} pen lifts
             </span>
-            <span>{plot.passes} passes</span>
           </figcaption>
         </figure>
       </section>

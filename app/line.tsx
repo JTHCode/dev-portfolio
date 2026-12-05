@@ -117,9 +117,16 @@ export function Route() {
     const total = full.getTotalLength();
     const lens = legs.map((p) => p.getTotalLength());
     const starts = lens.map((_, i) => lens.slice(0, i).reduce((a, b) => a + b, 0));
+    // Point at a length along the route, read from its short leg: getPointAtLength walks the path from its
+    // start, so asking the full route hundreds of times stalled the portrait's draw-on for ~300ms.
+    const pointAt = (len: number) => {
+      let j = 0;
+      while (j < legs.length - 1 && starts[j + 1] <= len) j++;
+      return legs[j].getPointAtLength(Math.min(lens[j], len - starts[j]));
+    };
     // y → length lookup; the route only ever runs downhill between wraps, so the first sample past y is right.
     const N = Math.max(200, Math.round(total / 12));
-    const ys = Array.from({ length: N + 1 }, (_, i) => full.getPointAtLength((total * i) / N).y);
+    const ys = Array.from({ length: N + 1 }, (_, i) => pointAt((total * i) / N).y);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const LEG = 520;
 
@@ -134,7 +141,7 @@ export function Route() {
       });
       active.style.strokeDasharray = `${Math.min(LEG, len)} ${total}`;
       active.style.strokeDashoffset = `${-Math.max(0, len - LEG)}`;
-      const pt = full.getPointAtLength(len);
+      const pt = pointAt(len);
       nib.setAttribute("cx", String(pt.x));
       nib.setAttribute("cy", String(pt.y));
       nib.style.opacity = len > 0 ? "1" : "0"; // at the end it stays: the pen resting on the paper
