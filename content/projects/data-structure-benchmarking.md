@@ -38,8 +38,6 @@ coverAlt: "Log-scale line chart of search time against data size for six data st
 images:
   - src: "/projects/data-structure-benchmarking/lab-insert-time.png"
     alt: "Log-scale line chart of insert time against data size from 10,000 to 1,000,000 keys for a linked list, hash table, binary search tree, skip list, LAT and radix trie"
-  - src: "/projects/data-structure-benchmarking/triebench-radar.png"
-    alt: "Radar chart comparing a standard trie and a compressed trie on insert, delete, search, prefix search, traversal, node count and branching factor"
 
 callouts:
   - label: "Problem"
@@ -75,7 +73,7 @@ Textbook complexity tells you how a structure should scale, but it says nothing 
 
 The lab runs a suite of operations (creation, search, min, max and insert) against a linked list, hash table, binary search tree, skip list, radix trie and a Linked Array Tree. I built the Linked Array Tree from a research paper on constant-time search structures. Each combination of structure and dataset size is run 50 times with a fixed seed, and searches use a mix of keys that are present and keys that are missing. Results are written as CSV and Parquet files, and a separate script turns them into log-scale charts. A new structure joins the suite by implementing a handful of methods and adding itself to the config.
 
-TrieBench compares a standard trie with a compressed (radix) trie, both written by hand. It measures exact search, prefix search, prefix enumeration, full traversal, insertion and deletion, along with node count, memory use and average branching factor. It generates its own test data for three workloads: English words, URLs and IP addresses. A Streamlit app shows the results, including a radar chart that puts the two tries side by side.
+TrieBench compares a standard trie with a compressed (radix) trie, both written by hand. It measures exact search, prefix search, prefix enumeration, full traversal, insertion and deletion, along with node count, memory use and average branching factor. It generates its own test data for three workloads: English words, URLs and IP addresses. A Streamlit app shows the results.
 
 ## Technical notes
 
@@ -90,7 +88,7 @@ TrieBench compares a standard trie with a compressed (radix) trie, both written 
 
 ## Outcome
 
-In the lab's search chart, linked-list search time grows steeply with dataset size while the other five structures stay close to flat, and the hash table is the fastest throughout. The insert chart shows the structures separating as datasets grow, with the hash table lowest and the linked list highest. In TrieBench's radar chart on English words, the compressed trie comes out ahead on exact search, prefix search and prefix enumeration. The lab deliberately stops at raw data and charts, so anyone can draw their own conclusions from the same numbers.
+In the lab's search chart, linked-list search time grows steeply with dataset size while the other five structures stay close to flat, and the hash table is the fastest throughout. The insert chart shows the structures separating as datasets grow, with the hash table lowest and the linked list highest. In TrieBench's stored results on English words at 100,000 samples, the compressed trie uses about 58% less memory and about 58% fewer nodes than the standard trie, while single exact searches are about ten times slower in Python. Inserts are close to even. The lab deliberately stops at raw data and charts, so anyone can draw their own conclusions from the same numbers.
 
 ## What I'd do next
 
