@@ -1119,6 +1119,181 @@ a:hover > .arrow[data-back] {
   justify-self: start;
 }
 
+/* ---------- coursework: the IBM certificate mounted large, the Codecademy ones in a row beneath ---------- */
+
+.coursework {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.coursework-head {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+}
+
+.coursework-head h2 {
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+}
+
+.coursework-head .lede {
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  color: var(--pen-soft);
+}
+
+.cert-thumb {
+  transition: translate 0.35s var(--ease);
+}
+
+.cert-thumb img {
+  width: 100%;
+}
+
+.cert-lead:has(.cert-thumb:hover) .cert-thumb,
+.certs li:has(.cert-thumb:hover) .cert-thumb {
+  translate: 0 -4px;
+}
+
+.cert-text {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  align-content: start;
+}
+
+.cert-meta {
+  font-size: 0.95rem;
+  color: var(--pen-soft);
+}
+
+.verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  font-weight: 700;
+}
+
+.cert-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start; /* opening the course list grows the text column without moving the mount */
+}
+
+.cert-lead h3 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-stretch: 122%;
+  letter-spacing: -0.02em;
+}
+
+.cert-lead .cert-meta {
+  font-size: 1.05rem;
+}
+
+.cert-courses {
+  margin-top: 0.4rem;
+  width: 100%;
+  border-top: 1.5px solid var(--pen-faint);
+  border-bottom: 1.5px solid var(--pen-faint);
+}
+
+.cert-courses summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.cert-courses summary::-webkit-details-marker {
+  display: none;
+}
+
+/* a plus drawn in pen, its upright lifted once the list is open */
+.cert-courses summary::after {
+  content: "";
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  background:
+    linear-gradient(var(--pen), var(--pen)) center / 100% 2px no-repeat,
+    linear-gradient(var(--pen), var(--pen)) center / 2px 100% no-repeat;
+}
+
+.cert-courses[open] summary::after {
+  background: linear-gradient(var(--pen), var(--pen)) center / 100% 2px no-repeat;
+}
+
+.cert-courses ol {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.25rem 0 1rem 1.4rem;
+  font-size: 0.95rem;
+  color: var(--pen-soft);
+}
+
+.cert-courses li::marker {
+  font-variant-numeric: tabular-nums;
+}
+
+.certs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.certs li {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.certs h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-stretch: 114%;
+  line-height: 1.05;
+}
+
+.certs .plus {
+  font-family: var(--sans);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 900px) {
+  .cert-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* each Codecademy certificate as a small mount beside its caption */
+  .certs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .certs li {
+    grid-template-columns: clamp(7rem, 30vw, 11rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-thumb {
+    transition: none;
+  }
+}
+
 .contact h2,
 .work-end h2 {
   font-size: clamp(2.6rem, 5vw, 4.6rem);

@@ -6,6 +6,10 @@ import { Route } from "./line";
 import { Arrow, Colophon, EMAIL, isArchived, Ph, ProjectLabel, Reg, tabular, Topbar } from "./parts";
 import plot from "./plot/portrait.json";
 import warmPortrait from "../public/contact-portrait.webp";
+import ibmThumb from "../public/certificates/ibm-ai-developer.webp";
+import mlThumb from "../public/certificates/build-a-machine-learning-model.webp";
+import cppThumb from "../public/certificates/learn-intermediate-cpp.webp";
+import pythonThumb from "../public/certificates/learn-advanced-python-3.webp";
 
 const GITHUB = "https://github.com/JTHCode";
 const LINKEDIN = "https://www.linkedin.com/in/josh-hurlburt-109b47255/";
@@ -17,11 +21,54 @@ const FACTS = [
   ["AI", "OpenAI pipelines in two shipped products"],
 ] as const;
 
+// From the certificate PDF, which lists one more course than the Coursera verify page.
+const IBM_COURSES = [
+  "Introduction to Software Engineering",
+  "AI Foundations: How Artificial Intelligence Works",
+  "Generative AI Essentials: From Fundamentals to Real-World Applications",
+  "Prompt Engineering for Generative AI: Build Better AI Prompts",
+  "Introduction to HTML, CSS, & JavaScript",
+  "Python for Data Science & AI: Hands-On Development",
+  "Build & Deploy AI Applications with Python & Flask",
+  "Building Generative AI-Powered Applications with Python",
+  "Generative AI: Elevate your Software Development Career",
+  "Software Developer Career Guide and Interview Preparation",
+];
+
+// Codecademy certificates, newest first.
+const CERTS = [
+  {
+    title: "Build a Machine Learning Model",
+    kind: "Skill Path",
+    date: "Mar 2026",
+    thumb: mlThumb,
+    pdf: "/certificates/build-a-machine-learning-model.pdf",
+    verify: "https://www.codecademy.com/profiles/JoshHurlburt/certificates/276d706edb9c456cbbbaa04616892f5d",
+  },
+  {
+    title: "Learn Intermediate C++",
+    kind: "Course",
+    date: "Feb 2026",
+    thumb: cppThumb,
+    pdf: "/certificates/learn-intermediate-cpp.pdf",
+    verify: "https://www.codecademy.com/profiles/JoshHurlburt/certificates/214fd9535e024b808ce7ddc8c6d50ae3",
+  },
+  {
+    title: "Learn Advanced Python 3",
+    kind: "Course",
+    date: "Oct 2025",
+    thumb: pythonThumb,
+    pdf: "/certificates/learn-advanced-python-3.pdf",
+    verify: "https://www.codecademy.com/profiles/JoshHurlburt/certificates/9360ffd5f85216dc4fbe5b19fe1db5e4",
+  },
+];
+
 export default function Home() {
   const projects = getFeatured();
   const sections = [
     ...projects.map((p) => ({ id: p.slug, title: p.title })),
     { id: "about", title: "About" },
+    { id: "coursework", title: "Coursework" },
     { id: "contact", title: "Contact" },
   ];
   const endX = (plot.end[0] / plot.w) * 100;
@@ -139,6 +186,64 @@ export default function Home() {
             </a>
           </li>
         </ol>
+      </section>
+
+      <section className="plate coursework" id="coursework" aria-labelledby="coursework-title">
+        <header className="coursework-head">
+          <h2 id="coursework-title" data-line="pass">
+            Coursework
+          </h2>
+          <p className="lede">Certificates I earned alongside the projects. Each one links to the issuer’s record.</p>
+        </header>
+
+        <article className="cert-lead" aria-labelledby="cert-ibm">
+          <a
+            className="mount cert-thumb"
+            href="/certificates/ibm-ai-developer.pdf"
+            target="_blank"
+            rel="noopener"
+            aria-label="IBM AI Developer certificate (PDF)"
+          >
+            <Image src={ibmThumb} alt="" sizes="(min-width: 900px) 52vw, 90vw" />
+          </a>
+          <div className="cert-text">
+            <h3 id="cert-ibm">IBM AI Developer</h3>
+            <p className="cert-meta">Professional Certificate · IBM, through Coursera · Sep 2025</p>
+            <details className="cert-courses">
+              <summary>{IBM_COURSES.length} courses</summary>
+              <ol>
+                {IBM_COURSES.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ol>
+            </details>
+            <a className="verify" href="https://coursera.org/verify/professional-cert/OWB9N6RAPFVO" target="_blank" rel="noopener">
+              Verify on Coursera
+              <Arrow />
+            </a>
+          </div>
+        </article>
+
+        <ul className="certs">
+          {CERTS.map((c) => (
+            <li key={c.title}>
+              <a className="mount cert-thumb" href={c.pdf} target="_blank" rel="noopener" aria-label={`${c.title} certificate (PDF)`}>
+                <Image src={c.thumb} alt="" sizes="(min-width: 900px) 28vw, 10rem" />
+              </a>
+              <div className="cert-text">
+                {/* Anybody's plus signs are small and touch, so "++" is set in the body face */}
+                <h3>{c.title.split(/(\+\+)/).map((s, i) => (i % 2 ? <span key={i} className="plus">{s}</span> : s))}</h3>
+                <p className="cert-meta">
+                  {c.kind} · Codecademy · {c.date}
+                </p>
+                <a className="verify" href={c.verify} target="_blank" rel="noopener" aria-label={`Verify ${c.title} on Codecademy`}>
+                  Verify
+                  <Arrow />
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="plate contact" id="contact" aria-labelledby="contact-title">
