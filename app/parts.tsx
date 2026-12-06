@@ -142,7 +142,7 @@ export function ProjectBody({ p }: { p: Project }) {
                   width={im.width}
                   height={im.height}
                   sizes="(min-width: 1100px) 66vw, 100vw"
-                  unoptimized={im.src.endsWith(".svg")}
+                  unoptimized={/\.(svg|gif)$/.test(im.src)}
                 />
               </a>
               <figcaption>{im.caption}</figcaption>

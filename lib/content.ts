@@ -60,13 +60,14 @@ const firstSentence = (t?: string) => t?.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? t;
 
 const root = process.cwd();
 
-// shortcut: reads PNG and SVG (viewBox) only; add a JPEG/WebP branch if screenshots arrive in those formats.
+// shortcut: reads PNG, GIF and SVG (viewBox) only; add a JPEG/WebP branch if screenshots arrive in those formats.
 function imageSize(src: string): Size {
   const buf = fs.readFileSync(path.join(root, "public", src));
   if (buf.toString("ascii", 1, 4) === "PNG") return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  if (buf.toString("ascii", 0, 3) === "GIF") return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
   const vb = /viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"/.exec(buf.toString("utf8", 0, 2000));
   if (vb) return { width: +vb[1], height: +vb[2] };
-  throw new Error(`Can't read image size of ${src}: use a PNG, or an SVG with a viewBox.`);
+  throw new Error(`Can't read image size of ${src}: use a PNG, a GIF, or an SVG with a viewBox.`);
 }
 
 export function getProjects(): Project[] {
