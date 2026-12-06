@@ -31,7 +31,7 @@ aiImage:
 links:
   live: ""
   repo: "https://github.com/JTHCode/Data-Structures-Benchmark-Lab"
-  caseStudy: ""
+  caseStudy: "https://medium.com/@jthgraphics/do-data-structures-really-scale-i-ran-26-000-benchmarks-to-find-out-992dafe1e45b"
 
 cover: "/projects/data-structure-benchmarking/lab-search-time.png"
 coverAlt: "Log-scale line chart of search time against data size for six data structures. The linked list climbs steeply while the other five stay close to flat, with the hash table lowest."

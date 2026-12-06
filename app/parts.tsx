@@ -231,7 +231,7 @@ export function ProjectBody({ p }: { p: Project }) {
                 Visit the live site
               </a>
             ) : (
-              <Ph>live link, or a line on why it is offline</Ph>
+              !links.caseStudy && <Ph>live link, or a line on why it is offline</Ph>
             )}
             {links.repo ? (
               <a href={links.repo} target="_blank" rel="noopener">
@@ -240,7 +240,11 @@ export function ProjectBody({ p }: { p: Project }) {
             ) : (
               <Ph>repo link, or say the code is private</Ph>
             )}
-            {links.caseStudy && <a href={links.caseStudy}>Case study</a>}
+            {links.caseStudy && (
+              <a href={links.caseStudy} target="_blank" rel="noopener">
+                Read the write-up
+              </a>
+            )}
           </p>
         </div>
       </div>
