@@ -29,7 +29,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Sequence
 
-Fig. 1 (Josh, line portrait) → one section per project (by `plate`/`order`) → AI work → How I work (plot passes) → contact (warm portrait, mailto, GitHub, LinkedIn), the line terminating at the address.
+Fig. 1 (Josh, line portrait) → one section per project (by `plate`/`order`) → AI work → More work CTA → Hey, I’m Josh (the line draws a waving hand on scroll, then ticks three chapters: At 13, PC Finder, Now; warm portrait) → contact (mailto, address, GitHub, LinkedIn), the line terminating at the address.
 
 ## Unresolved
 

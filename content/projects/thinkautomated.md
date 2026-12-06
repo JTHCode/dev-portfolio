@@ -4,6 +4,7 @@ slug: "thinkautomated"
 plate: 3
 order: 2
 draft: false
+featured: true
 
 summary: "An AI-powered editorial platform that automates research, article generation, imagery, and publishing for an AI and automation news site."
 role: "Founder Creator"

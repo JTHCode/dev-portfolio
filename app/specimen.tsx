@@ -2,7 +2,6 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { flushSync } from "react-dom";
 import type { Callout } from "../lib/content";
 
 // One lit callout per plate: shared by the dots/leaders on the figure and the lettered key beside it.
@@ -219,113 +218,5 @@ export function CopyAddress() {
             : ""}
       </span>
     </span>
-  );
-}
-
-// ---------- folding project plates ----------
-
-const Plate = createContext<{ id: string; open: boolean; toggle: () => void; reveal: () => void }>({
-  id: "",
-  open: false,
-  toggle: () => {},
-  reveal: () => {},
-});
-
-const rm = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/**
- * A project plate that starts folded (cover, label, outcome) and opens to the full plate.
- * The change runs as a view transition: the cover, outcome and fold control morph to their new
- * places, the plates below slide, and the opened content unrolls from the fold line.
- */
-export function FoldingPlate({ id, flip, children }: { id: string; flip: boolean; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-
-  const toggle = () => {
-    const el = ref.current!;
-    const next = !open;
-    const html = document.documentElement;
-    // Folding from below the plate's head jumps the page back up, so there is no shared view to morph across.
-    const far = !next && el.getBoundingClientRect().top < 0;
-    // Fold line: the folded plate's bottom edge in the viewport, where the opened content unrolls from.
-    const foldLine = () => html.style.setProperty("--fold-y", `${Math.max(0, el.getBoundingClientRect().bottom)}px`);
-    const apply = () => {
-      flushSync(() => setOpen(next));
-      if (next) return;
-      if (far) el.scrollIntoView({ block: "start", behavior: "instant" });
-      foldLine();
-      // The foot control has just been hidden; keep focus on the one that remains.
-      el.querySelector<HTMLElement>(".plate-toggle:not(.at-foot) button")?.focus({ preventScroll: true });
-    };
-
-    if (typeof document.startViewTransition !== "function" || rm()) return apply();
-
-    if (next) foldLine();
-    // Everything after this plate slides as one piece instead of cross-fading.
-    const after = far
-      ? []
-      : [...document.querySelectorAll<HTMLElement>(".plate, .colophon")].filter(
-          (p) => p.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING,
-        );
-    after.forEach((p, i) => (p.style.viewTransitionName = `after-${i}`));
-    html.dataset.plateMotion = next ? "open" : far ? "fold-far" : "fold";
-    const t = document.startViewTransition(apply);
-    t.finished.finally(() => {
-      after.forEach((p) => (p.style.viewTransitionName = ""));
-      delete html.dataset.plateMotion;
-    });
-  };
-
-  return (
-    <Plate.Provider value={{ id, open, toggle, reveal: () => setOpen(true) }}>
-      <section
-        ref={ref}
-        className="plate project"
-        id={id}
-        data-flip={flip || undefined}
-        data-open={open || undefined}
-        aria-labelledby={`${id}-title`}
-      >
-        {children}
-      </section>
-    </Plate.Provider>
-  );
-}
-
-export function PlateToggle({ inventory, foot = false }: { inventory?: string; foot?: boolean }) {
-  const { id, open, toggle } = useContext(Plate);
-  return (
-    <div
-      className={`plate-toggle${foot ? " at-foot" : ""}`}
-      style={foot ? undefined : { viewTransitionName: `toggle-${id}` }}
-    >
-      <button type="button" aria-expanded={open} aria-controls={`${id}-more`} onClick={toggle}>
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M2 8h12" />
-          <path className="v" d="M8 2v12" />
-        </svg>
-        {open ? "Fold the project" : "Open the full project"}
-      </button>
-      {inventory && !open && <p className="inventory">{inventory}</p>}
-    </div>
-  );
-}
-
-// The rest of the plate. Folded, it is hidden but still found by the browser's find-in-page, which opens it.
-export function PlateMore({ children }: { children: ReactNode }) {
-  const { id, open, reveal } = useContext(Plate);
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current!;
-    if (open) return;
-    el.setAttribute("hidden", "until-found");
-    el.addEventListener("beforematch", reveal);
-    return () => el.removeEventListener("beforematch", reveal);
-  });
-  return (
-    <div ref={ref} id={`${id}-more`} className="plate-more" hidden={!open}>
-      {children}
-    </div>
   );
 }

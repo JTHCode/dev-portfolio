@@ -13,6 +13,7 @@ export type Project = {
   plate: number;
   order: number;
   draft?: boolean;
+  featured?: boolean;
   summary: string;
   role: string;
   year: string | number;
@@ -35,6 +36,7 @@ export type Project = {
   prints: Print[];
   outcome?: string;
   notes: { heading: string; items: string[] }[];
+  story: { heading: string; items: string[] }[];
 };
 
 // Splits the markdown body into its "## " sections: { heading: paragraphs-or-bullets[] }.
@@ -50,6 +52,9 @@ function sections(body: string) {
   }
   return out;
 }
+
+const pick = (s: Record<string, string[]>, headings: string[]) =>
+  headings.filter((h) => s[h]?.length).map((h) => ({ heading: h, items: s[h] }));
 
 const firstSentence = (t?: string) => t?.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? t;
 
@@ -84,12 +89,18 @@ export function getProjects(): Project[] {
         coverSize: imageSize(p.cover),
         prints,
         outcome: firstSentence(s["Outcome"]?.[0]),
-        notes: ["Technical notes", "What I'd do next"]
-          .filter((h) => s[h]?.length)
-          .map((h) => ({ heading: h, items: s[h] })),
+        notes: pick(s, ["Technical notes", "What I'd do next"]),
+        story: pick(s, ["Overview", "The problem", "What I built"]),
       };
     })
     .sort((a, b) => a.order - b.order);
+}
+
+// The home page shows two projects: the ones marked featured, or the first two by order if none are.
+export function getFeatured(): Project[] {
+  const all = getProjects();
+  const featured = all.filter((p) => p.featured);
+  return (featured.length ? featured : all).slice(0, 2);
 }
 
 export function getMethod(): { name: string; text: string }[] {

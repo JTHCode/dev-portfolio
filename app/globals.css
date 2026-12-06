@@ -375,8 +375,13 @@ main {
   text-decoration: none;
 }
 
-.topbar nav a:hover {
+.topbar nav a:hover,
+.topbar nav a[aria-current] {
   text-decoration: underline;
+}
+
+.topbar nav a[aria-current] {
+  text-decoration-thickness: 2px;
 }
 
 .hero-copy {
@@ -490,7 +495,6 @@ main {
 
 .project {
   padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 6vw, 5rem);
-  --vt: 0;
 }
 
 .plate-top {
@@ -501,9 +505,6 @@ main {
   align-items: start;
 }
 
-.project[data-open] .plate-top {
-  grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr);
-}
 
 .plate-side {
   display: grid;
@@ -599,46 +600,49 @@ main {
   text-decoration-color: var(--pen-faint);
 }
 
-/* Fold control */
-.plate-toggle button {
+/* Outlined link to a project's page */
+.line-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  justify-self: start;
+  gap: 0.85rem;
   min-height: 3rem;
-  padding: 0 1.25rem 0 1rem;
-  background: transparent;
+  padding: 0 1.15rem 0 1.25rem;
   color: var(--pen);
   border: 2px solid var(--pen);
   border-radius: 2px;
-  font: 700 1rem var(--sans);
-  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
   transition: background 0.2s;
 }
 
-.plate-toggle button:hover {
+.line-btn:hover {
   background: rgb(243 240 232 / 0.1);
 }
 
-.plate-toggle svg {
-  width: 1rem;
-  height: 1rem;
+.arrow {
+  width: 1.25rem;
+  height: 0.75rem;
+  flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.2;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.3s var(--ease);
 }
 
-.plate-toggle .v {
-  transform-origin: center;
-  transition: scale 0.35s var(--ease);
+.arrow[data-back] {
+  scale: -1 1;
 }
 
-.plate-toggle button[aria-expanded="true"] .v {
-  scale: 1 0;
+a:hover > .arrow,
+a:hover .pp-next-title .arrow {
+  translate: 0.3rem 0;
 }
 
-.plate-toggle.at-foot {
-  padding-top: 2rem;
-  border-top: 1.5px solid var(--pen-faint);
+a:hover > .arrow[data-back] {
+  translate: -0.3rem 0;
 }
 
 /* Cover */
@@ -722,11 +726,6 @@ main {
   color: var(--pen-soft);
 }
 
-/* Folded: the cover is clean; pins and their key arrive with the open project. */
-.project:not([data-open]) .cover .marks,
-.project:not([data-open]) .key-cover {
-  display: none;
-}
 
 .outcome {
   font-size: 1.12rem;
@@ -770,12 +769,6 @@ main {
   gap: 1.25rem 2rem;
 }
 
-/* Opened content */
-.plate-more:not([hidden]) {
-  display: grid;
-  gap: clamp(3rem, 6vw, 5rem);
-  margin-top: clamp(3rem, 6vw, 5rem);
-}
 
 .screens {
   display: flex;
@@ -949,69 +942,125 @@ main {
   font-weight: 700;
 }
 
-/* ---------- how I work: numbered plot passes ---------- */
+/* ---------- home: the way on to the Work page ---------- */
 
-.how {
-  padding-block: clamp(5rem, 11vw, 9rem);
+.more-work {
   display: grid;
-  gap: 3.5rem;
-}
-
-.section-head {
-  display: grid;
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2.5rem, 6vw, 6rem);
+  align-items: end;
   margin-left: clamp(0rem, 11vw, 11rem);
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
 }
 
-.section-head h2,
-.contact h2 {
-  font-size: clamp(2.6rem, 5vw, 4.6rem);
-  font-stretch: 125%;
+.more-work h2 {
+  font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+  font-stretch: 122%;
   letter-spacing: -0.03em;
+  max-width: 12em;
 }
 
-.passes {
+.more-work-body {
   display: grid;
-  gap: 2.75rem;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+/* ---------- about: Hey, I'm Josh ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 21rem);
+  grid-template-areas: "head head" "chapters photo";
+  gap: clamp(3rem, 6vw, 5.5rem) clamp(3rem, 7vw, 7rem);
+  padding-block: clamp(5rem, 11vw, 9rem) clamp(3rem, 6vw, 5rem);
+}
+
+/* The hand is drawn by the page line itself, into this empty square, beside the greeting. */
+.about-head {
+  grid-area: head;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.5rem, 2vw, 1.75rem);
+}
+
+.hand {
+  flex: none;
+  width: clamp(8rem, 15vw, 14rem);
+  aspect-ratio: 1;
+}
+
+.about-head h2 {
+  min-width: 0;
+  padding-bottom: clamp(0.4rem, 1.4vw, 1.4rem);
+  font-size: clamp(2.7rem, 8vw, 6rem);
+  font-weight: 900;
+  font-stretch: 132%;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.about-photo {
+  grid-area: photo;
+  align-self: start;
+  margin: 0;
+}
+
+.chapters {
+  grid-area: chapters;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.75rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.passes li {
+/* the chapter word in the margin, where the line ticks it; the text beside it */
+.chapters li {
   display: grid;
-  grid-template-columns: clamp(0rem, 11vw, 11rem) minmax(0, 40rem);
-  grid-template-areas: "no name" "no text";
-  gap: 0.6rem 0;
+  grid-template-columns: clamp(9rem, 14vw, 13rem) minmax(0, 36rem);
+  gap: 1rem clamp(1.25rem, 3vw, 2.5rem);
+  align-items: baseline;
 }
 
-.pass-no {
-  grid-area: no;
-  align-self: start;
-  padding-top: 0.45rem;
-  font-weight: 700;
-  font-size: 0.95rem;
+.chapters h3 {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-stretch: 116%;
+  line-height: 1.05;
+}
+
+.chapters p {
+  font-size: 1.08rem;
   color: var(--pen-soft);
-  font-variant-numeric: tabular-nums;
 }
 
-.passes h3 {
-  grid-area: name;
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+.chapters .lede {
+  font-size: clamp(1.2rem, 1.75vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--pen);
 }
 
-.passes p {
-  grid-area: text;
+.chapters .line-btn {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.contact h2,
+.work-end h2 {
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
 }
 
 /* ---------- contact ---------- */
 
 .contact {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem);
-  gap: 3rem clamp(3rem, 8vw, 8rem);
-  align-items: center;
-  padding-block: clamp(5rem, 10vw, 8rem);
+  padding-block: clamp(4rem, 8vw, 7rem) clamp(5rem, 10vw, 8rem);
+  margin-left: clamp(0rem, 11vw, 11rem);
+}
+
+.contact h2 {
+  max-width: 13em;
 }
 
 .contact-text {
@@ -1070,10 +1119,6 @@ main {
   padding: 0;
   list-style: none;
   font-weight: 700;
-}
-
-.contact-photo {
-  margin: 0;
 }
 
 /* ---------- colophon ---------- */
@@ -1145,8 +1190,7 @@ main {
     padding-right: calc(var(--pad) + 6%);
   }
 
-  .plate-top,
-  .project[data-open] .plate-top {
+  .plate-top {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1163,20 +1207,27 @@ main {
   .contents {
     order: 3;
   }
-  .plate-top > .plate-side > .plate-toggle {
+  .plate-top > .plate-side > .line-btn {
     order: 4;
   }
 
-  .project:not([data-open]) .cover {
+  .project .cover {
     max-width: 36rem;
   }
 
-  .contact {
+  .more-work {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .contact-photo {
-    max-width: 22rem;
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "photo" "chapters";
+  }
+
+  .about-photo {
+    max-width: 20rem;
   }
 }
 
@@ -1264,110 +1315,324 @@ main {
     display: none;
   }
 
-  .passes li {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "no" "name" "text";
-  }
-
-  .section-head {
+  .contact,
+  .more-work {
     margin-left: 0;
   }
 
-  .pass-no {
-    padding: 0 0 0 0.25rem;
+  .chapters li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .chapters .line-btn {
+    grid-column: auto;
   }
 }
 
-/* ---------- the fold as a view transition ---------- */
+/* ---------- the Work page ---------- */
 
-html[data-plate-motion]::view-transition-group(*) {
-  animation-duration: 0.6s;
-  animation-timing-function: var(--ease);
+.work-head {
+  display: grid;
+  gap: clamp(4rem, 10vw, 8rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
-html[data-plate-motion="fold"]::view-transition-group(*) {
-  animation-duration: 0.45s;
+.work-title {
+  display: grid;
+  grid-template-columns: auto minmax(0, 30rem);
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem 3rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1.5px solid var(--pen-faint);
 }
 
-html[data-plate-motion="open"]::view-transition-old(root) {
-  animation: none;
+.work-title h1 {
+  font-size: clamp(4rem, 11vw, 6rem);
+  font-weight: 900;
+  font-stretch: 140%;
+  letter-spacing: -0.035em;
+  line-height: 0.85;
 }
 
-html[data-plate-motion="open"]::view-transition-new(root) {
-  animation: plate-unroll 0.6s var(--ease) both;
+.work-intro {
+  display: grid;
+  gap: 0.9rem;
 }
 
-html[data-plate-motion="fold"]::view-transition-new(root) {
-  animation: none;
+.sheet {
+  font-size: 0.85rem;
+  color: var(--pen-soft);
+  font-variant-numeric: tabular-nums;
 }
 
-html[data-plate-motion="fold"]::view-transition-old(root) {
-  z-index: 1;
-  animation: plate-roll-up 0.45s var(--ease) both;
+.index {
+  display: grid;
+  margin: 0;
+  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(4.5rem, 9vw, 7rem) clamp(2.5rem, 5vw, 5.5rem);
+  align-items: start;
+  padding-top: clamp(1rem, 3vw, 2.5rem);
 }
 
-@keyframes plate-unroll {
-  from {
-    clip-path: inset(0 0 calc(100% - var(--fold-y, 50%)) 0);
-    opacity: 0;
+/* every second print starts a beat lower, like a second print on the sheet */
+.entry:nth-child(even) {
+  margin-top: clamp(3rem, 9vw, 8rem);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the cover's image can't widen the column */
+  gap: 1.75rem;
+  align-content: start;
+  container-type: inline-size;
+}
+
+/* Status in the line's language, as a static outline: solid ink for live, a lifted dashed pen for archived. */
+.framed {
+  position: relative;
+}
+
+.framed::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * clamp(8px, 1.2vw, 14px));
+  border: 1.5px solid var(--pen-faint);
+  pointer-events: none;
+}
+
+.framed[data-lifted]::before {
+  border: 1.5px dashed var(--pen-soft);
+}
+
+.entry-cover {
+  transition: translate 0.35s var(--ease);
+}
+
+.entry-cover img {
+  width: 100%;
+}
+
+.entry:has(a:hover) .entry-cover {
+  translate: 0 -4px;
+}
+
+.entry-head h2 a {
+  text-decoration: none;
+}
+
+.entry-head h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.entry-head {
+  display: grid;
+  gap: 1.1rem;
+  padding-top: 0.75rem;
+}
+
+.entry-head h2 {
+  font-size: min(clamp(2.2rem, 4.2vw, 3.6rem), 9.8cqi); /* sized to the column, so ThinkAutomated sets on one line */
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+}
+
+.entry-head .lede {
+  font-size: 1.05rem;
+}
+
+
+/* ---------- a project's own page ---------- */
+
+.pp-head {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 6.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.pp-intro {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  container-type: inline-size;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.7rem;
+  font-weight: 600;
+  color: var(--pen-soft);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--pen);
+}
+
+/* sized to the page by the name's length (--chars), so a long name still sets on one line;
+   this face at this width runs about 0.85em a character */
+.pp-intro h1 {
+  font-size: min(clamp(3rem, 8vw, 6rem), calc(100cqi / (var(--chars) * 0.9)));
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+
+.pp-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 38rem) minmax(16rem, 26rem);
+  justify-content: space-between;
+  gap: 2rem clamp(3rem, 8vw, 8rem);
+  align-items: start;
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1.5px solid var(--pen-faint);
+}
+
+.pp-cover {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1rem, 2vw, 2rem);
+}
+
+.pp-story {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4.5rem);
+  padding-block: clamp(4rem, 9vw, 7rem) clamp(1rem, 3vw, 2rem);
+}
+
+/* a heading in the margin column and the text beside it, like the plot passes on the home page */
+.story {
+  display: grid;
+  grid-template-columns: clamp(12rem, 24vw, 22rem) minmax(0, 40rem);
+  gap: 1rem 0;
+}
+
+.story h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-stretch: 115%;
+  padding-right: 2rem;
+}
+
+.story > div {
+  display: grid;
+  gap: 1rem;
+}
+
+.story p {
+  font-size: 1.08rem;
+}
+
+.story .outcome {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 108%;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  line-height: 1.3;
+}
+
+.pp-body {
+  display: grid;
+  gap: clamp(4rem, 8vw, 6rem);
+}
+
+.pp-next {
+  padding-block: 0;
+  margin: clamp(3rem, 6vw, 5rem) var(--pad) 0;
+  padding-inline: 0;
+  border-block: 1.5px solid var(--pen-faint);
+}
+
+.pp-next a {
+  display: grid;
+  gap: 0.6rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  text-decoration: none;
+}
+
+.pp-next-label {
+  font-weight: 600;
+  color: var(--pen-soft);
+}
+
+.pp-next-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.pp-next-title .arrow {
+  width: 0.6em;
+  height: 0.4em;
+  stroke-width: 2.4;
+}
+
+.pp-next a:hover .pp-next-title {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.15em;
+}
+
+.work-end {
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+  padding-block: clamp(4.5rem, 8vw, 6.5rem) clamp(4rem, 8vw, 6rem);
+}
+
+.work-end h2 {
+  max-width: 14em;
+}
+
+@media (max-width: 900px) {
+  .pp-facts,
+  .story {
+    grid-template-columns: minmax(0, 1fr);
   }
-  35% {
-    opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .index {
+    grid-template-columns: minmax(0, 1fr);
   }
-  to {
-    clip-path: inset(0);
+
+  .entry:nth-child(even) {
+    margin-top: 0;
   }
-}
 
-@keyframes plate-roll-up {
-  65% {
-    opacity: 1;
+  .work-title {
+    grid-template-columns: minmax(0, 1fr);
   }
-  to {
-    clip-path: inset(0 0 calc(100% - var(--fold-y, 50%)) 0);
-    opacity: 0;
-  }
-}
 
-html[data-plate-motion="fold-far"] .project * {
-  view-transition-name: none !important;
-}
-
-html[data-plate-motion="fold-far"]::view-transition-old(root) {
-  animation: plate-lift 0.3s cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-html[data-plate-motion="fold-far"]::view-transition-new(root) {
-  animation: plate-settle 0.45s var(--ease) 0.08s both;
-}
-
-@keyframes plate-lift {
-  to {
-    opacity: 0;
-    translate: 0 -2.5rem;
+  .work-head {
+    gap: 3rem;
   }
 }
 
-@keyframes plate-settle {
-  from {
-    opacity: 0;
-    translate: 0 2.5rem;
+@media (max-width: 720px) {
+  .work-head .reg,
+  .pp-head .reg {
+    display: none;
   }
 }
+
+
 
 @media (prefers-reduced-motion: reduce) {
-  .plate-more {
-    transition: opacity 0.2s;
-  }
-
-  @starting-style {
-    .plate-more:not([hidden]) {
-      opacity: 0;
-    }
-  }
-
-  .plate-toggle .v,
-  .btn {
+  .btn,
+  .arrow,
+  .entry-cover {
     transition: none;
   }
 }

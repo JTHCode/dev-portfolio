@@ -3,10 +3,11 @@
 # Files starting with "_" are ignored by the site. Delete these comments in real files.
 
 title: "Project name"
-slug: "project-name"            # URL: /work/project-name; must be unique
+slug: "project-name"            # its page: /work/project-name; must be unique
 plate: 2                        # Fig. number on the page; Fig. 1 is the portrait
-order: 1                        # sort order on the home page, lowest first
-draft: true                     # true = hidden; set false to publish
+order: 1                        # sort order on the Work page (and home page), lowest first
+draft: true                     # true = hidden everywhere; set false to publish
+featured: false                 # true = also on the home page; the home page shows at most two
 
 summary: "One sentence: what it is and who it is for."
 role: "Solo developer"          # e.g. Solo developer, Lead developer, Contract developer
@@ -37,7 +38,7 @@ links:
 
 cover: "/projects/project-name/cover.png"   # large screenshot for the plate
 coverAlt: "Describe what the screenshot shows"
-images:                         # extra screenshots for the case-study page
+images:                         # extra screenshots, shown on the project page
   - src: "/projects/project-name/screen-2.png"
     alt: "Describe what it shows"
 

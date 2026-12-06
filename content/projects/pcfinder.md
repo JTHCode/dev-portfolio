@@ -4,6 +4,7 @@ slug: "pcfinder"
 plate: 2
 order: 1
 draft: false
+featured: true
 
 summary: "PCFinder helps shoppers who are unsure which computer to buy turn their budget, everyday tasks, and preferences into a shortlist of laptops or desktops."
 role: "Founder and developer"

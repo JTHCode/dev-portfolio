@@ -1,18 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { HAND, HAND_SIZE } from "./plot/hand";
 
 /**
  * The page's one pen line. It starts where the plotted portrait ends ([data-line-start]) and visits every
  * [data-line] element in document order:
  *   data-line="wrap"  runs across the top, down the right side and back along the bottom of the element
  *   data-line="pass"  goes through the element's left-centre point and ticks toward it
+ *   data-line="hand"  draws the waving hand into the element's square box: in at its top right, out at its wrist
  *   data-line="end"   finishes along the baseline of the element's .addr (or the element)
  * data-line-lifted on an element draws its leg dashed (an archived project: the pen lifted).
  * Scrolling advances the pen; the leg it is drawing now is orange.
  */
 
-type Leg = { d: string; lifted: boolean };
+// span: the leg's [top, bottom] scroll range, drawn evenly across it. The hand's strokes run up and down, so
+// reading its own y would draw the whole hand at once.
+type Leg = { d: string; lifted: boolean; span?: [number, number] };
+
+const HAND_N = HAND.match(/-?[\d.]+/g)!.map(Number);
 
 const PAD = 18;
 
@@ -25,10 +31,16 @@ function build(main: HTMLElement): { legs: Leg[]; full: string } | null {
   let x = s.l,
     y = s.t;
   const W = main.clientWidth;
+  // the direction the pen is moving in; a leg that ends sideways (the hand's wrist) sets it for the next curve
+  let hx = 0,
+    hy = 1;
   // Vertical S-curve from the pen to (x2, y2).
   const to = (x2: number, y2: number) => {
     const k = Math.max(40, (y2 - y) * 0.5);
-    const c = `C${x} ${y + k} ${x2} ${y2 - k} ${x2} ${y2}`;
+    const k1 = hy === 1 ? k : Math.min(k, 48);
+    const c = `C${x + hx * k1} ${y + hy * k1} ${x2} ${y2 - k} ${x2} ${y2}`;
+    hx = 0;
+    hy = 1;
     x = x2;
     y = y2;
     return c;
@@ -50,6 +62,7 @@ function build(main: HTMLElement): { legs: Leg[]; full: string } | null {
   for (const el of main.querySelectorAll<HTMLElement>("[data-line]")) {
     if (!el.offsetParent || el.closest("[hidden]")) continue; // hidden (a folded project's inside)
     const kind = el.dataset.line;
+    let span: Leg["span"];
     const b = at(el.getBoundingClientRect());
     const pad = Math.min(PAD, b.l - 4, W - b.r - 4);
     const L = b.l - pad,
@@ -62,6 +75,34 @@ function build(main: HTMLElement): { legs: Leg[]; full: string } | null {
       d += `H${R - rr}Q${R} ${T} ${R} ${T + rr}V${B - rr}Q${R} ${B} ${R - rr} ${B}H${narrow ? G : L}`;
       x = narrow ? G : L;
       y = B;
+    } else if (kind === "hand") {
+      const n = HAND_N,
+        s = (b.r - b.l) / HAND_SIZE;
+      const X = (i: number) => b.l + n[i] * s,
+        Y = (i: number) => b.t + n[i + 1] * s;
+      // arrive along the hand's first stroke, so the line flows into it without a corner
+      const tx = n[2] - n[0],
+        ty = n[3] - n[1],
+        tl = Math.hypot(tx, ty);
+      span = [y, 0];
+      // drop straight down the margin first, then swing in just above the hand, clear of the text above it
+      const pre = b.t - 40;
+      if (pre - y > 40) {
+        d += `V${pre}`;
+        y = pre;
+      }
+      const k = Math.min(80, Math.max(30, (Y(0) - y) * 0.5));
+      d += `C${x + hx * 48} ${y + Math.max(40, (Y(0) - y) * 0.5) * hy} ${X(0) - (tx / tl) * k} ${Y(0) - (ty / tl) * k} ${X(0)} ${Y(0)}`;
+      for (let i = 2; i < n.length; i += 6) d += `C${X(i)} ${Y(i)} ${X(i + 2)} ${Y(i + 2)} ${X(i + 4)} ${Y(i + 4)}`;
+      const e = n.length - 2;
+      const ex = n[e] - n[e - 2],
+        ey = n[e + 1] - n[e - 1],
+        el2 = Math.hypot(ex, ey);
+      x = X(e);
+      y = Y(e);
+      span[1] = y;
+      hx = ex / el2;
+      hy = ey / el2;
     } else if (kind === "pass") {
       // just left of the label, with a short out-and-back tick pointing at it
       const cy = (b.t + b.b) / 2;
@@ -76,7 +117,7 @@ function build(main: HTMLElement): { legs: Leg[]; full: string } | null {
       x = t.r;
       y = base;
     }
-    legs.push({ d, lifted: el.hasAttribute("data-line-lifted") });
+    legs.push({ d, lifted: el.hasAttribute("data-line-lifted"), span });
     d = `M${x} ${y}`;
   }
   return { legs, full: legs.map((l, i) => (i ? l.d.replace(/^M-?[\d.]+ -?[\d.]+/, "") : l.d)).join("") };
@@ -119,14 +160,24 @@ export function Route() {
     const starts = lens.map((_, i) => lens.slice(0, i).reduce((a, b) => a + b, 0));
     // Point at a length along the route, read from its short leg: getPointAtLength walks the path from its
     // start, so asking the full route hundreds of times stalled the portrait's draw-on for ~300ms.
-    const pointAt = (len: number) => {
+    const legAt = (len: number) => {
       let j = 0;
       while (j < legs.length - 1 && starts[j + 1] <= len) j++;
+      return j;
+    };
+    const pointAt = (len: number) => {
+      const j = legAt(len);
       return legs[j].getPointAtLength(Math.min(lens[j], len - starts[j]));
     };
     // y → length lookup; the route only ever runs downhill between wraps, so the first sample past y is right.
+    // A leg with a span (the hand) counts as running evenly downhill across it.
     const N = Math.max(200, Math.round(total / 12));
-    const ys = Array.from({ length: N + 1 }, (_, i) => pointAt((total * i) / N).y);
+    const ys = Array.from({ length: N + 1 }, (_, i) => {
+      const len = (total * i) / N,
+        j = legAt(len),
+        sp = geo.legs[j].span;
+      return sp ? sp[0] + ((sp[1] - sp[0]) * Math.min(1, (len - starts[j]) / lens[j])) : pointAt(len).y;
+    });
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const LEG = 520;
 
