@@ -84,7 +84,6 @@ function build(main: HTMLElement): { legs: Leg[]; full: string } | null {
       const tx = n[2] - n[0],
         ty = n[3] - n[1],
         tl = Math.hypot(tx, ty);
-      span = [y, 0];
       // drop straight down the margin first, then swing in just above the hand, clear of the text above it
       const pre = b.t - 40;
       if (pre - y > 40) {
@@ -93,6 +92,10 @@ function build(main: HTMLElement): { legs: Leg[]; full: string } | null {
       }
       const k = Math.min(80, Math.max(30, (Y(0) - y) * 0.5));
       d += `C${x + hx * 48} ${y + Math.max(40, (Y(0) - y) * 0.5) * hy} ${X(0) - (tx / tl) * k} ${Y(0) - (ty / tl) * k} ${X(0)} ${Y(0)}`;
+      // the approach is its own leg, read by its real y; only the hand itself is spread across its span
+      legs.push({ d, lifted: el.hasAttribute("data-line-lifted") });
+      d = `M${X(0)} ${Y(0)}`;
+      span = [Y(0), 0];
       for (let i = 2; i < n.length; i += 6) d += `C${X(i)} ${Y(i)} ${X(i + 2)} ${Y(i + 2)} ${X(i + 4)} ${Y(i + 4)}`;
       const e = n.length - 2;
       const ex = n[e] - n[e - 2],
@@ -126,6 +129,7 @@ function build(main: HTMLElement): { legs: Leg[]; full: string } | null {
 export function Route() {
   const svg = useRef<SVGSVGElement>(null);
   const [geo, setGeo] = useState<{ legs: Leg[]; full: string; h: number } | null>(null);
+  const armed = useRef(false);
 
   // Lay the route out from the live page, and again whenever the page reflows (fonts, resizes, a project opening).
   useEffect(() => {
@@ -204,26 +208,70 @@ export function Route() {
       return;
     }
     active.style.display = "";
-    // Once the portrait has finished plotting, the pen steps off it and waits just above the fold.
-    let stub = 0;
-    const arm = setTimeout(() => {
-      const fold = innerHeight - 28 - el.getBoundingClientRect().top;
-      const i = ys.findIndex((v) => v >= fold);
-      stub = i > 0 ? (total * i) / N : 0;
-      onScroll();
-    }, 3700);
-    let raf = 0;
+    // Once the portrait has finished plotting (first layout only), the pen steps off it and waits just above the
+    // page's first fold. Measured from the page top, not the current scroll, or a relayout mid-page would pin it there.
+    const arm = setTimeout(
+      () => {
+        armed.current = true;
+        onScroll();
+      },
+      armed.current ? 0 : 3700,
+    );
+    // length at the first sample at or below page-y v (total when none)
+    const lenAtY = (v: number) => {
+      const i = ys.findIndex((y) => y >= v);
+      return i < 0 ? total : (total * i) / N;
+    };
+    // The pen eases toward its target on a critically damped spring (no overshoot), but is held inside the
+    // middle band of the screen so a fast scroll never leaves it behind out of view.
+    const SMOOTH = 0.22,
+      BAND = 0.14;
+    let cur = -1,
+      vel = 0,
+      last = 0,
+      raf = 0;
+    const tick = (now: number) => {
+      const top = el.getBoundingClientRect().top;
+      // at the very bottom of the page the pen finishes, even if the end sits high on a tall screen
+      const done = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const stub = armed.current ? lenAtY(innerHeight - 28 - (top + scrollY)) : 0;
+      const target = done ? total : Math.max(stub, lenAtY(innerHeight * 0.45 - top));
+      if (cur < 0) cur = target; // first paint: start where the page already is
+      const dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      // Unity-style SmoothDamp
+      const w = 2 / SMOOTH,
+        x = w * dt,
+        e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x),
+        c = cur - target,
+        t = (vel + w * c) * dt;
+      vel = (vel - w * t) * e;
+      let next = target + (c + t) * e;
+      // Speed carried in from the band can fling the pen past where the scroll put it: never let it cross.
+      if (c * (next - target) < 0) {
+        next = target;
+        vel = 0;
+      }
+      const lo = Math.min(target, lenAtY(innerHeight * BAND - top)),
+        hi = Math.max(target, lenAtY(innerHeight * (1 - BAND) - top));
+      if (next < lo || next > hi) {
+        next = Math.min(hi, Math.max(lo, next));
+        // carry the band's speed so the release stays smooth, but no faster than the spring would go from here
+        const cap = Math.abs(target - next) * w;
+        if (dt) vel = Math.max(-cap, Math.min(cap, (next - cur) / dt));
+      }
+      cur = next;
+      draw(cur);
+      if (Math.abs(target - cur) < 0.5 && Math.abs(vel) < 1) {
+        cur = target;
+        vel = 0;
+        last = 0;
+        draw(cur);
+        raf = 0;
+      } else raf = requestAnimationFrame(tick);
+    };
     const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const top = el.getBoundingClientRect().top;
-        const target = innerHeight * 0.45 - top;
-        let i = ys.findIndex((v) => v >= target);
-        if (i < 0) i = N;
-        // at the very bottom of the page the pen finishes, even if the end sits high on a tall screen
-        const done = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-        draw(done ? total : Math.max(stub, (total * i) / N));
-      });
+      if (!raf) raf = requestAnimationFrame(tick);
     };
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
