@@ -133,7 +133,7 @@ A drenched single-hue system: cobalt paper, white pen, navy mats, and one fluore
 - **Mat Navy** (navy): screenshot mounts, the technical-notes panel, callout pin fills, button text on orange, and selection text.
 
 ### Named Rules
-**The One Orange Pen Rule.** Orange marks only the leg being drawn, its nib, and the primary action (See the work, Email me). No orange text, borders, icons or hover states elsewhere.
+**The One Orange Pen Rule.** Orange used scarcely for things like the leg being drawn, its nib, and the primary actions (See the work, Email me, etc.).
 
 **The Two Inks Rule.** Every non-orange mark is Gel Pen White at full, soft or faint strength, or Mat Navy. A new surface introduces no new hue.
 
@@ -161,9 +161,9 @@ A drenched single-hue system: cobalt paper, white pen, navy mats, and one fluore
 
 One column of full-width plates with a fluid side gutter (page: clamp(22px, 5vw, 84px)) and generous vertical rhythm (section padding clamp(5rem, 10vw, 8rem); projects clamp(4rem, 10vw, 8rem) on top). The hero fills the first viewport: copy left at up to min(50rem, 58vw), the plotted portrait anchored bottom right at poster scale, bleeding slightly past the gutter, with its readout set to its left.
 
-A project is a two-column plate: a side column (18rem to 26rem) holding name, lede, the label list, a numbered contents map and the fold control, against a cover column (up to 48rem) with the mounted screenshot. Under the cover sit the outcome and, for projects that flag metrics with `home: true`, a row of figures: each value in Anybody 800 (width 112, clamp(2rem, 3.4vw, 2.75rem), tabular) over its Soft Pen label, above a Faint Pen hairline. Opened, the cover column takes the rest of the width and the plate unfolds downward into screens, an optional diagram, and a numbers-and-stack foot. Every home section (hero, projects, More work, the greeting, Contact) starts on the page gutter; nothing is indented off it. In the greeting the line draws the waving hand after "Hey, I'm Josh" (on phones, before it, where the line arrives down the left margin).
+A project is a two-column plate: a side column (18rem to 26rem) holding name, lede, the label list, the Problem → Built brief and the project link, against a cover column (up to 48rem) with the mounted screenshot. Under the cover sit the outcome and, for projects that flag metrics with `home: true`, a row of figures: each value in Anybody 800 (width 112, clamp(2rem, 3.4vw, 2.75rem), tabular) over its Soft Pen label, above a Faint Pen hairline. Opened, the cover column takes the rest of the width and the plate unfolds downward into screens, an optional diagram, and a numbers-and-stack foot. Every home section (hero, projects, More work, the greeting, Contact) starts on the page gutter; nothing is indented off it. In the greeting the line draws the waving hand after "Hey, I'm Josh" (on phones, before it, where the line arrives down the left margin).
 
-Breakpoints: at 1100px projects stack to one column (project order: head, cover, contents, toggle); the hero keeps two columns, copy left and the portrait in flow beside it, with the facts in two columns. At 720px the hero goes to one column and reorders so the portrait follows the actions, the greeting's hand box shrinks so "Hey, I'm Josh" sets on two lines, the running bar folds its section list behind the current section's name (a tap opens it), and pass numbers move above their names. On narrow screens the page line travels the left and right margins (6px from the edge) so it never crosses text.
+Breakpoints: at 1100px projects stack to one column (project order: head, brief, cover, link); the hero keeps two columns, copy left and the portrait in flow beside it, with the facts in two columns. At 720px the hero goes to one column and reorders so the portrait follows the actions, the greeting's hand box shrinks so "Hey, I'm Josh" sets on two lines, the running bar folds its section list behind the current section's name (a tap opens it), and pass numbers move above their names. On narrow screens the page line travels the left and right margins (6px from the edge) so it never crosses text.
 
 ### Named Rules
 **The Behind The Type Rule.** The page line lives on a layer beneath every plate (z-index 0 against 1). It may pass behind headings and mounts; it is never drawn over type, and on phones it keeps to the margins.
@@ -180,7 +180,7 @@ Flat stock, with one exception. Depth comes from the navy mat against the cobalt
 
 ## Shapes
 
-Hairline corners (2px) on every rectangle: buttons, mounts, the notes panel, focus rings. Everything numbered or pinned is a true circle with a 1.5 to 2px pen stroke: the JH monogram, contents numbers, callout pins and key letters, the open-for-work bullet. Rules are 1 to 1.5px Faint Pen hairlines. The page line is a round-capped, round-joined stroke (1.6 for drawn legs, 1.4 for lifted legs, 2.4 for the active orange leg); its wraps turn corners on 14px quadratic radii. Registration crosses (22px, 1.5px arms) sit at plate corners.
+Hairline corners (2px) on every rectangle: buttons, mounts, the notes panel, focus rings. Everything numbered or pinned is a true circle with a 1.5 to 2px pen stroke: the JH monogram, brief nodes, callout pins and key letters, the open-for-work bullet. Rules are 1 to 1.5px Faint Pen hairlines. The page line is a round-capped, round-joined stroke (1.6 for drawn legs, 1.4 for lifted legs, 2.4 for the active orange leg); its wraps turn corners on 14px quadratic radii. Registration crosses (22px, 1.5px arms) sit at plate corners.
 
 ## Components
 
@@ -195,7 +195,7 @@ Few, direct, and pen-drawn.
 ### Navigation
 - **Top bar:** circled JH monogram, name with role in Soft Pen, three plain text links (underline on hover), and the open-for-work status at the end.
 - **Running bar:** a 3.5rem cobalt strip with a faint bottom hairline that slides down once the hero is passed. It shows the monogram in Anybody at width 140, the current section in Soft Pen, and section links; the current one is Gel Pen White with a 2px underline. On phones the list folds away and the current section's name is a button that opens it as a panel under the bar.
-- **Project contents map:** a numbered list (circled numbers, 1.6rem, 1.5px pen stroke) whose items link into the project's parts. It is the project's index.
+- **Project brief:** the project's Problem and Built callouts as a two-step list. Each step has a Soft Pen label over body text, with a 0.75rem node beside it: open for Problem, inked for Built. A 2px leg of pen joins the two nodes; on an archived project it is lifted (dashed, Soft Pen), like the page line.
 
 ### Mounts
 - **Background:** Mat Navy, padding clamp(6px, 0.8vw, 12px), 2px corners, the mount lift shadow.

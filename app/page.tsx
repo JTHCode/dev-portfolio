@@ -179,17 +179,9 @@ export default function Home() {
 
 function ProjectPlate({ p }: { p: Project }) {
   const href = `/work/${p.slug}`;
-  const plain = p.prints.filter((im) => !im.ai);
-  const ai = p.prints.find((im) => im.ai);
   const figures = p.metrics?.filter((m) => m.home) ?? [];
-  // The project's contents map: every part its page holds, numbered, each a link straight to it.
-  const parts = [
-    { id: "cover", name: "The product", show: true },
-    { id: "screens", name: plain.length === 1 ? "One more screen" : `${plain.length} more screens`, show: plain.length > 0 },
-    { id: "pipeline", name: "The AI pipeline", show: !!ai },
-    { id: "numbers", name: "Numbers", show: !!p.metrics?.length },
-    { id: "build", name: "Stack and notes", show: true },
-  ].filter((x) => x.show);
+  // The project's brief, taken from its Problem and Built callouts: the job, then what he made for it.
+  const brief = ["Problem", "Built"].flatMap((k) => p.callouts?.find((c) => c.label === k) ?? []);
 
   return (
     <section className="plate project" id={p.slug} aria-labelledby={`${p.slug}-title`}>
@@ -200,15 +192,16 @@ function ProjectPlate({ p }: { p: Project }) {
             <p className="lede">{p.summary}</p>
             <ProjectLabel p={p} />
           </header>
-          <nav className="contents" aria-label={`${p.title} contents`}>
-            <ol>
-              {parts.map((x) => (
-                <li key={x.id}>
-                  <a href={`${href}#${p.slug}-${x.id}`}>{x.name}</a>
-                </li>
+          {brief.length > 0 && (
+            <dl className="brief" data-lifted={isArchived(p) || undefined}>
+              {brief.map((c) => (
+                <div key={c.label}>
+                  <dt>{c.label}</dt>
+                  <dd>{c.text}</dd>
+                </div>
               ))}
-            </ol>
-          </nav>
+            </dl>
+          )}
           <a className="line-btn" href={href}>
             View the project
             <Arrow />

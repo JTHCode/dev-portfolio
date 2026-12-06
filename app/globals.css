@@ -566,40 +566,73 @@ main {
   border-top-color: var(--pen-soft);
 }
 
-.contents ol {
-  counter-reset: part;
+/* The brief: problem, then what was built, joined by a short leg of pen line. An open node where the job starts,
+   an inked one where it was built; an archived project's leg is lifted and dashed, like the page line. */
+.brief {
+  --node: 0.75rem;
+  --gap: 1.35rem;
+  --mid: calc(0.95rem * 1.4 / 2); /* the middle of the label's first line, where each node sits */
   display: grid;
-  gap: 0.5rem;
+  gap: var(--gap);
   margin: 0;
-  padding: 0;
-  list-style: none;
+  max-width: 25rem;
 }
 
-.contents li {
-  counter-increment: part;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.contents li::before {
-  content: counter(part);
+.brief > div {
+  position: relative;
   display: grid;
-  place-items: center;
-  flex: none;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 1.5px solid var(--pen);
-  border-radius: 50%;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
+  gap: 0.3rem;
+  padding-left: calc(var(--node) + 1rem);
 }
 
-.contents a {
-  font-weight: 600;
-  text-decoration-color: var(--pen-faint);
+.brief dt {
+  color: var(--pen-soft);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.brief dd {
+  margin: 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.brief > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--mid) - var(--node) / 2);
+  width: var(--node);
+  height: var(--node);
+  box-sizing: border-box;
+  border: 2px solid var(--pen);
+  border-radius: 50%;
+}
+
+.brief > div:last-child::before {
+  background: var(--pen);
+}
+
+/* the leg, from the first node down to the next one */
+.brief > div:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--node) / 2 - 1px);
+  top: calc(var(--mid) + var(--node) / 2 + 4px);
+  bottom: calc(-1 * (var(--gap) + var(--mid) - var(--node) / 2 - 4px));
+  border-left: 2px solid var(--pen);
+}
+
+.brief[data-lifted] > div::after {
+  border-left: 2px dashed var(--pen-soft);
+}
+
+.brief[data-lifted] > div::before {
+  border-color: var(--pen-soft);
+}
+
+.brief[data-lifted] > div:last-child::before {
+  background: var(--pen-soft);
 }
 
 /* Outlined link to a project's page */
@@ -1258,10 +1291,11 @@ a:hover > .arrow[data-back] {
   .project-head {
     order: 1;
   }
-  .cover {
+  /* before the cover, so a phone reads problem, built, then the product and its outcome */
+  .brief {
     order: 2;
   }
-  .contents {
+  .cover {
     order: 3;
   }
   .plate-top > .plate-side > .line-btn {
