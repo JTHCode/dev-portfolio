@@ -38,7 +38,7 @@ export function Specimen({
   priority,
   sizes,
   caption,
-  lettered = false,
+  numbered = false,
   className = "",
   vtName,
 }: {
@@ -50,8 +50,8 @@ export function Specimen({
   priority?: boolean;
   sizes: string;
   caption?: string;
-  /** Dense diagrams: letters sit in the dots and a key below reads them, so no leaders cross the drawing. */
-  lettered?: boolean;
+  /** The drawing carries its own numbered steps: no dots on it, and the key reads the drawing's numbers. */
+  numbered?: boolean;
   className?: string;
   /** view-transition-name, so the figure morphs between a folded and an open plate. */
   vtName?: string;
@@ -77,7 +77,7 @@ export function Specimen({
   return (
     <figure
       ref={ref}
-      className={`specimen ${lettered ? "lettered " : ""}${className}`}
+      className={`specimen ${className}`}
       data-side={side}
       data-draw={draw}
       style={vtName ? { viewTransitionName: vtName } : undefined}
@@ -93,7 +93,7 @@ export function Specimen({
       />
       {/* sized to the image, not the figure, so dot percentages ignore the caption */}
       <div className="marks" style={{ aspectRatio: `${img.width} / ${img.height}` }}>
-        {callouts.map((c, i) => c.at && <Mark key={i} c={c} i={i} side={side} full={fullTerms} />)}
+        {!numbered && callouts.map((c, i) => c.at && <Mark key={i} c={c} i={i} side={side} full={fullTerms} />)}
       </div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
@@ -123,21 +123,21 @@ function Mark({ c, i, side, full }: { c: Callout; i: number; side: Side; full: b
   );
 }
 
-export function Key({ callouts, className = "" }: { callouts: Callout[]; className?: string }) {
+export function Key({ callouts, numbered = false, className = "" }: { callouts: Callout[]; numbered?: boolean; className?: string }) {
   return (
     <ol className={`key ${className}`}>
       {callouts.map((c, i) => (
-        <KeyItem key={i} c={c} i={i} />
+        <KeyItem key={i} c={c} i={i} numbered={numbered} />
       ))}
     </ol>
   );
 }
 
-function KeyItem({ c, i }: { c: Callout; i: number }) {
+function KeyItem({ c, i, numbered }: { c: Callout; i: number; numbered: boolean }) {
   const light = useLight(i);
   return (
     <li {...light}>
-      <i className="key-letter">{letter(i)}</i>
+      <i className="key-letter">{numbered ? i + 1 : letter(i)}</i>
       <span>
         <b>{c.label}.</b> {c.text}
       </span>
@@ -169,16 +169,49 @@ export function RunningBar({ plates }: { plates: { id: string; title: string }[]
     };
   }, [plates]);
 
+  // Phones hide the section list; the current section's name becomes the button that opens it.
+  const [narrow, setNarrow] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const mq = matchMedia("(max-width: 720px)");
+    const sync = () => {
+      setNarrow(mq.matches);
+      setOpen(false);
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  useEffect(() => {
+    if (!shown) setOpen(false);
+  }, [shown]);
+
   const now = plates.find((p) => p.id === current);
   return (
-    <nav className="running-bar" aria-label="Sections" data-shown={shown || undefined} inert={!shown}>
+    <nav
+      className="running-bar"
+      aria-label="Sections"
+      data-shown={shown || undefined}
+      data-open={open || undefined}
+      inert={!shown}
+      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+    >
       <a className="rb-mark" href="#top" aria-label="Back to the top">
         JH
       </a>
       <p className="rb-now" aria-live="polite">
-        {now?.title}
+        {narrow ? (
+          <button type="button" aria-expanded={open} aria-controls="rb-list" onClick={() => setOpen(!open)}>
+            {now?.title}
+            <svg className="arrow" viewBox="0 0 20 12" aria-hidden="true">
+              <path d="M1 6h17M13 1l5 5-5 5" />
+            </svg>
+          </button>
+        ) : (
+          now?.title
+        )}
       </p>
-      <ol className="rb-list">
+      <ol className="rb-list" id="rb-list" onClick={() => setOpen(false)}>
         {plates.map((p) => (
           <li key={p.id}>
             <a href={`#${p.id}`} aria-current={p.id === current ? "location" : undefined}>

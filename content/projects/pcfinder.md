@@ -75,12 +75,15 @@ measureLead: "About half of all results pages end in a click through to Amazon."
 metrics:
   - label: "Results pages that lead to an Amazon click"
     value: "50.6%"
+    home: true
   - label: "Quiz starts that lead to an Amazon click"
     value: "39.2%"
   - label: "Quiz completion rate"
     value: "84.2%"
+    home: true
   - label: "Clicks through to Amazon, first 30 days"
     value: "1,884"
+    home: true
   - label: "Fresh recommendation lists delivered, first 30 days"
     value: "2,217"
 ---

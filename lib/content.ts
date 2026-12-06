@@ -28,7 +28,7 @@ export type Project = {
   cover: string;
   coverAlt: string;
   callouts?: Callout[];
-  metrics?: { label: string; value: string }[];
+  metrics?: { label: string; value: string; home?: boolean }[]; // home: also shown on the home plate
   measureLead?: string;
   testimonial?: { quote?: string; name?: string; role?: string };
   images?: Img[];

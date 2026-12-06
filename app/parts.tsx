@@ -27,7 +27,7 @@ export function Arrow({ back = false }: { back?: boolean }) {
   );
 }
 
-export function Topbar({ page }: { page: "home" | "work" }) {
+export function Topbar({ page }: { page: "home" | "work" | "other" }) {
   const home = page === "home" ? "" : "/";
   return (
     <header className="topbar">
@@ -66,7 +66,7 @@ export function Colophon() {
 }
 
 // Digits stay tabular; , and . stay proportional so they don't gap the numbers.
-const tabular = (v: string) =>
+export const tabular = (v: string) =>
   v.split(/([.,])/).map((t, i) =>
     t === "." || t === "," ? (
       <span key={i} className="punct">
@@ -161,12 +161,12 @@ export function ProjectBody({ p }: { p: Project }) {
                 img={ai}
                 alt={ai.alt}
                 callouts={p.aiCallouts ?? []}
-                lettered
+                numbered
                 caption={ai.caption}
                 sizes="(min-width: 1100px) 90vw, 100vw"
               />
             </div>
-            {p.aiCallouts?.length ? <Key callouts={p.aiCallouts} className="key-diagram" /> : null}
+            {p.aiCallouts?.length ? <Key callouts={p.aiCallouts} numbered className="key-diagram" /> : null}
             <a className="full-size" href={ai.src} target="_blank" rel="noopener">
               Open the diagram full size
             </a>

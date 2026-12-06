@@ -3,7 +3,7 @@ import type React from "react";
 import { getFeatured, type Project } from "../lib/content";
 import { CopyAddress, RunningBar, Specimen } from "./specimen";
 import { Route } from "./line";
-import { Arrow, Colophon, EMAIL, isArchived, Ph, ProjectLabel, Reg, Topbar } from "./parts";
+import { Arrow, Colophon, EMAIL, isArchived, Ph, ProjectLabel, Reg, tabular, Topbar } from "./parts";
 import plot from "./plot/portrait.json";
 import warmPortrait from "../public/contact-portrait.webp";
 
@@ -14,7 +14,7 @@ const FACTS = [
   ["Practice", "6+ years building web apps and programs"],
   ["Stack", "React · TypeScript · Python · C++ · SQL"],
   ["Focus", "Performance · UX · DSA"],
-  ["Workflow", "AI-assisted work"],
+  ["AI", "OpenAI pipelines in two shipped products"],
 ] as const;
 
 export default function Home() {
@@ -119,13 +119,12 @@ export default function Home() {
           </li>
           <li>
             <h3 data-line="pass">
-              <a href="/work/pcfinder">PC Finder</a>
+              <a href="/work/pcfinder">PCFinder</a>
             </h3>
             <p>
-              PC Finder is one of the projects I’m proudest of. I built it on my own, learned how to make several systems
-              work together, and turned it into a project that earns revenue. I apply similar problem solving tactics to my
-              work in consumer finance, where I lead and train a team to help customers achieve their financial goals in
-              different ways.
+              PCFinder is one of the projects I’m proudest of: I built it on my own, connecting OpenAI, Amazon product data
+              and a Postgres catalog behind one quiz, and it earns affiliate revenue. I bring the same problem solving to my
+              work in consumer finance, where I lead and train a team that helps customers reach their financial goals.
             </p>
           </li>
           <li>
@@ -182,6 +181,7 @@ function ProjectPlate({ p }: { p: Project }) {
   const href = `/work/${p.slug}`;
   const plain = p.prints.filter((im) => !im.ai);
   const ai = p.prints.find((im) => im.ai);
+  const figures = p.metrics?.filter((m) => m.home) ?? [];
   // The project's contents map: every part its page holds, numbered, each a link straight to it.
   const parts = [
     { id: "cover", name: "The product", show: true },
@@ -210,7 +210,7 @@ function ProjectPlate({ p }: { p: Project }) {
             </ol>
           </nav>
           <a className="line-btn" href={href}>
-            View the full project
+            View the project
             <Arrow />
           </a>
         </div>
@@ -236,6 +236,16 @@ function ProjectPlate({ p }: { p: Project }) {
             <p className="outcome">
               <b>Outcome.</b> {p.outcome}
             </p>
+          )}
+          {figures.length > 0 && (
+            <dl className="figures">
+              {figures.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{tabular(m.value)}</dd>
+                </div>
+              ))}
+            </dl>
           )}
         </div>
       </div>

@@ -7,7 +7,7 @@ draft: false
 featured: true
 
 summary: "An AI-powered editorial platform that automates research, article generation, imagery, and publishing for an AI and automation news site."
-role: "Founder Creator"
+role: "Founder and developer"
 year: "2025-2026"
 status: "Archived"
 type: "Personal"

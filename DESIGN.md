@@ -161,9 +161,9 @@ A drenched single-hue system: cobalt paper, white pen, navy mats, and one fluore
 
 One column of full-width plates with a fluid side gutter (page: clamp(22px, 5vw, 84px)) and generous vertical rhythm (section padding clamp(5rem, 10vw, 8rem); projects clamp(4rem, 10vw, 8rem) on top). The hero fills the first viewport: copy left at up to min(50rem, 58vw), the plotted portrait anchored bottom right at poster scale, bleeding slightly past the gutter, with its readout set to its left.
 
-A project is a two-column plate: a side column (18rem to 26rem) holding name, lede, the label list, a numbered contents map and the fold control, against a cover column (up to 48rem) with the mounted screenshot. Opened, the cover column takes the rest of the width and the plate unfolds downward into screens, an optional diagram, and a numbers-and-stack foot. The method section uses a margin column (clamp(0rem, 11vw, 11rem)) for pass numbers beside a 40rem text column.
+A project is a two-column plate: a side column (18rem to 26rem) holding name, lede, the label list, a numbered contents map and the fold control, against a cover column (up to 48rem) with the mounted screenshot. Under the cover sit the outcome and, for projects that flag metrics with `home: true`, a row of figures: each value in Anybody 800 (width 112, clamp(2rem, 3.4vw, 2.75rem), tabular) over its Soft Pen label, above a Faint Pen hairline. Opened, the cover column takes the rest of the width and the plate unfolds downward into screens, an optional diagram, and a numbers-and-stack foot. Every home section (hero, projects, More work, the greeting, Contact) starts on the page gutter; nothing is indented off it. In the greeting the line draws the waving hand after "Hey, I'm Josh" (on phones, before it, where the line arrives down the left margin).
 
-Breakpoints: at 1100px everything stacks to one column (project order: head, cover, contents, toggle) and the portrait becomes an in-flow figure pushed to the right edge. At 720px the hero reorders so the portrait follows the actions, the facts drop to two columns, the running bar drops its section list, and pass numbers move above their names. On narrow screens the page line travels the left and right margins (6px from the edge) so it never crosses text.
+Breakpoints: at 1100px projects stack to one column (project order: head, cover, contents, toggle); the hero keeps two columns, copy left and the portrait in flow beside it, with the facts in two columns. At 720px the hero goes to one column and reorders so the portrait follows the actions, the greeting's hand box shrinks so "Hey, I'm Josh" sets on two lines, the running bar folds its section list behind the current section's name (a tap opens it), and pass numbers move above their names. On narrow screens the page line travels the left and right margins (6px from the edge) so it never crosses text.
 
 ### Named Rules
 **The Behind The Type Rule.** The page line lives on a layer beneath every plate (z-index 0 against 1). It may pass behind headings and mounts; it is never drawn over type, and on phones it keeps to the margins.
@@ -194,7 +194,7 @@ Few, direct, and pen-drawn.
 
 ### Navigation
 - **Top bar:** circled JH monogram, name with role in Soft Pen, three plain text links (underline on hover), and the open-for-work status at the end.
-- **Running bar:** a 3.5rem cobalt strip with a faint bottom hairline that slides down once the hero is passed. It shows the monogram in Anybody at width 140, the current section in Soft Pen, and section links; the current one is Gel Pen White with a 2px underline. Hidden list on phones.
+- **Running bar:** a 3.5rem cobalt strip with a faint bottom hairline that slides down once the hero is passed. It shows the monogram in Anybody at width 140, the current section in Soft Pen, and section links; the current one is Gel Pen White with a 2px underline. On phones the list folds away and the current section's name is a button that opens it as a panel under the bar.
 - **Project contents map:** a numbered list (circled numbers, 1.6rem, 1.5px pen stroke) whose items link into the project's parts. It is the project's index.
 
 ### Mounts
@@ -207,7 +207,7 @@ Few, direct, and pen-drawn.
 - **Placeholder:** a dashed Faint Pen box with a bold "Placeholder:" lead and Soft Pen text, so missing content is never mistaken for real content.
 
 ### Callout Pins and Key
-Navy circles (1.75rem) with a 2px pen ring and an Anybody 800 number or letter, pinned at percentage coordinates over a mounted image. The matching key lists each pin's term and text. Hovering either side activates the pair: the pin inverts to pen fill with navy text and scales 1.12, the key term underlines, the others dim. Pins appear only when the project is open.
+Navy circles (1.75rem) with a 2px pen ring and an Anybody 800 number or letter, pinned at percentage coordinates over a mounted image. The matching key lists each pin's term and text. Hovering either side activates the pair: the pin inverts to pen fill with navy text and scales 1.12, the key term underlines, the others dim. Pins appear only when the project is open. A diagram that carries its own numbered steps (the AI pipelines) gets no pins: its key is numbered to match the drawing's steps, so there is one marker system.
 
 ### Notes Panel
 A Mat Navy disclosure with 1.25rem by 1.5rem padding and a drawn plus/minus marker; body in Soft Pen 0.95rem with bold terms in Gel Pen White.
@@ -216,7 +216,7 @@ A Mat Navy disclosure with 1.25rem by 1.5rem padding and a drawn plus/minus mark
 A full-page SVG built from the live layout and rebuilt on every reflow. It starts where the portrait's single stroke ends and visits each marked element in order: wrapping a mount (top, right side, bottom), ticking toward a method pass number, and ending along the email address's baseline. Scrolling draws it to three quarters of the viewport height; the trailing 520px is orange with an orange nib (5px radius, cobalt ring). The nib stays at rest once the line finishes. Under reduced motion the whole line shows drawn, with no orange leg.
 
 ### The Plotted Portrait (signature)
-A generated single-path ridgeline drawing, stroked 1.15 in Gel Pen White with a non-scaling stroke, drawing in over 3.6s on load. Its readout ("Plot 01 · Portrait", line and pass counts) sits beside it in Soft Pen tabular figures.
+A generated single-path ridgeline drawing, stroked 1.6 in Gel Pen White (the page line's drawn-leg weight) with a non-scaling stroke, drawing in over 2.2s on load. It starts at the left shoulder; there is no lead-in stroke from the top edge. Its readout ("Plot 01 · Portrait", line and pass counts) sits beside it in Soft Pen tabular figures.
 
 ## Do's and Don'ts
 

@@ -425,7 +425,7 @@ main {
   position: absolute;
   z-index: 1;
   margin: 0;
-  right: max(-4vw, -3rem);
+  right: calc(var(--pad) / 2); /* inside the page, in the outer half of the gutter */
   bottom: 10svh; /* leaves room under the last pass for the pen to step off before the fold */
   height: min(calc(90svh - 8.5rem), 58vw, 1000px);
   aspect-ratio: var(--plot-ar);
@@ -446,7 +446,7 @@ main {
 .plot path {
   fill: none;
   stroke: var(--pen);
-  stroke-width: 1.15;
+  stroke-width: 1.6; /* the same pen as the page line's drawn legs */
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
@@ -454,7 +454,7 @@ main {
 @media (prefers-reduced-motion: no-preference) {
   .plot path {
     stroke-dasharray: 1;
-    animation: plot-draw 3.6s cubic-bezier(0.45, 0.05, 0.25, 1) 0.2s both;
+    animation: plot-draw 2.2s cubic-bezier(0.45, 0.05, 0.25, 1) 0.2s both;
   }
 }
 
@@ -560,8 +560,10 @@ main {
   border-top: 2px solid var(--pen);
 }
 
+/* the lifted pen, as the page line draws an archived leg */
 [data-status="archived"] dd::before {
-  display: none;
+  border-top-style: dashed;
+  border-top-color: var(--pen-soft);
 }
 
 .contents ol {
@@ -736,6 +738,44 @@ a:hover > .arrow[data-back] {
   font-family: var(--display);
   font-weight: 800;
   font-stretch: 115%;
+}
+
+/* a project's headline numbers on the home plate: value set large over its label */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1.5px solid var(--pen-faint);
+}
+
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.figures dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.figures .punct {
+  font-variant-numeric: proportional-nums;
+}
+
+.figures dt {
+  max-width: 18em;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--pen-soft);
 }
 
 .key {
@@ -949,7 +989,6 @@ a:hover > .arrow[data-back] {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 1.5rem clamp(2.5rem, 6vw, 6rem);
   align-items: end;
-  margin-left: clamp(0rem, 11vw, 11rem);
   padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
 }
 
@@ -984,8 +1023,10 @@ a:hover > .arrow[data-back] {
   gap: clamp(0.5rem, 2vw, 1.75rem);
 }
 
+/* after the greeting, so "Hey, I'm Josh" starts on the page gutter with the sections around it */
 .hand {
   flex: none;
+  order: 2;
   width: clamp(8rem, 15vw, 14rem);
   aspect-ratio: 1;
 }
@@ -1056,7 +1097,6 @@ a:hover > .arrow[data-back] {
 
 .contact {
   padding-block: clamp(4rem, 8vw, 7rem) clamp(5rem, 10vw, 8rem);
-  margin-left: clamp(0rem, 11vw, 11rem);
 }
 
 .contact h2 {
@@ -1156,38 +1196,55 @@ a:hover > .arrow[data-back] {
 /* ---------- narrow screens ---------- */
 
 @media (max-width: 1100px) {
+  /* Tablets keep the poster: copy left, the portrait beside it in flow, both on the first screen. */
   .hero {
     min-height: 0;
-    grid-template-rows: auto auto auto;
-    padding-bottom: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: clamp(1rem, 3vw, 2.5rem);
+    padding-bottom: clamp(2rem, 5vh, 3rem);
+  }
+
+  .hero .topbar {
+    grid-column: 1 / -1;
   }
 
   .hero-copy {
-    max-width: 40rem;
+    max-width: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.6vw, 4rem);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .plot {
     position: relative;
     right: auto;
     bottom: auto;
+    align-self: center;
     height: auto;
     aspect-ratio: auto;
-    width: min(100%, 34rem);
-    margin: 1rem calc(-1 * var(--pad)) 0 auto;
-    translate: 6% 0;
+    margin: 1.5rem calc(-0.5 * var(--pad)) 0 0;
   }
 
-  .plot-art,
+  .plot-art {
+    height: min(calc(100svh - 12rem), 52vw, 36rem);
+    aspect-ratio: var(--plot-ar);
+  }
+
   .plot svg {
-    height: auto;
+    height: 100%;
   }
 
-  /* stacked: under the drawing, right-aligned inside the page gutter (the plot bleeds by its 6% shift) */
+  /* left, as on desktop: the pen steps off the drawing's lower right */
   .readout {
     position: static;
-    justify-items: end;
     margin-top: 0.5rem;
-    padding-right: calc(var(--pad) + 6%);
+    padding-left: 15%;
   }
 
   .plate-top {
@@ -1240,7 +1297,11 @@ a:hover > .arrow[data-back] {
     gap: 0.75rem 1rem;
   }
 
-  /* The portrait comes up straight under the headline, sized to what the first screen has left, so it is seen whole. */
+  /* The pitch and See the work come first, so they are on the first screen; the portrait follows the actions. */
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .hero-copy {
     display: contents;
   }
@@ -1249,13 +1310,13 @@ a:hover > .arrow[data-back] {
     order: 1;
     margin-top: 1.5rem;
   }
-  .plot {
+  .hero .lede {
     order: 2;
   }
-  .hero .lede {
+  .hero .actions {
     order: 3;
   }
-  .hero .actions {
+  .plot {
     order: 4;
   }
   .facts {
@@ -1287,27 +1348,25 @@ a:hover > .arrow[data-back] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* 24.5rem: the topbar, headline and gaps above the portrait on a phone */
+  /* the figure grows with its caption; only the drawing gets a height */
   .plot {
-    height: max(15rem, min(calc(100svh - 24.5rem), 117vw));
-    width: auto;
-    aspect-ratio: var(--plot-ar);
-    margin: 0 auto;
-    translate: none;
+    justify-self: center;
+    margin: 0;
   }
 
-  .plot-art,
-  .plot svg {
-    height: 100%;
+  .plot-art {
+    height: min(117vw, 75svh);
   }
 
   /* below the pen's step-off, which crosses to the left margin within 48px of the drawing's end */
   .readout {
+    justify-items: end;
     margin-top: 3.5rem;
-    padding-right: 0;
+    padding-left: 0;
   }
 
-  .hero .reg {
+  .hero .reg,
+  .lost .reg {
     display: none;
   }
 
@@ -1315,10 +1374,55 @@ a:hover > .arrow[data-back] {
     display: none;
   }
 
-  .contact,
-  .more-work {
-    margin-left: 0;
+  .rb-now button {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
   }
+
+  .rb-now .arrow {
+    rotate: 90deg;
+    transition: rotate 0.3s var(--ease);
+  }
+
+  .running-bar[data-open] .rb-now .arrow {
+    rotate: -90deg;
+  }
+
+  .running-bar[data-open] .rb-list {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    display: grid;
+    gap: 0;
+    padding: 0.25rem var(--pad) 0.75rem;
+    background: var(--stock);
+    border-bottom: 1px solid var(--pen-faint);
+    font-size: 1rem;
+  }
+
+  .running-bar[data-open] .rb-list a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  /* a smaller hand box and greeting, sized together so "Hey, I'm / Josh" sets on two lines down to 320px */
+  .hand {
+    order: 0; /* on phones the line arrives down the left margin, so the hand stays on that side */
+    width: clamp(4rem, 20vw, 5rem);
+  }
+
+  .about-head h2 {
+    font-size: min(11vw, 2.9rem);
+  }
+
 
   .chapters li {
     grid-template-columns: minmax(0, 1fr);
@@ -1331,6 +1435,45 @@ a:hover > .arrow[data-back] {
 }
 
 /* ---------- the Work page ---------- */
+
+/* ---------- 404 ---------- */
+
+.lost {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.lost-body {
+  align-self: center;
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
+  padding-block: 3rem;
+}
+
+.lost-line {
+  width: min(100%, 34rem);
+  height: 3.5rem;
+  overflow: visible;
+}
+
+.lost-line path {
+  fill: none;
+  stroke: var(--pen-soft);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 7 7;
+  vector-effect: non-scaling-stroke;
+}
+
+.lost h1 {
+  max-width: 11em;
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 0.94;
+}
 
 .work-head {
   display: grid;
