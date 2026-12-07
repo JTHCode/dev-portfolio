@@ -27,12 +27,23 @@ export function Arrow({ back = false }: { back?: boolean }) {
   );
 }
 
+/** The JTH logo, filled in the white pen. */
+function Logo() {
+  return (
+    <svg viewBox="0 0 927 543" aria-hidden="true">
+      <path d="M590.733 543H478V171.966H590.733V543ZM816.199 0H928V543H816.199V0ZM886.075 319.632H528.311V233.649H886.075V319.632Z" />
+      <path d="M183.9 542C152.783 542 125.712 537.972 102.685 529.915C79.659 521.858 60.6777 510.082 45.7417 494.588C30.8056 478.474 19.2924 459.571 11.202 437.879C3.73402 415.568 0 390.467 0 362.578H106.419C106.419 376.832 108.286 390.467 112.02 403.482C116.377 415.878 123.845 426.104 134.425 434.161C145.004 441.598 159.94 445.317 179.233 445.317C204.126 445.317 222.485 437.879 234.309 423.005C246.134 408.131 252.046 379.931 252.046 338.407V257.528H365V319.814C365 353.901 362.511 384.889 357.532 412.779C353.176 440.049 344.463 463.29 331.394 482.503C318.325 501.715 299.966 516.59 276.317 527.126C252.668 537.042 221.863 542 183.9 542ZM143.76 257.528V172H365V257.528H254.38H143.76Z" />
+      <rect x="144" width="448" height="85" />
+    </svg>
+  );
+}
+
 export function Topbar({ page }: { page: "home" | "work" | "other" }) {
   const home = page === "home" ? "" : "/";
   return (
     <header className="topbar">
       <a className="monogram" href={page === "home" ? "#top" : "/"} aria-label="Josh Hurlburt, home">
-        JH
+        <Logo />
       </a>
       <p className="who">
         Josh Hurlburt <span>Full-stack developer</span>
@@ -55,7 +66,7 @@ export function Colophon() {
       <Reg at="bl" />
       <Reg at="br" />
       <a className="monogram" href="/" aria-label="Josh Hurlburt, home">
-        JH
+        <Logo />
       </a>
       <p>Plotted and built by Josh Hurlburt, {new Date().getFullYear()}.</p>
       <a className="to-top" href="#top">
