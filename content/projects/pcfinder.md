@@ -6,7 +6,7 @@ order: 1
 draft: false
 featured: true
 
-summary: "PCFinder helps shoppers who are unsure which computer to buy turn their budget, everyday tasks, and preferences into a shortlist of laptops or desktops."
+summary: "PCFinder is an AI-powered buying guide: OpenAI models write follow-up questions on the fly, turn each shopper’s budget, everyday tasks, and preferences into a structured search plan, and rank real laptops and desktops into a personalized shortlist."
 role: "Founder and developer"
 year: 2026
 status: "Live"

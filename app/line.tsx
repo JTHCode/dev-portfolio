@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CAP, CAP_SIZE } from "./plot/cap";
 import { HAND, HAND_SIZE } from "./plot/hand";
 
 /**
@@ -9,6 +10,7 @@ import { HAND, HAND_SIZE } from "./plot/hand";
  *   data-line="wrap"  runs across the top, down the right side and back along the bottom of the element
  *   data-line="pass"  goes through the element's left-centre point and ticks toward it
  *   data-line="hand"  draws the waving hand into the element's square box: in at its top right, out at its wrist
+ *   data-line="cap"   draws the graduation cap the same way: in at its top right, out under it heading left
  *   data-line="end"   finishes along the baseline of the element's .addr (or the element)
  * data-line-lifted on an element draws its leg dashed (an archived project: the pen lifted).
  * Scrolling advances the pen; the leg it is drawing now is orange.
@@ -18,7 +20,11 @@ import { HAND, HAND_SIZE } from "./plot/hand";
 // reading its own y would draw the whole hand at once.
 type Leg = { d: string; lifted: boolean; span?: [number, number] };
 
-const HAND_N = HAND.match(/-?[\d.]+/g)!.map(Number);
+// glyphs drawn into a square box: the path's numbers and the box size they are in
+const GLYPHS: Record<string, [number[], number]> = {
+  hand: [HAND.match(/-?[\d.]+/g)!.map(Number), HAND_SIZE],
+  cap: [CAP.match(/-?[\d.]+/g)!.map(Number), CAP_SIZE],
+};
 
 const PAD = 18;
 
@@ -75,9 +81,9 @@ function build(main: HTMLElement): { legs: Leg[]; full: string } | null {
       d += `H${R - rr}Q${R} ${T} ${R} ${T + rr}V${B - rr}Q${R} ${B} ${R - rr} ${B}H${narrow ? G : L}`;
       x = narrow ? G : L;
       y = B;
-    } else if (kind === "hand") {
-      const n = HAND_N,
-        s = (b.r - b.l) / HAND_SIZE;
+    } else if (kind! in GLYPHS) {
+      const [n, size] = GLYPHS[kind!],
+        s = (b.r - b.l) / size;
       const X = (i: number) => b.l + n[i] * s,
         Y = (i: number) => b.t + n[i + 1] * s;
       // arrive along the hand's first stroke, so the line flows into it without a corner

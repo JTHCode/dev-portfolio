@@ -1128,8 +1128,21 @@ a:hover > .arrow[data-back] {
 
 .coursework-head {
   display: grid;
-  gap: 1.25rem;
+  gap: 2.25rem; /* room for the line to sweep from under the cap to the gutter */
   max-width: 40rem;
+}
+
+/* the page line draws a graduation cap into the empty box after the title, as it does the hand in About */
+.coursework-title {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.cap {
+  flex: none;
+  width: clamp(4.5rem, 9vw, 8rem);
+  aspect-ratio: 1;
 }
 
 .coursework-head h2 {
@@ -1628,6 +1641,16 @@ a:hover > .arrow[data-back] {
 
   .about-head h2 {
     font-size: min(11vw, 2.9rem);
+  }
+
+  /* the cap moves to the left margin too, and shrinks with the title so "Coursework" keeps to one line */
+  .cap {
+    order: -1;
+    width: clamp(3rem, 14vw, 3.75rem);
+  }
+
+  .coursework-head h2 {
+    font-size: min(7.4vw, 2.6rem);
   }
 
 

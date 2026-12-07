@@ -5,7 +5,7 @@ import { CopyAddress, RunningBar, Specimen } from "./specimen";
 import { Route } from "./line";
 import { Arrow, Colophon, EMAIL, isArchived, Ph, ProjectLabel, Reg, tabular, Topbar } from "./parts";
 import plot from "./plot/portrait.json";
-import warmPortrait from "../public/contact-portrait.webp";
+import headshot from "../public/headshot-3.webp";
 import ibmThumb from "../public/certificates/ibm-ai-developer.webp";
 import mlThumb from "../public/certificates/build-a-machine-learning-model.webp";
 import cppThumb from "../public/certificates/learn-intermediate-cpp.webp";
@@ -17,8 +17,8 @@ const LINKEDIN = "https://www.linkedin.com/in/josh-hurlburt-109b47255/";
 const FACTS = [
   ["Practice", "6+ years building web apps and programs"],
   ["Stack", "React · TypeScript · Python · C++ · SQL"],
-  ["Focus", "Performance · UX · DSA"],
-  ["AI", "OpenAI pipelines in two shipped products"],
+  ["Focus", "AI Integrations · UX · DSA"],
+  ["AI", "Experienced in OpenAI pipelines and tools"],
 ] as const;
 
 // From the certificate PDF, which lists one more course than the Coursera verify page.
@@ -150,8 +150,8 @@ export default function Home() {
         </header>
         <figure className="mount about-photo">
           <Image
-            src={warmPortrait}
-            alt="Josh Hurlburt smiling outdoors, wearing glasses and a dark jacket, trees behind him."
+            src={headshot}
+            alt="Josh Hurlburt smiling, wearing glasses and a dark collared shirt, in a bright office."
             sizes="(min-width: 900px) 24vw, 80vw"
           />
         </figure>
@@ -190,10 +190,14 @@ export default function Home() {
 
       <section className="plate coursework" id="coursework" aria-labelledby="coursework-title">
         <header className="coursework-head">
-          <h2 id="coursework-title" data-line="pass">
-            Coursework
-          </h2>
-          <p className="lede">Certificates I earned alongside the projects. Each one links to the issuer’s record.</p>
+          <div className="coursework-title">
+            <h2 id="coursework-title">Coursework</h2>
+            {/* empty on purpose: the page line draws a graduation cap into this box, as it does the hand above */}
+            <div className="cap" data-line="cap" aria-hidden="true" />
+          </div>
+          <p className="lede" data-line="pass">
+            Some of the certificates I’ve earned. Each one links to issuer’s record.
+          </p>
         </header>
 
         <article className="cert-lead" aria-labelledby="cert-ibm">
