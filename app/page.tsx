@@ -85,12 +85,10 @@ export default function Home() {
         <Topbar page="home" />
 
         <div className="hero-copy">
-          <h1 id="hero-title">Web apps and tools, from sketch to ship.</h1>
-          <p className="lede">
-            I design and build every layer myself: interface, server and database. One person owns the whole job.
-          </p>
+          <h1 id="hero-title">You bring the idea. I’ll build the software.</h1>
+          <p className="lede">Web apps, internal tools and AI-powered workflows, from first sketch to launch.</p>
           <div className="actions">
-            <a className="btn" href="#work">
+            <a className="btn" href="/work">
               See the work
             </a>
             <a className="quiet" href={EMAIL}>
