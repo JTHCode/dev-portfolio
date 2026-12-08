@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T21:00:00Z",
+  "generatedAt": "2026-12-07T00:00:00Z",
   "title": "Design System: Josh Hurlburt",
   "extensions": {
     "colorMeta": {
@@ -18,7 +18,7 @@
       "title": { "displayName": "Title", "purpose": "Sub-sections inside an open project and method pass names." },
       "body": { "displayName": "Body", "purpose": "Reading text in Hanken Grotesk on a 106.25% root." },
       "lede": { "displayName": "Lede", "purpose": "Intro paragraphs, capped at 34em." },
-      "label": { "displayName": "Label", "purpose": "Definition terms, captions, readouts and pass numbers in Soft Pen; sentence case." },
+      "label": { "displayName": "Label", "purpose": "IBM Plex Mono 400 at 0.72rem, uppercase, 0.08em tracking, in Soft Pen: definition terms, brief labels, figure labels, readouts, certificate details, status and footer." },
       "figure": { "displayName": "Figure", "purpose": "Metric values in Anybody with tabular lining numerals." }
     },
     "shadows": [
@@ -29,7 +29,8 @@
       { "name": "plot-draw", "value": "3.6s cubic-bezier(0.45, 0.05, 0.25, 1) 0.2s", "purpose": "Portrait stroke drawing in on load; skipped under reduced motion." },
       { "name": "fold-open", "value": "0.6s unroll clip from the fold line", "purpose": "Project opening view transition." },
       { "name": "fold-close", "value": "0.45s roll-up clip to the fold line", "purpose": "Project folding view transition." },
-      { "name": "line-scroll", "value": "scroll-linked, 520px orange leg", "purpose": "Page line draws to 75% of viewport height; fully drawn and no orange leg under reduced motion." }
+      { "name": "line-scroll", "value": "scroll-linked, 520px orange leg", "purpose": "Page line draws to 75% of viewport height; fully drawn and no orange leg under reduced motion." },
+      { "name": "frame-step", "value": "0.35s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Drawing frame steps out 5px and inks orange as its mount lifts 2px on hover; none under reduced motion." }
     ],
     "breakpoints": [
       { "name": "stack", "value": "1100px" },
@@ -104,25 +105,26 @@
   ],
   "narrative": {
     "northStar": "One Line",
-    "overview": "The page is a single sheet of saturated cobalt stock and one pen-plotter line drawn across it. The line first plots Josh's portrait as one continuous ridgeline stroke, steps off its last pass, wraps each project's mounted screenshot, ticks past each method pass in the margin, and comes to rest along the baseline of the email address. One line, one person, start to finish: the drawing is the argument.\n\nEverything else is set in the same two inks the plotter would hold. Line work and set text are a white gel-pen off-white; dense material (screenshot mats, technical notes) sits on deep navy; one fluorescent orange pen is reserved for the leg being drawn right now and for the primary action. Type is a wide, heavy grotesk for display and a plain grotesk for reading. The density is poster-like at the top and gets quieter and more tabular as the page goes down into the evidence.\n\nThe world refuses the dark developer portfolio (mono accents, neon, a grid of project cards) and the cream editorial serif. It has no light theme; the stock is the surface.",
+    "overview": "The page is a single sheet of saturated cobalt drafting stock, ruled with a faint grid, and one pen-plotter line drawn across it. The line first plots Josh's portrait as one continuous ridgeline stroke, steps off its last pass, wraps each project's mounted screenshot, ticks past each method pass in the margin, and comes to rest along the baseline of the email address. One line, one person, start to finish: the drawing is the argument.\n\nEverything else is set in the same two inks the plotter would hold, and annotated the way a drawing is: mono capitals for every label, dashed construction frames around mounted prints, and a dimension line above each project screenshot. Line work and set text are a white gel-pen off-white; dense material (screenshot mats, technical notes) sits on deep navy; one fluorescent orange pen is reserved for the leg being drawn right now and for the primary action. Type is a wide, heavy grotesk for display, a plain grotesk for reading, and a small mono for the drawing's notes. The density is poster-like at the top and gets quieter and more tabular as the page goes down into the evidence.\n\nThe world refuses the dark developer portfolio (terminal costume, neon, a grid of project cards) and the cream editorial serif. The mono here is a draftsman's lettering, never code. It has no light theme; the stock is the surface.",
     "keyCharacteristics": [
-      "One full-bleed cobalt surface; no cards, no alternating section bands.",
+      "One full-bleed cobalt surface ruled as drafting film (24px minor grid, 120px major); no cards, no alternating section bands.",
       "A page-long SVG line, scroll-drawn, running behind all type.",
       "Two inks plus one orange pen; orange is never text.",
-      "Wide heavy display (Anybody, width axis 104 to 140) over a plain grotesk body (Hanken Grotesk).",
-      "Drafting marks from the plotter's own vocabulary: registration crosses, plot readouts, numbered circles, solid and dashed pen strokes.",
+      "Wide heavy display (Anybody, width axis 104 to 140) over a plain grotesk body (Hanken Grotesk), with IBM Plex Mono capitals for labels.",
+      "Drafting marks from the plotter's own vocabulary: the grid, registration crosses, plot readouts, dashed construction frames with corner extension lines, dimension lines, numbered circles, solid and dashed pen strokes.",
       "Hairline 2px corners on rectangles; true circles for numbers, pins and the monogram."
     ],
     "rules": [
-      { "name": "The One Orange Pen Rule", "body": "Orange marks only the leg being drawn, its nib, and the primary action (See the work, Email me). No orange text, borders, icons or hover states elsewhere.", "section": "colors" },
+      { "name": "The One Orange Pen Rule", "body": "Orange marks only the leg being drawn, its nib, the primary action (See the work, Email me), and a drawing frame while its print is hovered. No orange text, icons or other hover states.", "section": "colors" },
       { "name": "The Two Inks Rule", "body": "Every non-orange mark is Gel Pen White at full, soft or faint strength, or Mat Navy. A new surface introduces no new hue.", "section": "colors" },
       { "name": "The Wide Display Rule", "body": "Every display setting uses Anybody at weight 800 or 900 with the width axis above 100 (104 to 140). Body type never borrows the display face except for bold lead-ins, figures and the email address.", "section": "typography" },
-      { "name": "The No Costume Mono Rule", "body": "Code-flavored type is not a signal of being a developer here. Readouts, numbers and labels are set in the grotesks.", "section": "typography" },
+      { "name": "The Draftsman's Mono Rule", "body": "Mono is lettering on a drawing, not a terminal. It sets labels and notes only: small, uppercase, tracked, in Soft Pen. Never headings, body, buttons or anything that imitates code.", "section": "typography" },
       { "name": "The Behind The Type Rule", "body": "The page line lives on a layer beneath every plate (z-index 0 against 1). It may pass behind headings and mounts; it is never drawn over type, and on phones it keeps to the margins.", "section": "layout" },
       { "name": "The Mounted Print Rule", "body": "Navy mounts are the only shadowed objects. Buttons, panels, pins and bars stay flat.", "section": "elevation" }
     ],
     "dos": [
-      "Do keep the whole page on Cobalt Stock and put dense material on Mat Navy mounts or panels.",
+      "Do keep the whole page on gridded Cobalt Stock and put dense material on Mat Navy mounts or panels.",
+      "Do letter labels and notes in mono capitals, and frame mounted prints with the dashed drawing frame.",
       "Do reserve orange for the active line leg, its nib and the primary action.",
       "Do show state in the line's own language: solid stroke for live, dashed lifted stroke for archived, circled numbers for indexes.",
       "Do set display type in Anybody 800 or 900 with the width axis above 100.",
@@ -135,10 +137,10 @@
       "Don't set any text in orange, or add a second accent hue.",
       "Don't tilt, tape, rotate or scrapbook mounts or images.",
       "Don't add a light theme.",
-      "Don't use monospace type as developer costume, or neon glows.",
+      "Don't use monospace as developer costume (code syntax, prompts, terminal styling), set headings or body in mono, or add neon glows.",
       "Don't shadow anything except navy mounts.",
       "Don't draw the page line over text.",
-      "Don't add uppercase tracked labels or eyebrow text above headings.",
+      "Don't add eyebrow text above headings, or draw construction guides behind them; mono capitals belong to labels beside values.",
       "Don't state prices or rates, or add a contact form; contact is a mailto link only."
     ]
   }

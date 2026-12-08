@@ -35,11 +35,22 @@ const IBM_COURSES = [
   "Software Developer Career Guide and Interview Preparation",
 ];
 
-// Codecademy certificates, newest first.
+// The IBM certificate first, then the Codecademy ones, newest first.
 const CERTS = [
+  {
+    title: "IBM AI Developer",
+    kind: "Professional Certificate",
+    issuer: "IBM, via Coursera",
+    date: "Sep 2025",
+    thumb: ibmThumb,
+    pdf: "/certificates/ibm-ai-developer.pdf",
+    verify: "https://coursera.org/verify/professional-cert/OWB9N6RAPFVO",
+    courses: IBM_COURSES,
+  },
   {
     title: "Build a Machine Learning Model",
     kind: "Skill Path",
+    issuer: "Codecademy",
     date: "Mar 2026",
     thumb: mlThumb,
     pdf: "/certificates/build-a-machine-learning-model.pdf",
@@ -48,6 +59,7 @@ const CERTS = [
   {
     title: "Learn Intermediate C++",
     kind: "Course",
+    issuer: "Codecademy",
     date: "Feb 2026",
     thumb: cppThumb,
     pdf: "/certificates/learn-intermediate-cpp.pdf",
@@ -56,6 +68,7 @@ const CERTS = [
   {
     title: "Learn Advanced Python 3",
     kind: "Course",
+    issuer: "Codecademy",
     date: "Oct 2025",
     thumb: pythonThumb,
     pdf: "/certificates/learn-advanced-python-3.pdf",
@@ -146,7 +159,7 @@ export default function Home() {
           <div className="hand" data-line="hand" aria-hidden="true" />
           <h2 id="about-title">Hey, I’m Josh</h2>
         </header>
-        <figure className="mount about-photo">
+        <figure className="mount drafted about-photo">
           <Image
             src={headshot}
             alt="Josh Hurlburt smiling, wearing glasses and a dark collared shirt, in a bright office."
@@ -198,54 +211,58 @@ export default function Home() {
           </p>
         </header>
 
-        <article className="cert-lead" aria-labelledby="cert-ibm">
-          <a
-            className="mount cert-thumb"
-            href="/certificates/ibm-ai-developer.pdf"
-            target="_blank"
-            rel="noopener"
-            aria-label="IBM AI Developer certificate (PDF)"
-          >
-            <Image src={ibmThumb} alt="" sizes="(min-width: 900px) 52vw, 90vw" />
-          </a>
-          <div className="cert-text">
-            <h3 id="cert-ibm">IBM AI Developer</h3>
-            <p className="cert-meta">Professional Certificate · IBM, through Coursera · Sep 2025</p>
-            <details className="cert-courses">
-              <summary>{IBM_COURSES.length} courses</summary>
-              <ol>
-                {IBM_COURSES.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ol>
-            </details>
-            <a className="verify" href="https://coursera.org/verify/professional-cert/OWB9N6RAPFVO" target="_blank" rel="noopener">
-              Verify on Coursera
-              <Arrow />
-            </a>
-          </div>
-        </article>
-
-        <ul className="certs">
-          {CERTS.map((c) => (
-            <li key={c.title}>
-              <a className="mount cert-thumb" href={c.pdf} target="_blank" rel="noopener" aria-label={`${c.title} certificate (PDF)`}>
-                <Image src={c.thumb} alt="" sizes="(min-width: 900px) 28vw, 10rem" />
-              </a>
-              <div className="cert-text">
-                {/* Anybody's plus signs are small and touch, so "++" is set in the body face */}
-                <h3>{c.title.split(/(\+\+)/).map((s, i) => (i % 2 ? <span key={i} className="plus">{s}</span> : s))}</h3>
-                <p className="cert-meta">
-                  {c.kind} · Codecademy · {c.date}
-                </p>
-                <a className="verify" href={c.verify} target="_blank" rel="noopener" aria-label={`Verify ${c.title} on Codecademy`}>
-                  Verify
-                  <Arrow />
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <table className="spec" aria-labelledby="coursework-title">
+          <thead>
+            <tr>
+              <th scope="col" className="spec-thumb">
+                <span className="sr-only">Certificate PDF</span>
+              </th>
+              <th scope="col">Certificate</th>
+              <th scope="col" className="spec-col">Issuer</th>
+              <th scope="col" className="spec-col">Type</th>
+              <th scope="col" className="spec-col">Date</th>
+              <th scope="col" className="spec-verify">Record</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CERTS.map((c) => (
+              <tr key={c.title}>
+                <td className="spec-thumb">
+                  <a className="mount drafted cert-thumb" href={c.pdf} target="_blank" rel="noopener" aria-label={`${c.title} certificate (PDF)`}>
+                    <Image src={c.thumb} alt="" sizes="8rem" />
+                  </a>
+                </td>
+                <th scope="row">
+                  {/* Anybody's plus signs are small and touch, so "++" is set in the body face */}
+                  <h3>{c.title.split(/(\+\+)/).map((s, i) => (i % 2 ? <span key={i} className="plus">{s}</span> : s))}</h3>
+                  {/* on phones the three columns fold into this line */}
+                  <p className="cert-meta">
+                    {c.kind} · {c.issuer} · {c.date}
+                  </p>
+                  {c.courses && (
+                    <details className="cert-courses">
+                      <summary>{c.courses.length} courses</summary>
+                      <ol>
+                        {c.courses.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ol>
+                    </details>
+                  )}
+                </th>
+                <td className="spec-col">{c.issuer}</td>
+                <td className="spec-col">{c.kind}</td>
+                <td className="spec-col">{c.date}</td>
+                <td className="spec-verify">
+                  <a className="verify" href={c.verify} target="_blank" rel="noopener" aria-label={`Verify ${c.title} on ${c.issuer.replace("IBM, via ", "")}`}>
+                    Verify
+                    <Arrow />
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       <section className="plate contact" id="contact" aria-labelledby="contact-title">
@@ -314,13 +331,16 @@ function ProjectPlate({ p }: { p: Project }) {
 
         <div className="cover">
           <a
-            className="mount"
+            className="mount drafted"
             href={href}
             tabIndex={-1}
             aria-hidden="true"
             data-line="wrap"
             data-line-lifted={isArchived(p) || undefined}
           >
+            <span className="dim" aria-hidden="true">
+              <span>{p.coverSize.width} px</span>
+            </span>
             <Specimen
               className="cover-figure"
               img={{ src: p.cover, ...p.coverSize }}

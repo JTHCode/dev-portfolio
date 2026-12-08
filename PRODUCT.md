@@ -43,11 +43,13 @@ Visitors arrive from a résumé, application, referral or search, often with und
 - Name: Josh Hurlburt, "JH" monogram.
 - The existing portrait photo stays (cutout of him, glasses, tattooed forearm, direct gaze).
 - Palette is open; the prior cyan-on-black kit is explicitly not binding.
+- Visual theme: a pen-plotter drawing on gridded cobalt drafting stock. The page should read as a technical drawing at a glance: the grid, mono capital labels, dashed drawing frames around screenshots and photos, dimension lines. Full rules in DESIGN.md.
 
 ## Evidence on Hand
 
 - 1–2 solid projects (details, links and visuals still to be supplied by the user).
 - No testimonials, client names, metrics or case-study numbers are confirmed. Do not fabricate any.
+- Coursework: the IBM AI Developer professional certificate (Coursera) and three Codecademy certificates, shown as one compact spec-sheet table (title, issuer, type, date, Verify link to the issuer's record), so recruiters can check them in seconds without the section outweighing the projects.
 
 ## Product Principles
 
