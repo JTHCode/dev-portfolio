@@ -3,7 +3,7 @@ import type React from "react";
 import { getFeatured, type Project } from "../lib/content";
 import { CopyAddress, RunningBar, Specimen } from "./specimen";
 import { Route } from "./line";
-import { Arrow, Colophon, EMAIL, isArchived, Ph, ProjectLabel, Reg, tabular, Topbar } from "./parts";
+import { Arrow, Colophon, EMAIL, isArchived, ProjectLabel, Reg, tabular, Topbar } from "./parts";
 import plot from "./plot/portrait.json";
 import headshot from "../public/headshot-3.webp";
 import ibmThumb from "../public/certificates/ibm-ai-developer.webp";
@@ -271,9 +271,6 @@ export default function Home() {
               <a href={LINKEDIN} rel="me noopener" target="_blank">
                 LinkedIn
               </a>
-            </li>
-            <li>
-              <Ph>résumé PDF, if you want one linked</Ph>
             </li>
           </ul>
         </div>
