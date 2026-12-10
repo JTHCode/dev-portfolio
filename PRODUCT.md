@@ -33,7 +33,8 @@ Visitors arrive from a résumé, application, referral or search, often with und
 - Offer: full web apps, start to finish; custom tools and automation.
 - Some past work involves AI, and Josh wants more AI work going forward. Specific AI projects and tools are not yet supplied; do not invent any.
 - Availability: the page states Josh is open for work. It never states rates or pricing.
-- Contact: mailto link to JTHGraphics@gmail.com (no form backend).
+- Contact: mailto link to contact@joshhurlburt.com (no form backend).
+- Live site: https://joshhurlburt.com (Vercel). Email is on the same domain.
 - Links: GitHub https://github.com/JTHCode, LinkedIn https://www.linkedin.com/in/josh-hurlburt-109b47255/
 - Portraits: two photos exist, one serious and one warm/smiling (in the portfolio folder on Josh's computer, not yet reviewed).
 - Open decisions: process steps, résumé PDF existence, and which portrait leads.

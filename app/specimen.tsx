@@ -224,7 +224,7 @@ export function RunningBar({ plates }: { plates: { id: string; title: string }[]
   );
 }
 
-const ADDRESS = "JTHGraphics@gmail.com";
+const ADDRESS = "contact@joshhurlburt.com";
 
 // Shows the address and copies it, for visitors whose mail link opens the wrong app.
 export function CopyAddress() {

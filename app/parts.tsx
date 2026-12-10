@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import type { Project } from "../lib/content";
 import { Key, KeyScope, Specimen } from "./specimen";
 
-export const EMAIL = "mailto:JTHGraphics@gmail.com";
+export const EMAIL = "mailto:contact@joshhurlburt.com";
 
 export function Ph({ children }: { children: ReactNode }) {
   return (
